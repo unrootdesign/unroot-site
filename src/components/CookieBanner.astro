@@ -4,11 +4,12 @@
 ---
 <div class="ck" id="ck" role="dialog" aria-modal="false" aria-labelledby="ck-h" hidden>
   <p class="ck__h" id="ck-h">Cookies</p>
-  <p class="ck__p">We use cookies to see how people use this website (Google Analytics, Microsoft Clarity) and, if you allow it, to measure our ads (Meta). Nothing loads until you choose. <a href="/privacy">Privacy Policy</a></p>
+  <p class="ck__p">We use cookies to see how people use this website (Google Analytics, Microsoft Clarity). Nothing loads until you choose. <a href="/privacy">Privacy Policy</a></p>
   <div class="ck__opts" id="ck-opts" hidden>
     <label><input type="checkbox" checked disabled /> <span><b>Needed</b> Keeps your choice. Always on.</span></label>
     <label><input type="checkbox" id="ck-a" /> <span><b>Analytics</b> Google Analytics and Microsoft Clarity: which pages people read and where they get stuck.</span></label>
-    <label><input type="checkbox" id="ck-m" /> <span><b>Ads</b> Meta pixel: whether our ads bring people here.</span></label>
+    <!-- Ads (m) switch comes back when we add our own ad pixel -->
+    <input type="checkbox" id="ck-m" hidden />
   </div>
   <div class="ck__btns">
     <button type="button" class="ck__b ck__b--main" data-ck="all">Accept all</button>
