@@ -28,12 +28,10 @@ const TOOL: Record<string, string> = {
 const schema: unknown[] = [];
 ---
 <Base title={title} description={description} schema={schema} bodyClass="x">
-  <!-- крупная подпись «case studies»: стоит под всеми секциями, видна, пока на экране работы -->
-  <p class="xwork__bg" aria-hidden="true">case studies</p>
 
   <!-- 1. Герой: слева текст и кнопки, справа концепты (табы: анимированные или до и после) -->
   <section class="xs xhero" id="concept" data-mode="anim" aria-label="Concept">
-    <div class="xw x3 xhero__in">
+    <div class="xw xhero__in">
       <div class="xhero__txt">
         <a class="xbadge" href="https://webflow.com/@unroot-design" target="_blank" rel="noopener"><img src="/images/webflow-certified-partner.svg" alt="Webflow Certified Partner, see our profile" width="156" height="29" /></a>
         <h1 class="xhero__h">See your new homepage in 7&nbsp;days. <span>Before you pay for the website.</span></h1>
@@ -44,7 +42,7 @@ const schema: unknown[] = [];
         <a class="link xhero__more" href="/concept">How the concept works <Tri /></a>
       </div>
 
-      <div class="xhero__vis s2">
+      <div class="xhero__vis">
         <!-- табы прямо над концептом, справа: анимированные концепты или до и после; проекты сменяются сами -->
         <div class="xc__mode" role="tablist" aria-label="Show">
           <button type="button" role="tab" data-mode="anim" aria-selected="true">Animated</button>
@@ -82,33 +80,20 @@ const schema: unknown[] = [];
     </ul>
   </section>
   <!-- 2. Работы: 5 кейсов сеткой (лента убрана, урок W5 2026-12-01); на фоне крупная серая подпись -->
-  <section class="xs xwork xwork--grid" id="work" aria-label="Case studies">
+  <section class="xs xwork2" id="work" aria-label="Case studies">
     <div class="xw">
       <p class="tag xtag"><i></i>Work</p>
       <h2 class="xh2 xh2--wide">From a $125M fund <span>to a $44K Kickstarter</span></h2>
     </div>
-    <div class="xw xgrid">
-      <div class="x3 xgrid__t">
-        {[0].map(copy => home.work.map(w => {
-          const href = w.cs ? `/case-studies/${w.cs}` : w.url;
-          const hide = copy === 1;
-          return (
-            <article class="xg" aria-hidden={hide ? 'true' : undefined}>
-              <a class="xg__head" href={href} tabindex={hide ? -1 : undefined}><b>{w.name}</b> {w.kind} · {w.scope}</a>
-              <a class="xg__main" href={href} aria-label={`${w.name}, case study`} tabindex={hide ? -1 : undefined}>
-                {[1, 2, 3, 4].map(k => <img src={`${M}w-${w.slug}-${k}.jpg`} alt={k === 1 && !hide ? w.name : ''} class={k === 1 ? 'on' : ''} data-k={k} width="1600" height="900" loading="lazy" decoding="async" draggable="false" />)}
-              </a>
-              <div class="xg__thumbs">
-                {[2, 3, 4].map(k => <button type="button" data-k={k} tabindex={hide ? -1 : undefined} aria-label={`${w.name}, image ${k}`}><img src={`${M}w-${w.slug}-${k}.jpg`} alt="" width="1600" height="900" loading="lazy" decoding="async" draggable="false" /></button>)}
-              </div>
-              <div class="xg__foot">
-                <p class="xg__stat"><b>{w.stat}</b> {w.statLabel}</p>
-                <a class="xg__go" href={href} tabindex={hide ? -1 : undefined}>View case study <Tri /></a>
-              </div>
-            </article>
-          );
-        }))}
-      </div>
+    <div class="xw xcards">
+      {home.work.map(w => (
+        <a class="xcard" href={w.cs ? `/case-studies/${w.cs}` : w.url}>
+          <span class="xcard__img"><img src={`${M}w-${w.slug}-1.jpg`} alt={w.name} width="1600" height="900" loading="lazy" decoding="async" /></span>
+          <span class="xcard__name"><b>{w.name}</b>{w.kind}</span>
+          <span class="xcard__stat"><b>{w.stat}</b> {w.statLabel}</span>
+          <span class="xcard__d">{w.desc}</span>
+        </a>
+      ))}
     </div>
   </section>
 
@@ -144,9 +129,9 @@ const schema: unknown[] = [];
   <section class="xs" id="reviews" aria-label="Reviews">
     <div class="xw">
       <p class="tag xtag"><i></i>Testimonials</p>
-      <h2 class="xh2">3 reviews on Trustpilot, <span>all 5 stars</span></h2>
-      <div class="x3 xr">
-        <div class="xq s2" id="xq">
+      <h2 class="xh2 xh2--wide">3 reviews on Trustpilot, <span>all 5 stars</span></h2>
+      <div class="xr">
+        <div class="xq" id="xq">
           {home.quotes.map((q, i) => (
             q.video ? (
               <blockquote class={`xq--v${i === 0 ? ' on' : ''}`}>
@@ -177,9 +162,6 @@ const schema: unknown[] = [];
             <button type="button" class="xq__arr" data-d="-1" aria-label="Previous review">←</button>
             <button type="button" class="xq__arr" data-d="1" aria-label="Next review">→</button>
           </div>
-        </div>
-        <div class="xr__logos">
-          <ul>{home.logos.map(l => <li><img src={`${M}logos/${l.slug}.png`} alt={l.name} style={`height:${l.h}px`} loading="lazy" /></li>)}</ul>
         </div>
       </div>
     </div>

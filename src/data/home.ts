@@ -59,7 +59,7 @@ export const home = {
    "kind": "Venture capital",
    "scope": "Web design / dev",
    "url": "https://www.javelinvp.com/",
-   "desc": "Brand and website for a $125M seed and Series A fund. We moved them from WordPress to Webflow, and the homepage stays fast with video on it."
+   "desc": "Brand and website for a $125M seed and Series A fund. Moved from WordPress to Webflow."
   },
   {
    "slug": "trustyfy",
