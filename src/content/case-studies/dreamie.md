@@ -16,7 +16,6 @@ testimonial:
   role: "CEO & Co-Founder at Ambient Dreamie"
   photo: "/cms/Adrian-Canoso.avif"
 ---
-<!-- Новая версия кейса из урока W5 (brain/agency/case-studies/dreamie.md в command center, 2026-11-30). Видео сцен с людьми и Shopify-сайт не наши: не показываем и не ссылаемся на helloambient.com как на наш сайт -->
 A sleep-tech startup had a device nobody had seen yet. One small team made its brand, its 3D and its launch website.
 
 - **$44K** raised on Kickstarter, from Oct 7, 2025
