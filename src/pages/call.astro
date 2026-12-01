@@ -42,6 +42,8 @@ const description = "Book a 30 minute call with Unroot Design to talk about your
       if (done) return; done = true;
       var d = (e && e.detail && e.detail.data) || {};
       var uid = d.uid || (d.booking && d.booking.uid) || '';
+      /* the visit goes to our Slack with the booking id; the server reads name and email from Cal.com */
+      if (window.urSendJourney) window.urSendJourney('booking', { uid: uid });
       location.href = '/thank-you' + (uid ? '?uid=' + encodeURIComponent(uid) : '');
     }
     Cal.ns["30min"]("on", { action: "bookingSuccessfulV2", callback: go });
