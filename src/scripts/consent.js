@@ -28,6 +28,16 @@
     if (changed) history.replaceState(history.state, '', u.pathname + u.search + u.hash);
   } catch (e) {}
 
+  // 1b. Our own visits: open any page with ?internal=on once (and ?internal=off to undo).
+  //     GA4 marks them traffic_type=internal (excluded by the GA4 "Internal traffic" filter); Meta gets nothing.
+  var INTERNAL = false;
+  try {
+    var q = new URLSearchParams(location.search).get('internal');
+    if (q === 'on') localStorage.setItem('ur_internal', '1');
+    if (q === 'off') localStorage.removeItem('ur_internal');
+    INTERNAL = localStorage.getItem('ur_internal') === '1';
+  } catch (e) {}
+
   // 2. Consent Mode v2 defaults: everything denied
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
@@ -51,14 +61,14 @@
       loaded.ga = 1;
       add('https://www.googletagmanager.com/gtag/js?id=' + GA);
       gtag('js', new Date());
-      gtag('config', GA);
+      gtag('config', GA, INTERNAL ? { traffic_type: 'internal' } : {});
     }
     if (state.a && !loaded.clarity) {
       loaded.clarity = 1;
       (function (c, l, a, r, i, t, y) { c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); }; t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i; y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y); })(window, document, 'clarity', 'script', CLARITY);
     }
     if (window.clarity) window.clarity('consentv2', { ad_Storage: state.m ? 'granted' : 'denied', analytics_Storage: state.a ? 'granted' : 'denied' });
-    if (state.m && !loaded.meta) {
+    if (state.m && !INTERNAL && !loaded.meta) {
       loaded.meta = 1;
       !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
       window.fbq('init', META);
@@ -78,6 +88,7 @@
 
   window.urConsent = {
     live: LIVE,
+    internal: INTERNAL,
     get: function () { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } },
     set: function (c) {
       var prev = this.get();
