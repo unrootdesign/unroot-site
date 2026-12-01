@@ -3,13 +3,12 @@ title: "Dreamie"
 seoTitle: "Dreamie | Unroot Design"
 seoDescription: "Dreamie · Brand · Website · AI Hardware · $44K Kickstarter"
 slug: dreamie
-client: "Dreamie"
+client: "Ambient"
 year: "2024 – Present"
 order: 1
-tags: ["brand", "3d-design", "website", "healthtech"]
-cardDescription: "Wellness company creating light-based products designed to improve sleep, relaxation, and well-being."
+tags: ["brand", "3d-design", "website", "webflow"]
+cardDescription: "Dreamie's launch website, live 3 weeks before a $44K Kickstarter."
 fullPage: true
-liveUrl: "https://www.helloambient.com/"
 video: "/cms/Dreamie-section.mp4"
 testimonial:
   quote: "Adam and the Unroot team delivered a standout launch site for us. Collaboration was smooth from design through build, and they handled every detail with care. As a designer, I appreciated their can-do approach to exploring and refining ideas, then implementing them faithfully in production. Their post-launch support has been prompt and reliable. Strongly recommend."
@@ -17,44 +16,86 @@ testimonial:
   role: "CEO & Co-Founder at Ambient Dreamie"
   photo: "/cms/Adrian-Canoso.avif"
 ---
-## The starting point
+<!-- Новая версия кейса из урока W5 (brain/agency/case-studies/dreamie.md в command center, 2026-11-30). Видео сцен с людьми и Shopify-сайт не наши: не показываем и не ссылаемся на helloambient.com как на наш сайт -->
+A sleep-tech startup had a device nobody had seen yet. One small team made its brand, its 3D and its launch website.
 
-When we joined, the website didn’t really show the product. No device, no clarity, no credibility. It felt “secret” in a way that raised questions instead of building trust.
+- **$44K** raised on Kickstarter, from Oct 7, 2025
+- **158** people backed the launch
+- **2+ years** working together, since Sep 2024
 
-![](/cms/Dreamie3.avif)
+## Where they were
 
-## What we delivered
+Ambient makes Dreamie, a bedside device that helps you sleep without your phone. Light, sound, alarms and sleep tracking, with nothing to wear.
 
-We worked with the team through 2024 and 2025 and turned an early, vague “whitelist-style” page into a clear product story and a launch-ready website.
+Their website was a waitlist page Adrian built himself in Framer, from a template. It had a few teaser images and no device, because the patents weren't filed yet. Nothing showed why you'd want it on your nightstand. Pre-orders were next.
 
-One small team did all of it:
+> "something that I very scrapily put together myself using Framer"
+>
+> Adrian Canoso, on our first call
 
-- 3D renders of the device
-- A compact brand: logo, colors and social media templates
-- The full website, from the first concept to launch
+He needed people "that can help us communicate our story effectively", and a brand guide so the website and social posts looked like one company.
 
-![](/cms/dreame.avif)
+![Before: the Framer waitlist page. After: the launch website](/cms/Dreamie3.avif)
 
-## How we worked
+*Before and after*
 
-The website went through several rounds. 3 decisions shaped it:
+## How it started
 
-- Removed all hand shots from the device. Without hands, it looks like a finished product, not a prototype.
-- Iterated on the hero 7 times. Motion versions distracted from the product, so we kept it static.
-- Designed the page as a single scroll. Kickstarter backers decide fast, so we cut everything non-essential.
+One call in September 2024. Adrian had seen our work on X. He asked for a brand guide, 3D renders and a launch website that would take pre-orders.
 
-![](/cms/Dreamie1.avif)
+We spent the first week on the brief only, no design. Adrian is a designer himself, so we wanted to understand the product as well as he did. 8 days after kickoff he had the first wireframes, and the brand research the next day.
 
-![](/cms/Dreamie2.avif)
+## A brand from a real sunset
 
-*Final result after our collaboration with the client*
+The Ambient logo is a sun behind a mountain, and it was already on the device. So it stayed, and we built the brand around it. Our first orange felt flat. Adrian asked for colors from real sunsets, and we rebuilt the palette from them. The brand guide covers the logo, colors, type, icons and social templates.
 
-![](/cms/Dreamie4.avif)
+<img src="/cms/Dreamie4.avif" alt="The sunset palette" style="width: min(100%, 22rem); height: auto;" loading="lazy" />
 
-*Color palette that complements the product*
+*The palette, rebuilt from real sunsets*
+
+## Show the device where it lives
+
+Adrian's rule from the first call: show the product first, then where it fits in your life, "not just the eye candy". So the device sits at the center of the hero, with its light on. We removed every shot of a hand holding it, so it reads as a product. The hero took 7 rounds.
+
+We also cut a full 360° spin we had made. Too much motion for a product about sleep. Motion stays where it explains something.
+
+![The launch hero](/cms/Dreamie2.avif)
+
+*The launch hero*
+
+## See-through renders
+
+Dreamie's light passes through clear plastic, so we rendered the real materials, polycarbonate and acrylic, until the glow looked like the device. Then we made the shell see-through to show what's inside: the sensors that track sleep without a wearable.
+
+## A concept we let go
+
+Our concept carried the page from night to morning: dark at the top, light at the end, one scroll through a night with Dreamie. Adrian chose a simpler page, built around short videos of real scenes from his video team. We designed the page around them: a bento grid and 4 short clips of the sleep routine.
+
+## Pre-order, ready for launch
+
+The pre-order page sends people to Shopify checkout. On mobile, the email sign-up sits above the fold: until the Kickstarter opened, the email list was how they'd reach their buyers. And Adrian edits the text himself in Webflow, because, as he said, "our messaging will evolve over time".
+
+![The pre-order hero](/cms/Dreamie1.avif)
+
+*The pre-order hero*
+
+## Scope and timeline
+
+**Scope:** brand guide; at least 17 3D renders and scenes, plus animations; the launch page and the pre-order page, desktop and mobile; Webflow build. 3 people: Adam, a designer and a developer.
+
+- 8 days from kickoff to the first wireframes (Sep 26 to Oct 4, 2024)
+- 3 brand directions 3 weeks after kickoff
+- 7 versions of the website
+- Live on Sep 17, 2025, 3 weeks before the Kickstarter opened
+
+The website moved at the hardware's pace. We kept refining it while the device went through certification and mass production, and launched it when Dreamie was ready to sell.
 
 ## Result
 
-### Raised $44K on Kickstarter
+### $44K from 158 backers on Kickstarter
 
-158 people backed the launch. After the campaign, the website moved to Shopify.
+From Oct 7, 2025 ([the Kickstarter page](https://www.kickstarter.com/projects/ambient/dreamie)). Their number, raised by their campaign. Our part was the website it launched from.
+
+Since then: a product page for the launch weekend, its redesign, a podcast landing page and Amazon A+ Content. We still work together.
+
+Launching a product people haven't seen yet? [Book a call](/call). Next case study: [Trustyfy](/case-studies/trustyfy).
