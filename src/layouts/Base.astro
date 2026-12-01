@@ -4,6 +4,8 @@ import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import CookieBanner from '../components/CookieBanner.astro';
 import consentJs from '../scripts/consent.js?raw';
+// в страницу уходит скрипт без комментариев: заметки для нас остаются в consent.js, посетителю они не нужны
+const consentInline = consentJs.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '').replace(/\n\s*\n/g, '\n');
 
 export interface Props {
   title: string;                 // <title> — переносится из Webflow ДОСЛОВНО
@@ -52,8 +54,8 @@ const PREVIEW = BRANCH !== '' && BRANCH !== 'main';
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <!-- consent first: Consent Mode v2 denied by default, tags only after a yes, only on unroot.design -->
-  <script is:inline set:html={consentJs}></script>
+  {/* consent first: Consent Mode v2 denied by default, tags only after a yes, only on unroot.design */}
+  <script is:inline set:html={consentInline}></script>
 
   <title>{title}</title>
   <meta name="description" content={description} />
