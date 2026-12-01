@@ -4,15 +4,15 @@
 ---
 <div class="ck" id="ck" role="dialog" aria-modal="false" aria-labelledby="ck-h" hidden>
   <p class="ck__h" id="ck-h">Cookies</p>
-  <p class="ck__p">We use cookies to see how people use this website (Google Analytics, Microsoft Clarity). Nothing loads until you choose. <a href="/privacy">Privacy Policy</a></p>
+  <p class="ck__p">We use cookies to see how people use this website (Google Analytics, Microsoft Clarity) and, if you book a call, to see which pages you read on this visit. Nothing loads until you choose. <a href="/privacy">Privacy Policy</a></p>
   <div class="ck__opts" id="ck-opts" hidden>
     <label><input type="checkbox" checked disabled /> <span><b>Needed</b> Keeps your choice. Always on.</span></label>
-    <label><input type="checkbox" id="ck-a" /> <span><b>Analytics</b> Google Analytics and Microsoft Clarity: which pages people read and where they get stuck.</span></label>
+    <label><input type="checkbox" id="ck-a" /> <span><b>Analytics</b> Google Analytics and Microsoft Clarity: which pages people read and where they get stuck. If you book a call, the pages you read on this visit come with it.</span></label>
     <!-- Ads (m) switch comes back when we add our own ad pixel -->
     <input type="checkbox" id="ck-m" hidden />
   </div>
   <div class="ck__btns">
-    <button type="button" class="ck__b ck__b--main" data-ck="all">Accept all</button>
+    <button type="button" class="ck__b" data-ck="all">Accept all</button>
     <button type="button" class="ck__b" data-ck="none">Reject all</button>
     <button type="button" class="ck__b ck__b--text" data-ck="more" id="ck-more">Settings</button>
     <button type="button" class="ck__b ck__b--text" data-ck="save" id="ck-save" hidden>Save my choice</button>
@@ -32,9 +32,9 @@
   .ck__opts b { color: var(--ink); font-weight: 500; margin-right: 4px; }
   .ck__opts input { margin-top: 4px; accent-color: var(--violet); }
   .ck__btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-  .ck__b { font: inherit; font-weight: 500; padding: 10px 16px; border: 1px solid var(--ink); background: var(--white); color: var(--ink); cursor: pointer; }
-  .ck__b--main { background: var(--ink); color: var(--white); }
-  .ck__b--text { border-color: transparent; text-decoration: underline; padding-inline: 8px; }
+  /* Accept and Reject look the same on purpose: no nudge either way */
+  .ck__b { font: inherit; font-weight: 500; padding: 10px 16px; border: 1px solid var(--ink); background: var(--ink); color: var(--white); cursor: pointer; }
+  .ck__b--text { border-color: transparent; background: transparent; color: var(--ink); text-decoration: underline; padding-inline: 8px; }
   .ck__b[hidden] { display: none; }
   .ck__b:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
 </style>

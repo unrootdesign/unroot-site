@@ -111,6 +111,11 @@ async function post(data, env, place, preview) {
     return;
   }
 
+  if (!data.journey) {
+    lines.push('_Visit not recorded: they said no to analytics cookies._');
+    return send(env, lines);
+  }
+
   const src = j.ref || (Object.keys(j.utm).length ? Object.entries(j.utm).map(([k, v]) => `${k}=${v}`).join(' ') : 'direct or unknown');
   lines.push(`*Came from:* ${esc(src)}${j.ref && Object.keys(j.utm).length ? ` (${Object.entries(j.utm).map(([k, v]) => `${k}=${v}`).join(' ')})` : ''}`);
   if (j.pages.length) lines.push(`*Pages:* ${j.pages.map((p) => esc(pageName(p.p))).join(' → ')}`);
@@ -123,6 +128,10 @@ async function post(data, env, place, preview) {
   }
   lines.push([j.minutes != null ? `Time on site: ${j.minutes < 1 ? 'under 1 min' : `${j.minutes} min`}` : '', j.device && `Device: ${esc(j.device)}`, place && `Location: ${esc(place)} (rough)`].filter(Boolean).join(' · '));
 
+  return send(env, lines);
+}
+
+async function send(env, lines) {
   const r = await fetch(env.SLACK_VISITORS_WEBHOOK, {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ text: lines.filter(Boolean).join('\n'), unfurl_links: false, unfurl_media: false }),

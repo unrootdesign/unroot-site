@@ -78,6 +78,7 @@
   }
 
   function wipe() {
+    try { sessionStorage.removeItem('ur_journey'); } catch (e) {}
     var host = location.hostname;
     document.cookie.split(';').forEach(function (p) {
       var n = p.split('=')[0].trim();
@@ -90,7 +91,8 @@
   window.urConsent = {
     live: LIVE,
     internal: INTERNAL,
-    get: function () { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } },
+    // a choice lasts 12 months, then we ask again
+    get: function () { try { var c = JSON.parse(localStorage.getItem(KEY)); return c && c.t && Date.now() - c.t < 365 * 864e5 ? c : null; } catch (e) { return null; } },
     set: function (c) {
       var prev = this.get();
       var next = { a: !!c.a, m: !!c.m, t: Date.now() };

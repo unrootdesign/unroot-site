@@ -1,4 +1,5 @@
-/* Visitor journey. Keeps this visit only, in sessionStorage (no cookies, nothing stored on our side):
+/* Visitor journey. Runs only after an analytics yes in the cookie banner (EU rules count browser storage too).
+   Keeps this visit only, in sessionStorage (no cookies, nothing stored on our side):
    where they came from, pages in order, how far they scrolled on each, what they pressed, start time, device.
    It leaves the browser only together with a booking or a form the visitor chooses to send (see sendJourney). */
 const KEY = 'ur_journey';
@@ -32,17 +33,24 @@ function source() {
   return { ref, utm };
 }
 
-let j = read();
-if (!j) j = { v: 1, start: Date.now(), src: source(), dev: device(), pages: [], clicks: [] };
-j.pages.push({ p: location.pathname.slice(0, 120), t: Date.now(), s: 0 });
-if (j.pages.length > MAX_PAGES) j.pages = j.pages.slice(-MAX_PAGES);
-write(j);
-const me = j.pages[j.pages.length - 1];
+let j = null;
+let me = null;
+const allowed = () => !!window.urConsent?.get()?.a;
+function start() {
+  if (j || !allowed()) return;
+  j = read() || { v: 1, start: Date.now(), src: source(), dev: device(), pages: [], clicks: [] };
+  j.pages.push({ p: location.pathname.slice(0, 120), t: Date.now(), s: 0 });
+  if (j.pages.length > MAX_PAGES) j.pages = j.pages.slice(-MAX_PAGES);
+  write(j);
+  me = j.pages[j.pages.length - 1];
+}
+start();
+document.addEventListener('ur:consent', (e) => { if (e.detail?.a) start(); });
 
 // how far down this page they got, in %
 let ticking = false;
 addEventListener('scroll', () => {
-  if (ticking) return;
+  if (!me || ticking) return;
   ticking = true;
   requestAnimationFrame(() => {
     ticking = false;
@@ -55,7 +63,7 @@ addEventListener('scroll', () => {
 // every button and link they press: its stable name, else accessible name, else text
 document.addEventListener('click', (e) => {
   const el = e.target instanceof Element ? e.target.closest('a, button, [role="button"]') : null;
-  if (!el || el.closest('#ck')) return;
+  if (!j || !el || el.closest('#ck')) return;
   const l = (el.dataset.track || el.getAttribute('aria-label') || el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
   if (!l) return;
   j.clicks.push({ l, p: location.pathname.slice(0, 120) });
@@ -65,7 +73,7 @@ document.addEventListener('click', (e) => {
 
 /* Sends the visit with a booking or a form. Uses sendBeacon so it survives the page changing. */
 window.urSendJourney = function (kind, extra) {
-  const body = JSON.stringify({ kind, ...extra, internal: !!window.urConsent?.internal, journey: { ...j, now: Date.now() } });
+  const body = JSON.stringify({ kind, ...extra, internal: !!window.urConsent?.internal, journey: j ? { ...j, now: Date.now() } : null });
   try {
     if (navigator.sendBeacon && navigator.sendBeacon('/api/journey', new Blob([body], { type: 'text/plain' }))) return;
   } catch {}
