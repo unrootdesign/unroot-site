@@ -290,3 +290,41 @@ html:has(body.x) { scroll-behavior: smooth; }
 }
 .xq--v .xq__vt p { font-size: clamp(1.15rem, 1.5vw, 1.4rem); }
 .xq--v .xq__vt footer { padding-top: 28px; }
+
+/* ── урок W5 (2026-12-01): новый порядок главной ── */
+/* 1б. строка доказательств: логотип, имя и цифра клиента */
+.xproof { padding-top: clamp(56px, 6vw, 88px); }
+.xproof__l { list-style: none; margin: 0 auto; padding: 22px 0 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--xgap); }
+.xproof__l li { display: grid; grid-template-rows: 40px auto; row-gap: 14px; }
+.xproof__l img { width: auto; max-width: 70%; align-self: center; justify-self: start; opacity: .7; filter: grayscale(1); }
+.xproof__l span { font-size: .92rem; line-height: 1.35; color: var(--ink-3); }
+.xproof__l b { display: block; font-weight: 500; color: var(--ink); }
+/* 2. работы сеткой вместо ленты */
+.xwork--grid { padding-left: var(--xpad); padding-right: var(--xpad); }
+.xgrid { margin-top: clamp(32px, 4vw, 48px); }
+.xgrid__t { row-gap: clamp(28px, 3vw, 44px); }
+.xgrid .xg { width: auto; margin: 0; }
+.xgrid .xg__foot { flex-wrap: wrap; }
+/* 3. четыре предложения */
+.xo { list-style: none; margin: clamp(32px, 4vw, 48px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--xgap); }
+.xo li { padding-top: 18px; border-top: 1px solid var(--line); }
+.xo__n { display: block; font-size: .78rem; color: var(--violet); }
+.xo b { display: block; margin-top: 14px; font-size: 1.25rem; font-weight: 500; letter-spacing: -.02em; }
+.xo p { margin: 10px 0 0; font-size: .95rem; line-height: 1.5; color: var(--ink-2); }
+.xo__note { margin-top: clamp(28px, 3vw, 40px); display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; font-size: 1rem; color: var(--ink-2); }
+/* 6. один способ начать */
+.xstart { padding-bottom: clamp(100px, 10vw, 140px); }
+.xstart__c { min-height: 0; padding: clamp(32px, 5vw, 72px); }
+.xstart__c .xh2 { color: #fff; }
+.xstart__p { margin: 20px 0 0; max-width: 60ch; font-size: 1.05rem; line-height: 1.55; color: color-mix(in srgb, #fff 78%, transparent); }
+.xstart__ctas { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: center; }
+.xstart__call { color: color-mix(in srgb, #fff 78%, transparent); }
+.xstart__call:hover { color: #fff; }
+@media (max-width: 1000px) {
+  .xproof__l { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 28px; }
+  .xo { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 760px) {
+  .xproof__l { grid-template-columns: 1fr 1fr; }
+  .xo { grid-template-columns: 1fr; }
+}

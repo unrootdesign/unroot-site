@@ -16,7 +16,7 @@
   const wide = () => matchMedia('(min-width:961px)').matches;
 
   const BUY_BTN = { label: 'Get a concept, $1,499', href: BUY };
-  const CALL_BTN = { label: 'Book a call', go: 'team' };
+  const CALL_BTN = { label: 'Book a call', href: '/call' };
 
   /* темы: подписи кнопок, слова для распознавания, ответ, куда вести */
   const T = {
@@ -31,27 +31,27 @@
       go: 'reviews', next: ['price', 'call'] },
     price: { chip: 'How much is it?', re: /price|pricing|cost|how much|budget|\$|pay|rate|expensive|cheap|afford|plan/,
       say: 'A homepage concept is $1,499 and takes 7 days. If you start the full website within 60 days, the $1,499 goes toward it. The full website is priced after a call, once we know what you need.',
-      go: 'pricing', btn: [BUY_BTN], next: ['start', 'call'] },
+      go: 'start', btn: [BUY_BTN], next: ['start', 'call'] },
     start: { chip: 'Not sure where to start', re: /start|begin|don.?t know|not sure|where to|first step|confus|advice|what should/,
       say: 'Start with a concept. Send us your website, and in 7 days you click through your new homepage. Then you decide if we build the rest.',
-      go: 'pricing', btn: [BUY_BTN], next: ['concepts', 'call'] },
+      go: 'start', btn: [BUY_BTN], next: ['concepts', 'call'] },
     call: { chip: 'Let’s talk', re: /call|talk|meet|book|contact|email|reach|human|person|discuss|chat with/,
       say: '30 minutes with the people who do the work. You tell us what you are building, we tell you what we would change on your website. No sales pitch.',
-      go: 'team', next: ['price'] },
+      go: 'team', btn: [CALL_BTN], next: ['price'] },
     services: { chip: 'What do you do?', re: /service|what do you do|offer|brand|logo|identity|webflow|framer|design system|social|vibe cod/,
-      say: 'Website design, Webflow and Framer builds, brand identity, design systems, vibe coding and AI setup. Pick a service to see examples.',
+      say: 'A homepage concept in 7 days, a landing page, a full website, or our designers and developers on your website every month.',
       go: 'services', next: ['work', 'price'] },
     handover: { chip: 'Can we edit it ourselves?', re: /edit|update|cms|myself|ourselves|after launch|handover|maintain|support|manage|without you/,
       say: 'Yes. We set up the website so your team edits it by asking AI in plain words, and we show you how on a handover call.',
-      go: 'handover', next: ['call'] },
+      go: 'services', next: ['call'] },
     speed: { chip: 'How fast?', re: /how long|how fast|timeline|deadline|quick|asap|urgent|days|weeks?\b|month/,
       say: 'A concept takes 7 days. A landing page plus a few pages fits into a month.',
-      go: 'pricing', next: ['start', 'call'] },
+      go: 'start', next: ['start', 'call'] },
     jobs: { chip: 'Are you hiring?', re: /job|hiring|career|vacanc|join (you|the team)|work for you|intern/,
       say: 'We are. Open roles and the application form are on the Careers page.',
       btn: [{ label: 'Open Careers', href: '/careers' }], next: ['work'] },
     faq: { chip: 'Other questions', re: /faq|question/,
-      say: 'Here are the questions we get most on calls.', go: 'faq', next: ['call'] },
+      say: 'Here are the questions we get most on calls.', btn: [{ label: 'Open the FAQ', href: '/pricing#faq' }], next: ['call'] },
     hi: { re: /^(hi|hey|hello|yo|hola|sup|good (morning|afternoon|evening))\b/,
       say: 'Hi. What would you like to see first?', next: ['concepts', 'work', 'price', 'start'] },
   };

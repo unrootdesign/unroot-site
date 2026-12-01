@@ -24,10 +24,8 @@ const TOOL: Record<string, string> = {
   Framer: `<svg fill="#0055FF" aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 0h16v8h-8zM4 8h8l8 8H4zM4 16h8v8z"/></svg>`,
   Claude: `<svg fill="#D97757" aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg>`,
 };
-const schema = [{
-  '@context': 'https://schema.org', '@type': 'FAQPage',
-  mainEntity: home.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-}];
+// FAQ и его схема FAQPage переехали на /pricing (урок W5, 2026-12-01)
+const schema: unknown[] = [];
 ---
 <Base title={title} description={description} schema={schema} bodyClass="x">
   <!-- крупная подпись «case studies»: стоит под всеми секциями, видна, пока на экране работы -->
@@ -38,11 +36,10 @@ const schema = [{
     <div class="xw x3 xhero__in">
       <div class="xhero__txt">
         <a class="xbadge" href="https://webflow.com/@unroot-design" target="_blank" rel="noopener"><img src="/images/webflow-certified-partner.svg" alt="Webflow Certified Partner, see our profile" width="156" height="29" /></a>
-        <h1 class="xhero__h">Your new homepage <span>in 7&nbsp;days</span></h1>
-        <p class="xhero__s">Click through your new homepage first. Then we build the full website, and your team runs it with&nbsp;AI.</p>
+        <h1 class="xhero__h">See your new homepage in 7&nbsp;days. <span>Before you pay for the website.</span></h1>
+        <p class="xhero__s">Websites for funded AI and tech startups, designed and built by one team of 5 in&nbsp;Warsaw.</p>
         <div class="xhero__ctas">
           <a class="btn btn--main" href={BUY_CONCEPT}><span>Get a concept, $1,499</span><Tri /></a>
-          <a class="btn btn--line" href={CALL}><span>Discuss a project</span><Tri /></a>
         </div>
         <a class="link xhero__more" href="/concept">How the concept works <Tri /></a>
       </div>
@@ -78,19 +75,21 @@ const schema = [{
     </div>
   </section>
 
-  <!-- 2. Работы: бегущая лента справа налево, при наведении стоит; на фоне крупная серая подпись -->
-  <section class="xs xwork" id="work" aria-label="Case studies">
-    <!-- рукописная подсказка: ленту можно тянуть -->
-    <div class="xhint xwork__hint" aria-hidden="true">
-      <span>drag me</span>
-      <svg viewBox="0 0 150 120" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M18 34C14 14 118 2 136 24c14 18-50 34-104 28C10 50 4 36 20 22c10-8 30-12 46-13"/>
-        <path d="M58 58c-6 22-22 40-46 52"/><path d="M12 110l14-1M12 110l3-13"/>
-      </svg>
+  <!-- 1б. Доказательства сразу под героем: клиент и его цифра -->
+  <section class="xs xproof" id="clients" aria-label="Clients">
+    <ul class="xw xproof__l">
+      {home.proof.map(c => <li><img src={`${M}logos/${c.logo}.png`} alt={c.name} style={`height:${c.h}px`} loading="lazy" /><span><b>{c.name}</b>{c.fact}</span></li>)}
+    </ul>
+  </section>
+  <!-- 2. Работы: 5 кейсов сеткой (лента убрана, урок W5 2026-12-01); на фоне крупная серая подпись -->
+  <section class="xs xwork xwork--grid" id="work" aria-label="Case studies">
+    <div class="xw">
+      <p class="tag xtag"><i></i>Work</p>
+      <h2 class="xh2 xh2--wide">From a $125M fund <span>to a $44K Kickstarter</span></h2>
     </div>
-    <div class="xmq" id="xRow">
-      <div class="xmq__t">
-        {[0, 1].map(copy => home.work.map(w => {
+    <div class="xw xgrid">
+      <div class="x3 xgrid__t">
+        {[0].map(copy => home.work.map(w => {
           const href = w.cs ? `/case-studies/${w.cs}` : w.url;
           const hide = copy === 1;
           return (
@@ -113,11 +112,39 @@ const schema = [{
     </div>
   </section>
 
-  <!-- 3. Отзывы: слева отзыв в узкой колонке, справа логотипы клиентов -->
+  <!-- 3. Что мы делаем: 4 живых предложения, от концепта до команды на месяц -->
+  <section class="xs" id="services" aria-label="Services">
+    <div class="xw">
+      <p class="tag xtag"><i></i>Services</p>
+      <h2 class="xh2 xh2--wide">From a 7-day concept <span>to a monthly team</span></h2>
+      <ol class="xo">
+        {home.offers.map((o, i) => <li><span class="xo__n">{pad(i + 1)}</span><b>{o.name}</b><p>{o.d}</p></li>)}
+      </ol>
+      <p class="xo__note">Your team edits it after by asking AI, in plain words. <a class="link" href="/services">All services <Tri /></a></p>
+    </div>
+  </section>
+  <!-- 4. Кто мы: люди на созвоне делают работу -->
+  <section class="xs" id="team" aria-label="Team">
+    <div class="xw">
+      <div class="x3 xt">
+        <div class="s2">
+          <p class="tag xtag"><i></i>Team</p>
+          <h2 class="xh2">The people on the call <span>do the work</span></h2>
+          <p class="xt__p">A team of 5 in Warsaw, no account managers in between. You get a Slack channel with the designers and a status every Friday.</p>
+        </div>
+        <div class="xt__nums">
+          <div><b>9</b><span>years</span></div>
+          <div><b>100+</b><span>projects</span></div>
+          <div><b>$130M+</b><span>raised by our clients</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- 5. Отзывы, по одному: слева отзыв в узкой колонке, справа логотипы клиентов -->
   <section class="xs" id="reviews" aria-label="Reviews">
     <div class="xw">
       <p class="tag xtag"><i></i>Testimonials</p>
-      <h2 class="xh2">What clients say <span>after</span></h2>
+      <h2 class="xh2">3 reviews on Trustpilot, <span>all 5 stars</span></h2>
       <div class="x3 xr">
         <div class="xq s2" id="xq">
           {home.quotes.map((q, i) => (
@@ -158,122 +185,20 @@ const schema = [{
     </div>
   </section>
 
-  <!-- 4. Цены: 2 пути. Концепт с ценой или созвон, на котором оцениваем полный сайт -->
-  <section class="xs" id="pricing" aria-label="Pricing">
+  <!-- 6. Один способ начать: концепт, созвон ссылкой -->
+  <section class="xs xstart" id="start" aria-label="Start">
     <div class="xw">
-      <p class="tag xtag"><i></i>Pricing</p>
-      <h2 class="xh2">2 ways <span>to start</span></h2>
-      <div class="xp__links"><a class="link" href="/pricing">How pricing works <Tri /></a><a class="link" href="/concept">How the concept works <Tri /></a></div>
-      <div class="xp xp--2">
-        <article class="xp__c xp__c--concept">
-          <canvas class="stars" data-d=".3" aria-hidden="true"></canvas>
-          <p class="xp__n">Not sure where to start?</p>
-          <p class="xp__p">$1,499<small>homepage concept, 7 days</small></p>
-          <ul class="xp__list">
-            <li>3–4 homepage sections with our direction for your product</li>
-            <li>A live preview you can click through and share with your team</li>
-            <li>The files are yours to keep and build on</li>
-            <li>The $1,499 goes toward the full website if you start within 60 days</li>
-            <li>No revisions: it is our vision for your product, and we discuss changes on a call after it</li>
-          </ul>
-          <a class="btn btn--main xp__btn" href={BUY_CONCEPT}><span>Get a concept, $1,499</span><Tri /></a>
-        </article>
-        <article class="xp__c">
-          <p class="xp__n">Know what you need?</p>
-          <p class="xp__p">Let’s talk<small>full website, priced after a call</small></p>
-          <p class="xp__d">The price depends on what you need. Tell us about the project in a 30 minute call, and we send you an estimate. You can also start with the concept and price the rest after it.</p>
-          <a class="btn btn--line xp__btn" href={CALL}><span>Discuss a project</span><Tri /></a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. Услуги: слева тег, заголовок и список до низа кадра; справа кадр вровень с заголовком, в своей пропорции -->
-  <section class="xs" id="services" aria-label="Services">
-    <div class="xw">
-      <div class="x3 xsv">
-        <div class="xsv__l">
-          <p class="tag xtag"><i></i>Services</p>
-          <h2 class="xh2">What we <span>do</span></h2>
-          <ol class="xsv__list">
-            {home.services.map((s, i) => <li><button type="button" class={i === 0 ? 'on' : ''} data-i={i}><span>{pad(i + 1)}</span>{s.name}</button></li>)}
-          </ol>
-          <ul class="xsv__more">
-            {[['/web-design/ai-startups', 'AI startups'], ['/web-design/fintech', 'Fintech'], ['/web-design/healthtech', 'Healthtech'], ['/web-design/seed-stage-startups', 'Seed stage'], ['/web-design/ai-mvp-redesign', 'AI MVP redesign'], ['/web-development/webflow-agency-for-startups', 'Webflow agency for startups'], ['/web-development/webflow-agency-warsaw', 'Webflow agency in Warsaw']]
-              .map(([h, l]) => <li><a class="link" href={h}>{l} <Tri /></a></li>)}
-          </ul>
-        </div>
-        <div class="xsv__media s2">
-          {home.services.map((s, i) => (
-            <figure class={`xsv__m${i === 0 ? ' on' : ''}`} data-i={i}>
-              <div class="xsv__v" style={`aspect-ratio:${s.ratio}`}>
-                {s.video
-                  ? <video src={`${M}${s.video}.mp4`} poster={`${M}${s.video}.jpg`} muted loop playsinline preload="none"></video>
-                  : s.images.map((x, k) => <img src={`${M}${x}.jpg`} alt={k === 0 ? s.name : ''} class={k === 0 ? 'on' : ''} loading="lazy" />)}
-              </div>
-              <figcaption>{s.tags.join(', ')}</figcaption>
-            </figure>
-          ))}
+      <div class="xp__c xp__c--concept xstart__c">
+        <canvas class="stars" data-d=".3" aria-hidden="true"></canvas>
+        <h2 class="xh2 xh2--wide">Start with your new homepage</h2>
+        <p class="xstart__p">Send us a link to your website. In 7 days you click through your new homepage, animated. $1,499, and it counts toward the full website if you start within 60 days. If it’s not your direction, you keep the files and we stop there.</p>
+        <div class="xstart__ctas">
+          <a class="btn btn--main" href={BUY_CONCEPT}><span>Get a concept, $1,499</span><Tri /></a>
+          <a class="link xstart__call" href={CALL}>Not sure yet? Book a 30 minute call with the people who do the work <Tri /></a>
         </div>
       </div>
     </div>
   </section>
-
-  <!-- 6. Процесс: 3 шага (концепт, дизайн, сборка), над ними полоса с частицами, которые летят к воронке, у шагов инструменты -->
-  <section class="xs" id="handover" aria-label="Process">
-    <div class="xw">
-      <p class="tag xtag"><i></i>Process</p>
-      <h2 class="xh2 xh2--wide">A website your team runs <span>without us</span></h2>
-      <p class="xho__lede">You come with a project. We start with a concept, design every page and build the website, then show your team how to run it. After that you change anything without waiting for us, and we are a message away if you need help.</p>
-      <!-- над шагами полоса с луной в 3 фазах: её рисуют волшебной палочкой (курсором) или она рисуется сама (x.js) -->
-      <canvas class="xpr__flow" aria-hidden="true"></canvas>
-      <div class="xhint xpr__hint" aria-hidden="true">
-        <span>hover me</span>
-        <svg viewBox="0 0 200 90" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M52 36c-4 18-22 34-48 42"/><path d="M4 78l15 1M4 78l9-12"/>
-        </svg>
-      </div>
-      <ol class="x3 xpr">
-        {home.handover.map((h, i) => (
-          <li>
-            <span class="xpr__n">{pad(i + 1)} · {h.k}</span>
-            <b>{h.t}</b>
-            <p>{h.d}</p>
-            <ul class="xpr__tools">{h.tools.map(t => <li>{TOOL[t] && <Fragment set:html={TOOL[t]} />}{t}</li>)}</ul>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
-  <!-- 7. Созвон: сверху текст и цифры, календарь на всю ширину -->
-  <section class="xs" id="team" aria-label="Contact">
-    <div class="xw">
-      <div class="x3 xt">
-        <div class="s2">
-          <p class="tag xtag"><i></i>Contact</p>
-          <h2 class="xh2">Book a call with <span>the people who do the work</span></h2>
-          <p class="xt__p">We are a team of 5 in Warsaw, no account managers in between. In 30 minutes you tell us what you are building, and we tell you what we would change on your website and how we can start. No sales pitch.</p>
-        </div>
-        <div class="xt__nums">
-          <div><b>9</b><span>years</span></div>
-          <div><b>100+</b><span>brands</span></div>
-          <div><b>$130M+</b><span>raised by clients</span></div>
-        </div>
-      </div>
-      <div class="xt__cal" id="xCal"><p>Loading calendar</p></div>
-    </div>
-  </section>
-
-  <!-- 8. FAQ -->
-  <section class="xs" id="faq" aria-label="FAQ">
-    <div class="xw x3 xfaq">
-      <div><p class="tag xtag"><i></i>FAQ</p>
-      <h2 class="xh2">Questions we get <span>on calls</span></h2></div>
-      <div class="s2">{home.faq.map(f => <details class="fq"><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
-    </div>
-  </section>
-
   <!-- плавающий чат «Ask us anything» -->
   <button class="chat-fab" type="button" aria-expanded="false" aria-controls="chat"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/></svg>Ask us anything</button>
   <div class="chat" id="chat" data-buy={BUY_CONCEPT} role="dialog" aria-label="Ask Unroot">

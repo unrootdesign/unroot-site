@@ -49,32 +49,6 @@ export const home = {
  ],
  "work": [
   {
-   "slug": "dreamie",
-   "stat": "$550K",
-   "statLabel": "raised",
-   "shots": 4,
-   "cs": "dreamie",
-   "name": "Ambient Dreamie",
-   "year": "2025",
-   "kind": "Healthtech",
-   "scope": "Web design / dev",
-   "url": "https://www.helloambient.com/",
-   "desc": "Brand, 3D and website for a sleep tech startup. They raised $550K, then $44K from 158 backers on Kickstarter."
-  },
-  {
-   "slug": "switch",
-   "stat": "100K+",
-   "statLabel": "active users",
-   "shots": 4,
-   "cs": "switch",
-   "name": "Switch",
-   "year": "2025",
-   "kind": "Fintech",
-   "scope": "Web design / dev",
-   "url": "https://www.joinswitch.co",
-   "desc": "Website for a group finance app with 100K+ active users: shared accounts, MoneyPools and instant payments."
-  },
-  {
    "slug": "javelin",
    "stat": "$125M",
    "statLabel": "fund",
@@ -98,7 +72,33 @@ export const home = {
    "kind": "Fintech",
    "scope": "Web design / dev",
    "url": "https://www.trustyfy.com/",
-   "desc": "Website for a payments startup with $6.8M in funding: crypto and fiat, wallets and cards in one app."
+   "desc": "Website for a payments startup with $6.8M in funding: crypto and fiat in one app."
+  },
+  {
+   "slug": "switch",
+   "stat": "100K+",
+   "statLabel": "college students",
+   "shots": 4,
+   "cs": "switch",
+   "name": "Switch",
+   "year": "2025",
+   "kind": "Fintech",
+   "scope": "Web design / dev",
+   "url": "https://www.joinswitch.co",
+   "desc": "Website for a group finance app used by 100K+ college students: shared accounts and instant payments."
+  },
+  {
+   "slug": "dreamie",
+   "stat": "$44K",
+   "statLabel": "on Kickstarter",
+   "shots": 4,
+   "cs": "dreamie",
+   "name": "Ambient Dreamie",
+   "year": "2025",
+   "kind": "Healthtech",
+   "scope": "Web design / dev",
+   "url": "https://www.helloambient.com/",
+   "desc": "Brand, 3D and website for a sleep tech device. Live 3 weeks before the Kickstarter opened, then 158 backers."
   },
   {
    "slug": "epsilon",
@@ -111,7 +111,7 @@ export const home = {
    "kind": "Medtech",
    "scope": "Web design / dev",
    "url": "https://epsilonhealth.webflow.io/",
-   "desc": "Website for a MedTech company that rebuilds radiology workflows to cut diagnostic delays and radiologist burnout."
+   "desc": "Website for a medtech company that rebuilds radiology workflows."
   }
  ],
  /* логотипы клиентов слева от отзывов, h: высота в px, чтобы они выглядели одного веса */
@@ -124,6 +124,21 @@ export const home = {
   { "slug": "trustyfy", "name": "Trustyfy", "h": 24 },
   { "slug": "epsilon", "name": "Epsilon Health", "h": 20 },
   { "slug": "leadgains", "name": "Leadgains", "h": 20 }
+ ],
+ /* строка доказательств под героем: клиент и его цифра (brain/agency/proof.md, «Numbers we use») */
+ "proof": [
+  { "logo": "javelin", "name": "Javelin VP", "fact": "$125M fund", "h": 26 },
+  { "logo": "trustyfy", "name": "Trustyfy", "fact": "$6.8M raised", "h": 24 },
+  { "logo": "sintra", "name": "Sintra", "fact": "$17M seed", "h": 22 },
+  { "logo": "switch", "name": "Switch", "fact": "100K+ college students", "h": 36 },
+  { "logo": "ambient", "name": "Dreamie", "fact": "$44K on Kickstarter", "h": 36 }
+ ],
+ /* «что мы делаем»: 4 живых предложения (brain/agency/offers.md) */
+ "offers": [
+  { "name": "Homepage concept", "d": "7 days, hero and 3–4 sections you can click through." },
+  { "name": "Landing page", "d": "1 page, designed and built, live in 2–3 weeks." },
+  { "name": "Full website", "d": "5–10 pages, written, designed, built and live before your launch or raise." },
+  { "name": "Website Team", "d": "Our designers and developers on your website every month, in your Slack." }
  ],
  "quotes": [
   {
@@ -149,14 +164,7 @@ export const home = {
    "url": "https://www.trustpilot.com/reviews/68dad10cbf77717f3c8e7895"
   },
   {
-   "text": "As the co-founder of Wow House Studio, I can confidently say that working with Unroot has been a game-changer for our projects. Adam and his team excel in both design and development, consistently delivering high-quality work with clear and timely communication.",
-   "name": "Jonah Neuss",
-   "role": "Wow House Studio",
-   "avatar": "jonah",
-   "url": "https://www.trustpilot.com/reviews/68800cfb2b8ce173b31d4fce"
-  },
-  {
-   "text": "Adam and Nikita from Unroot are great guys to work with, super organized, clear timelines, and they just get it. The designs are honestly some of the coolest stuff I have seen out there. If you are on a search for truly creative and unique web designs, these guys know what they are doing.",
+   "text": "Super organized, clear timelines, and they just get it. The designs are honestly some of the coolest stuff I have seen out there.",
    "name": "Rokas Judickas",
    "role": "Founding designer at Sintra.ai",
    "avatar": "rokas",

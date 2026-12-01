@@ -491,7 +491,7 @@
     if (csBg && work) { const r = work.getBoundingClientRect(); csBg.classList.toggle('on', r.top < innerHeight * .3 && r.bottom > innerHeight * .7); }
     const nowVis = hero.getBoundingClientRect().bottom > 0;
     if (nowVis !== heroVisible) { heroVisible = nowVis; if (nowVis) { if (!paused) resume(); } else { const p = paused; pause(); paused = p; } }
-    if ($('#team').getBoundingClientRect().top < innerHeight * 2) bootCal();
+    if ($('#xCal') && $('#team').getBoundingClientRect().top < innerHeight * 2) bootCal();
   }
   let st = false;
   addEventListener('scroll', () => { if (!st) { st = true; requestAnimationFrame(() => { st = false; onScroll(); }); } }, { passive: true });

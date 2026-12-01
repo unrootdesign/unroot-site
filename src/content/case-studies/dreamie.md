@@ -4,7 +4,7 @@ seoTitle: "Dreamie | Unroot Design"
 seoDescription: "Dreamie · Brand · Website · AI Hardware · $44K Kickstarter"
 slug: dreamie
 client: "Dreamie"
-year: "2025 - Present"
+year: "2024 – Present"
 order: 1
 tags: ["brand", "3d-design", "website", "healthtech"]
 cardDescription: "Wellness company creating light-based products designed to improve sleep, relaxation, and well-being."
