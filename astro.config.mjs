@@ -5,5 +5,5 @@ export default defineConfig({
   site: 'https://unroot.design',
   trailingSlash: 'never',
   build: { format: 'file' },
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !page.includes('/thank-you') })],
 });

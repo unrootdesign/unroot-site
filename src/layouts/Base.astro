@@ -2,6 +2,8 @@
 import '../styles/base.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import CookieBanner from '../components/CookieBanner.astro';
+import consentJs from '../scripts/consent.js?raw';
 
 export interface Props {
   title: string;                 // <title> — переносится из Webflow ДОСЛОВНО
@@ -41,7 +43,6 @@ const cleanPath = canonical
   .replace(/\/+$/, '') || '/';
 const canonicalURL = new URL(cleanPath, site).href.replace(/\/$/, '') || site;
 const ogImageURL = new URL(ogImage, site).href;
-const GTM = 'GTM-WSGJLFR';
 // превью-сборки Cloudflare (любая ветка, кроме main) закрыты от поиска и не пишут аналитику
 const BRANCH = process.env.WORKERS_CI_BRANCH || '';
 const PREVIEW = BRANCH !== '' && BRANCH !== 'main';
@@ -51,6 +52,8 @@ const PREVIEW = BRANCH !== '' && BRANCH !== 'main';
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- consent first: Consent Mode v2 denied by default, tags only after a yes, only on unroot.design -->
+  <script is:inline set:html={consentJs}></script>
 
   <title>{title}</title>
   <meta name="description" content={description} />
@@ -82,21 +85,15 @@ const PREVIEW = BRANCH !== '' && BRANCH !== 'main';
     <script type="application/ld+json" set:html={JSON.stringify(s)} />
   ))}
 
-  {!PREVIEW && <script is:inline define:vars={{ GTM }}>
-    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
-    var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
-    j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer',GTM);
-  </script>}
 </head>
 <body class={bodyClass}>
-  {!PREVIEW && <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${GTM}`}
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>}
 
   <a class="skip-link" href="#main">Skip to content</a>
   {!bare && !noNav && <Nav crumb={crumb} />}
   <main id="main"><slot /></main>
   {!bare && <Footer />}
+  <CookieBanner />
   <script>import '../scripts/site.js';</script>
+  <script>import '../scripts/track.js';</script>
 </body>
 </html>

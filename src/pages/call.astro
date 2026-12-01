@@ -35,5 +35,17 @@ const description = "Book a 30 minute call with Unroot Design to talk about your
   (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
   Cal("init", "30min", { origin: "https://cal.com" });
   Cal.ns["30min"]("inline", { elementOrSelector: "#my-cal-inline", config: { layout: "month_view", theme: "light" }, calLink: "unrootdesign/30min" });
+  /* after a booking: go to our own thank-you page, which counts it once (booking_success) */
+  (function () {
+    var done = false;
+    function go(e) {
+      if (done) return; done = true;
+      var d = (e && e.detail && e.detail.data) || {};
+      var uid = d.uid || (d.booking && d.booking.uid) || '';
+      location.href = '/thank-you' + (uid ? '?uid=' + encodeURIComponent(uid) : '');
+    }
+    Cal.ns["30min"]("on", { action: "bookingSuccessfulV2", callback: go });
+    Cal.ns["30min"]("on", { action: "bookingSuccessful", callback: go });
+  })();
   Cal.ns["30min"]("ui", { theme: "light", hideEventTypeDetails: false, layout: "month_view", cssVarsPerTheme: { light: { "cal-brand": "#8961E7" } } });
 </script>

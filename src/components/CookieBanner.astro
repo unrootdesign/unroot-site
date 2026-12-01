@@ -1,0 +1,69 @@
+---
+/* Cookie banner. Shows until the visitor chooses; the footer link "Cookie settings" opens it again.
+   The choice is handled by src/scripts/consent.js (window.urConsent). */
+---
+<div class="ck" id="ck" role="dialog" aria-modal="false" aria-labelledby="ck-h" hidden>
+  <p class="ck__h" id="ck-h">Cookies</p>
+  <p class="ck__p">We use cookies to see how people use this website (Google Analytics, Microsoft Clarity) and, if you allow it, to measure our ads (Meta). Nothing loads until you choose. <a href="/privacy">Privacy Policy</a></p>
+  <div class="ck__opts" id="ck-opts" hidden>
+    <label><input type="checkbox" checked disabled /> <span><b>Needed</b> Keeps your choice. Always on.</span></label>
+    <label><input type="checkbox" id="ck-a" /> <span><b>Analytics</b> Google Analytics and Microsoft Clarity: which pages people read and where they get stuck.</span></label>
+    <label><input type="checkbox" id="ck-m" /> <span><b>Ads</b> Meta pixel: whether our ads bring people here.</span></label>
+  </div>
+  <div class="ck__btns">
+    <button type="button" class="ck__b ck__b--main" data-ck="all">Accept all</button>
+    <button type="button" class="ck__b" data-ck="none">Reject all</button>
+    <button type="button" class="ck__b ck__b--text" data-ck="more" id="ck-more">Settings</button>
+    <button type="button" class="ck__b ck__b--text" data-ck="save" id="ck-save" hidden>Save my choice</button>
+  </div>
+</div>
+
+<style>
+  .ck { position: fixed; z-index: 100; left: 16px; bottom: 16px; width: min(420px, calc(100vw - 32px)); padding: 20px;
+    background: var(--white); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 12px 40px rgba(22,22,26,.14); font-size: .92rem; line-height: 1.45; }
+  .ck[hidden] { display: none; }
+  .ck__h { font-weight: 500; font-size: 1.02rem; margin-bottom: 6px; }
+  .ck__p { color: var(--ink-2); }
+  .ck__p a { color: inherit; text-decoration: underline; }
+  .ck__opts { display: grid; gap: 10px; margin-top: 14px; }
+  .ck__opts[hidden] { display: none; }
+  .ck__opts label { display: flex; gap: 10px; align-items: flex-start; color: var(--ink-2); }
+  .ck__opts b { color: var(--ink); font-weight: 500; margin-right: 4px; }
+  .ck__opts input { margin-top: 4px; accent-color: var(--violet); }
+  .ck__btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .ck__b { font: inherit; font-weight: 500; padding: 10px 16px; border: 1px solid var(--ink); background: var(--white); color: var(--ink); cursor: pointer; }
+  .ck__b--main { background: var(--ink); color: var(--white); }
+  .ck__b--text { border-color: transparent; text-decoration: underline; padding-inline: 8px; }
+  .ck__b[hidden] { display: none; }
+  .ck__b:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
+</style>
+
+<script>
+  const box = document.getElementById('ck') as HTMLElement;
+  const opts = document.getElementById('ck-opts') as HTMLElement;
+  const a = document.getElementById('ck-a') as HTMLInputElement;
+  const m = document.getElementById('ck-m') as HTMLInputElement;
+  const more = document.getElementById('ck-more') as HTMLElement;
+  const save = document.getElementById('ck-save') as HTMLElement;
+  const C = (window as any).urConsent;
+
+  function open(withOptions: boolean) {
+    const c = C?.get();
+    a.checked = !!c?.a; m.checked = !!c?.m;
+    opts.hidden = !withOptions; save.hidden = !withOptions; more.hidden = withOptions;
+    box.hidden = false;
+  }
+  function choose(c: { a: boolean; m: boolean }) { C?.set(c); box.hidden = true; }
+
+  box.addEventListener('click', (e) => {
+    const k = (e.target as HTMLElement).closest('[data-ck]')?.getAttribute('data-ck');
+    if (k === 'all') choose({ a: true, m: true });
+    else if (k === 'none') choose({ a: false, m: false });
+    else if (k === 'more') open(true);
+    else if (k === 'save') choose({ a: a.checked, m: m.checked });
+  });
+  document.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('[data-cookie-settings]')) { e.preventDefault(); open(true); }
+  });
+  if (C && !C.get()) open(false);
+</script>

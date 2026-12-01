@@ -178,7 +178,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
           body: JSON.stringify({ ...data, access_key: key, subject: `New application: ${data.role || 'role not set'}`, from_name: 'Unroot Careers', replyto: data.email }),
         });
         const json = await res.json();
-        if (json.success) { form.reset(); status.className = 'cr__status mono ok'; status.textContent = 'Thank you. Your application is in.'; }
+        if (json.success) { (window as any).urTrack?.('job_application', { role: String(data.role || '').slice(0, 80) }); form.reset(); status.className = 'cr__status mono ok'; status.textContent = 'Thank you. Your application is in.'; }
         else throw new Error(json.message);
       } catch {
         status.className = 'cr__status mono err'; status.textContent = 'Something went wrong. Try again or write to adam@unroot.design.';

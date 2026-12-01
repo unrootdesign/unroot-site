@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import Tri from '../components/Tri.astro';
+/* Booking thank-you page. Cal.com sends people here after every booking (embed on /call, and the redirect
+   set on the event type). Noindex, not in the menu or the sitemap. Counts booking_success once per booking.
+   "Intake funnels" (cohort W5 Thursday) fills it with what to read before the call. */
+const title = 'Your call is booked | Unroot Design';
+const description = 'Your call with Unroot Design is booked.';
+---
+<Base title={title} description={description} noindex>
+  <header class="phead">
+    <div class="wrap">
+      <p class="tag"><i></i>Booked</p>
+      <h1 class="h1">Your call <span class="acc">is booked</span></h1>
+      <p class="lede">The calendar invite is in your email. Before the call, have a look at what we built for founders like you.</p>
+      <div class="ctas" style="margin-top: 32px;">
+        <a class="btn btn--main" href="/#work" data-track="thanks_work"><span>See our work</span><Tri /></a>
+      </div>
+    </div>
+  </header>
+</Base>
+
+<script>
+  /* Count the booking once. A reload or a second visit with the same booking never counts again. */
+  const uid = new URLSearchParams(location.search).get('uid') || '';
+  const ref = (() => { try { return new URL(document.referrer); } catch { return null; } })();
+  // came from a booking: Cal.com itself, or our /call page (the embed redirects the whole page)
+  const fromCal = !!ref && (/(^|\.)cal\.com$/.test(ref.hostname) || (ref.hostname === location.hostname && ref.pathname.startsWith('/call')));
+  function count() {
+    if (!uid && !fromCal) return; // someone opened the page by hand: not a booking
+    const key = 'ur_booked_' + (uid || 'ref-' + Math.floor(Date.now() / 600000));
+    let seen = false;
+    try { seen = localStorage.getItem(key) === '1'; } catch {}
+    if (!seen) {
+      const sent = (window as any).urTrack?.('booking_success', { booking_tool: 'cal.com', event_type: '30min' });
+      (window as any).urAds?.('Schedule');
+      if (sent) { try { localStorage.setItem(key, '1'); } catch {} }
+    }
+  }
+  count();
+  document.addEventListener('ur:consent', count); // if they accept the banner on this page
+</script>
