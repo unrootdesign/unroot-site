@@ -1,0 +1,68 @@
+---
+import LandingPage from '../../components/LandingPage.astro';
+import { service } from '../../data/schema';
+// Сервисная страница по уроку W5. Цены: brain/agency/pricing.md «What's public»; состав: brain/agency/scope.md «Full website»
+const title = "Startup website design and build, 5–10 pages | Unroot Design";
+const description = "5–10 pages, written, designed and built, live in 4–6 weeks before your launch or raise. From $10,000.";
+const path = '/services/full-website';
+---
+<LandingPage title={title} description={description}
+  media="dreamie"
+  crumbs={[{ name: 'Home', href: '/' }, { name: 'Services', href: '/services' }, { name: 'Full website' }]}
+  h1="A full website, <span>live before your launch or raise</span>"
+  lede="5–10 pages, written, designed and built by one team. Live in 4–6 weeks, from $10,000."
+  sections={[
+    { h: 'When you <span>need it</span>', blocks: [{ kind: 'steps', items: [
+      { d: '"Our website is a template we rushed out."' },
+      { d: '"We built it before we knew our product. Now it is vague."' },
+      { d: '"It looks like a one-person project, and we are a real company now."' },
+      { d: '"People glance at it and don’t get what we do."' },
+    ]}]},
+    { h: 'Work', blocks: [
+      { kind: 'work', items: [
+        { slug: 'dreamie', html: '<b>Ambient Dreamie</b>: brand, 3D and the launch website, live 3 weeks before the Kickstarter. Then $44K from 158 backers.' },
+        { slug: 'javelin', html: '<b>Javelin VP</b>: a new website for a $125M seed and Series A fund, moved from WordPress to Webflow. Their team now updates it without a developer.' },
+        { slug: 'epsilon', html: '<b>Epsilon Health</b>: a concept first, then the website with light motion, built in Webflow.' },
+      ]},
+    ]},
+    { h: 'What <span>you get</span>', blocks: [{ kind: 'tiles', items: [
+      '5–10 pages, listed before we start. For example Home, Product, Pricing, About, Blog, Book a call.',
+      'The copy for every page, written with you first.',
+      '1 visual direction for the whole website, plus a simple design system.',
+      'The build in code with Claude, Webflow or Framer, with a CMS for your blog, updates or case studies.',
+      '2 rounds of changes, a handover call, and 14 days of bug fixes after launch.',
+      'All files are yours once it is paid: Figma, the code or the project, assets.',
+    ]}]},
+    { h: 'How it goes, <span>4–6 weeks</span>', blocks: [{ kind: 'steps', items: [
+      { t: 'Kickoff.', d: 'A 30 minute call: the pages, the date, and who approves the design.' },
+      { t: 'Copy.', d: 'What each page says, agreed before any design.' },
+      { t: 'Homepage design.', d: 'It sets the direction for every page. Round 1 of changes.' },
+      { t: 'Inner pages.', d: 'All pages in the same direction. Round 2 of changes.' },
+      { t: 'Build.', d: 'Responsive, fast, with the CMS and your forms connected.' },
+      { t: 'Launch and handover.', d: 'Staging check, launch, and a recorded call so your team can run it.' },
+    ]}]},
+    { h: 'What it <span>costs</span>', blocks: [{ kind: 'text', big: true, html: [
+      'From $10,000. Motion, 3D and a product video can be added, priced on the call. 50% to start, 40% when the design is approved, 10% at launch. See all prices on the <a href="/pricing">pricing page</a>.',
+    ]}]},
+    { h: 'What clients <span>say</span>', blocks: [
+      { kind: 'quote', text: '“Adam and the Unroot team delivered a standout launch site for us. Collaboration was smooth from design through build, and they handled every detail with care.”', name: 'Adrian Canoso', role: 'CEO and Co-Founder at Ambient Dreamie', avatar: 'adrian' },
+    ]},
+    { h: 'Related <span>services</span>', blocks: [{ kind: 'links', items: [
+      { label: 'Landing page', href: '/services/landing-page' },
+      { label: 'Homepage concept', href: '/concept' },
+      { label: 'Motion and 3D', href: '/services/motion-3d' },
+      { label: 'Website Team, monthly', href: '/services/website-team' },
+    ]}]},
+  ]}
+  faqTitle="Full website <span>questions</span>"
+  faq={[
+    { q: 'How long does it take?', a: '4–6 weeks. The date depends on your copy and your reviews: you get 4 working days for each round.' },
+    { q: 'Who works on it?', a: 'A senior designer and a senior developer, the same people from start to finish. Adam reviews everything before you see it.' },
+    { q: 'How many rounds of changes?', a: '2. Round 1 on the homepage, which sets the direction. Round 2 on the inner pages. More rounds are scoped separately.' },
+    { q: 'Do I need the concept first?', a: 'No, but it helps. The $1,499 concept goes toward the website if you start within 60 days.' },
+    { q: 'Can my team edit it after launch?', a: 'Yes. In the CMS, or by asking AI in plain words. We show your team how on the handover call.' },
+    { q: 'What is not included?', a: 'Brand or logo, screens inside your product, Shopify or WordPress builds, more than 1 language, and hosting or tool fees.' },
+  ]}
+  closing="Launch or raise coming up? Tell us the date."
+  extraSchema={[service('Full website design and build', 'Website design', description, path)]}
+/>

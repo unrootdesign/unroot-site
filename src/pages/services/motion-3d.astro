@@ -1,0 +1,61 @@
+---
+import LandingPage from '../../components/LandingPage.astro';
+import { service } from '../../data/schema';
+// Сервисная страница по уроку W5. Цена Motion не публичная (brain/agency/pricing.md): «priced on the call»
+const title = "Motion, 3D and product visuals for startup websites | Unroot Design";
+const description = "Scroll animation, 3D product renders and a short intro video, so visitors see your product instead of reading about it.";
+const path = '/services/motion-3d';
+---
+<LandingPage title={title} description={description}
+  media="dreamie"
+  crumbs={[{ name: 'Home', href: '/' }, { name: 'Services', href: '/services' }, { name: 'Motion and 3D' }]}
+  h1="Motion and 3D <span>that show the product</span>"
+  lede="Scroll animation, 3D renders and a short intro video, so visitors see what your product does instead of reading a paragraph."
+  sections={[
+    { h: 'When you <span>need it</span>', blocks: [{ kind: 'steps', items: [
+      { d: '"Our product feels flat and static on the website."' },
+      { d: '"We sell a device, and most agency work is SaaS."' },
+      { d: '"Our website looks weaker than our technology."' },
+      { d: '"Investors need to see it working in 1 minute."' },
+    ]}]},
+    { h: 'Work', blocks: [
+      { kind: 'work', items: [
+        { slug: 'dreamie', html: '<b>Ambient Dreamie</b>: brand, at least 17 3D renders and the launch website, with 7 versions of the hero. Then $44K on Kickstarter.' },
+        { slug: 'trustyfy', html: '<b>Trustyfy</b>: animated concepts that explain crypto payments to people outside crypto, then the website.' },
+      ]},
+    ]},
+    { h: 'What <span>you get</span>', blocks: [{ kind: 'tiles', items: [
+      'Scroll animation and interactions that explain how the product works.',
+      '3D renders of your device or product, made for your brand, not from a stock library.',
+      'A 1-minute intro video for the homepage, launches and investor meetings.',
+      'Animated concepts to agree the look before the full build.',
+    ]}]},
+    { h: 'How it goes', blocks: [{ kind: 'steps', items: [
+      { t: 'Show us the product.', d: 'The device, the interface or the flow, and what people must understand.' },
+      { t: 'Concepts.', d: 'Animated directions first, so you see the motion, not a description of it.' },
+      { t: 'Production.', d: 'Renders, animation and video, reviewed by Adam before you see them.' },
+      { t: 'On the website.', d: 'Built in light enough to keep the page fast on a phone.' },
+    ]}]},
+    { h: 'What it <span>costs</span>', blocks: [{ kind: 'text', big: true, html: [
+      'Usually added to a <a href="/services/full-website">full website</a> and priced on the call, because it depends on the product and the scope. Want to see the direction first? Start with the <a href="/concept">$1,499 homepage concept</a>, animated.',
+    ]}]},
+    { h: 'What clients <span>say</span>', blocks: [
+      { kind: 'quote', text: '“As a designer, I appreciated their can-do approach to exploring and refining ideas, then implementing them faithfully in production.”', name: 'Adrian Canoso', role: 'CEO and Co-Founder at Ambient Dreamie', avatar: 'adrian' },
+    ]},
+    { h: 'Related <span>services</span>', blocks: [{ kind: 'links', items: [
+      { label: 'Full website', href: '/services/full-website' },
+      { label: 'Brand identity', href: '/services/brand-identity' },
+      { label: 'Websites for healthtech', href: '/web-design/healthtech' },
+      { label: 'Homepage concept', href: '/concept' },
+    ]}]},
+  ]}
+  faqTitle="Motion and 3D <span>questions</span>"
+  faq={[
+    { q: 'Will animation slow the website down?', a: 'Not if it is built right. We keep motion light, load video only when it is on screen, and check the speed on a phone.' },
+    { q: 'Do we need a 3D model of our product?', a: 'It helps. If you have CAD files or photos, we start from them.' },
+    { q: 'Can you do it without the full website?', a: 'Yes, for a launch or a campaign. We price it on the call.' },
+    { q: 'Do you use AI for visuals?', a: 'To explore directions fast. Designers make every decision, and the final renders are made for your product.' },
+  ]}
+  closing="Want people to see the product? Show us what you have."
+  extraSchema={[service('Motion, 3D and product visuals', 'Motion design', description, path)]}
+/>

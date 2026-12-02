@@ -12,6 +12,12 @@ const path = '/web-design/ai-mvp-redesign';
   h1="Website redesign <span>for an AI MVP</span>"
   lede="You shipped the MVP fast. The website was made in a weekend and it still shows version 1. Our rule for an MVP website: change 5 things first."
   sections={[
+    { h: 'When you <span>need it</span>', blocks: [{ kind: 'steps', items: [
+      { d: '"We built the MVP with AI in a weekend, and the website shows it."' },
+      { d: '"It must not look like an AI made it."' },
+      { d: '"We don’t want to send people to it yet."' },
+      { d: '"We are raising, and the website looks like version 1."' },
+    ]}]},
     { h: 'The 5 things <span>we change first</span>', blocks: [{ kind: 'steps', items: [
       { d: 'Show the product on the first screen instead of describing it.' },
       { d: 'One promise in one sentence: what it does and for whom.' },
@@ -22,14 +28,34 @@ const path = '/web-design/ai-mvp-redesign';
     { h: 'How we <span>start</span>', blocks: [{ kind: 'text', big: true, html: [
       'With the $1,499 concept: send a link, and in 7 days you get a clickable, animated version of your new homepage. Look at the before and after pairs on the <a href="/concept">concept page</a>. Chatarmin, ResumAI and Leadgains were early products too.',
     ]}]},
+    { h: 'What <span>you get</span>', blocks: [{ kind: 'tiles', items: [
+      'A clear first screen: what the product does, for whom, shown, not described.',
+      'Real proof in place of placeholders: names, numbers, screens.',
+      'Designed by people, built fast with AI, checked by Adam before you see it.',
+      'A website your team keeps editing by asking AI, so it keeps up with the product.',
+    ]}]},
+    { h: 'How it goes', blocks: [{ kind: 'steps', items: [
+      { t: 'Concept, 7 days.', d: 'Your new homepage, animated, as a live preview.' },
+      { t: 'Landing page, 2–3 weeks.', d: 'Or a full website in 4–6 weeks, written, designed and built.' },
+      { t: 'Handover.', d: 'Your team edits it by asking AI or in the CMS.' },
+    ]}]},
     { h: 'What it <span>costs</span>', blocks: [{ kind: 'text', big: true, html: [
-      'Concept $1,499, 7 days. The full website is priced after a call, once we know what you need. See the <a href="/pricing">pricing page</a>.',
+      'Concept $1,499, 7 days. A landing page starts at $6,000 and a full website at $10,000. See the <a href="/pricing">pricing page</a>.',
+    ]}]},
+    { h: 'What clients <span>say</span>', blocks: [
+      { kind: 'quote', text: '“Super organized, clear timelines, and they just get it. The designs are honestly some of the coolest stuff I have seen out there.”', name: 'Rokas Judickas', role: 'Founding designer at Sintra.ai', avatar: 'rokas' },
+    ]},
+    { h: 'Related <span>services</span>', blocks: [{ kind: 'links', items: [
+      { label: 'Homepage concept', href: '/concept' },
+      { label: 'Landing page', href: '/services/landing-page' },
+      { label: 'Full website', href: '/services/full-website' },
+      { label: 'Websites for AI startups', href: '/web-design/ai-startups' },
     ]}]},
   ]}
-  faqTitle="Questions"
+  faqTitle="AI MVP <span>questions</span>"
   faq={[
     { q: 'Do I need a full redesign?', a: 'Not always. Start with the concept and see the direction first. If you do not move forward, you keep it.' },
-    { q: 'How long does it take?', a: 'The concept takes 7 days. A landing page plus a few pages fits into 1 month. A full website takes 1–2 months.' },
+    { q: 'How long does it take?', a: 'The concept takes 7 days. A landing page takes 2–3 weeks. A full website takes 4–6 weeks.' },
     { q: 'Can my team keep editing it?', a: 'Yes, in the CMS or by asking AI.' },
   ]}
   closing="Take the concept, or want a call first?"

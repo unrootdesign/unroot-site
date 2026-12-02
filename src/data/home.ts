@@ -198,7 +198,7 @@ export const home = {
   },
   {
    "q": "Is an AI doing the design?",
-   "a": "No. Designers make every decision on direction and layout. AI helps us write the code, which is why a landing page plus a few pages fits into a month."
+   "a": "No. Designers make every decision on direction and layout. AI helps us write the code, which is why a landing page is live in 2–3 weeks."
   },
   {
    "q": "Do you only work with AI startups?",

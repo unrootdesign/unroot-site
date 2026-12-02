@@ -1,0 +1,60 @@
+---
+import LandingPage from '../../components/LandingPage.astro';
+import { service } from '../../data/schema';
+// Сервисная страница по уроку W5. Цены: brain/agency/pricing.md «What's public»; что в месяце: brain/agency/offers.md «Monthly plans»
+const title = "Website Team: a monthly design and development team | Unroot Design";
+const description = "A senior designer and developer on your website every month. New pages, launches and tests. From $6,000 a month, pause after any month.";
+const path = '/services/website-team';
+---
+<LandingPage title={title} description={description}
+  media="javelin"
+  crumbs={[{ name: 'Home', href: '/' }, { name: 'Services', href: '/services' }, { name: 'Website Team' }]}
+  h1="A website team, <span>without hiring one</span>"
+  lede="The same senior designer and developer on your website every month. From $6,000 a month. Pause after any month."
+  sections={[
+    { h: 'When you <span>need it</span>', blocks: [{ kind: 'steps', items: [
+      { d: '"We have product designers, but nobody owns the website."' },
+      { d: '"Every launch needs a new page, and it always comes last."' },
+      { d: '"Hiring a senior web designer takes months."' },
+      { d: '"We need people who ship on time, every week."' },
+    ]}]},
+    { h: 'Plans', blocks: [{ kind: 'plans', cols: 3, items: [
+      { name: 'Design + Development', price: '$10,000', unit: 'a month', btn: 'call',
+        d: 'Month 1: your homepage update and 1 launch page, designed and live. Month 2: 3 more pages, launch assets and a test on the hero.' },
+      { name: 'Design', price: '$6,000', unit: 'a month', btn: 'call',
+        d: 'For teams with a developer. Month 1: homepage update and 1 landing page in Figma. Month 2: 3 subpages and launch assets.' },
+      { name: 'Development', price: '$6,000', unit: 'a month', btn: 'call',
+        d: 'For teams with a designer. Month 1: homepage and 1 landing page live, with a CMS. Month 2: the rest of the pages, speed and SEO fixes.' },
+    ]}]},
+    { h: 'How a <span>month goes</span>', blocks: [{ kind: 'steps', items: [
+      { t: 'Plan.', d: 'At the start of the month we agree what ships, in order.' },
+      { t: 'Weekly deliverables.', d: 'Each week something is designed or live. You send requests in Slack.' },
+      { t: 'Reviews.', d: 'Adam reviews everything before you see it. You get a status every Friday.' },
+      { t: 'Month end.', d: 'A short look back, and the plan for next month. Pause any time after.' },
+    ]}]},
+    { h: 'Teams that <span>stay</span>', blocks: [
+      { kind: 'quote', text: '“We\'re happy to pay almost even 2x that to you guys because of the relationship we\'ve built. We want to work with partners who are thoughtful and kind and communicative.”', name: 'Jonah Neuss', role: 'Co-founder at Wow House Studio, monthly with us for 3+ years', avatar: 'jonah' },
+      { kind: 'text', html: ['Trustyfy and Dreamie came back to us with new work after their websites went live. See <a href="/case-studies/trustyfy">Trustyfy</a> and <a href="/case-studies/dreamie">Dreamie</a>.'] },
+    ]},
+    { h: 'Not ready <span>for a month?</span>', blocks: [{ kind: 'text', big: true, html: [
+      'Start with 1 week of work for $2,500. Our team works all week on the tasks you send, and if you continue, it counts as week 1. See the <a href="/pricing">pricing page</a>.',
+    ]}]},
+    { h: 'Related <span>services</span>', blocks: [{ kind: 'links', items: [
+      { label: 'Full website', href: '/services/full-website' },
+      { label: 'Landing page', href: '/services/landing-page' },
+      { label: 'Webflow and Framer development', href: '/web-development' },
+      { label: 'Motion and 3D', href: '/services/motion-3d' },
+    ]}]},
+  ]}
+  faqTitle="Website Team <span>questions</span>"
+  faq={[
+    { q: 'Do I get the same people every month?', a: 'Yes. The same senior designer and developer, and Adam reviews everything.' },
+    { q: 'Do you sell hours?', a: 'No. We agree what ships each month, then deliver it week by week.' },
+    { q: 'Can I pause or stop?', a: 'Yes, after any month.' },
+    { q: 'How do I send requests?', a: 'In a shared Slack channel. Tasks live in ClickUp, so you see what is next and when.' },
+    { q: 'How is it billed?', a: 'Month 1 before we start. From month 2, an invoice on the same date each month.' },
+    { q: 'What if we need more than the plan?', a: 'A launch or a raise can need more: motion, video, 3D, a new website. We price it separately before we start.' },
+  ]}
+  closing="Want a website team next month? Let's talk."
+  extraSchema={[service('Website Team, monthly design and development', 'Website design and development', description, path)]}
+/>

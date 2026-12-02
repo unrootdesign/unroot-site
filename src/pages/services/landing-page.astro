@@ -1,0 +1,66 @@
+---
+import LandingPage from '../../components/LandingPage.astro';
+import { service } from '../../data/schema';
+// Сервисная страница по уроку W5 (Adrian): когда нужно, что получаете, сроки, цена «от», работы, вопросы. Цены: brain/agency/pricing.md «What's public»
+const title = "Landing page design and build for startups | Unroot Design";
+const description = "One long page, about 10 sections, written, designed and built in 2–3 weeks. From $6,000. For a launch, a raise or ads.";
+const path = '/services/landing-page';
+---
+<LandingPage title={title} description={description}
+  media="switch"
+  crumbs={[{ name: 'Home', href: '/' }, { name: 'Services', href: '/services' }, { name: 'Landing page' }]}
+  h1="Landing page <span>for a launch, a raise or ads</span>"
+  lede="1 long page, about 10 sections, written, designed and built. Live in 2–3 weeks, from $6,000."
+  sections={[
+    { h: 'When you <span>need it</span>', blocks: [{ kind: 'steps', items: [
+      { d: '"We have a launch date, and nothing to send people to."' },
+      { d: '"We need to test demand before we build more."' },
+      { d: '"Ads start next month, and the homepage talks about everything at once."' },
+      { d: '"Investors will look us up after the meeting."' },
+    ]}]},
+    { h: 'Work', blocks: [
+      { kind: 'work', items: [
+        { slug: 'switch', html: '<b>Switch</b>, fintech: a landing page for a group finance app used by 100K+ college students, designed and built in Framer.' },
+        { slug: 'trustyfy', html: '<b>Trustyfy</b>, fintech: animated concepts, then the website, live before an event in Dubai.' },
+      ]},
+    ]},
+    { h: 'What <span>you get</span>', blocks: [{ kind: 'tiles', items: [
+      'The copy, written with you: what the page says, section by section.',
+      'The design: 1 direction, about 10 sections, for desktop and mobile.',
+      'The build: in code with Claude, Webflow or Framer, same price.',
+      '1 round of changes, a staging check, then launch.',
+      'Page titles, descriptions and social previews.',
+      'A handover call and all files: Figma, code or the project, assets.',
+    ]}]},
+    { h: 'How it goes, <span>2–3 weeks</span>', blocks: [{ kind: 'steps', items: [
+      { t: 'Kickoff.', d: 'A 30 minute call. We agree what the page must do and who approves it.' },
+      { t: 'Copy.', d: 'We write the page with you and agree it on a short call.' },
+      { t: 'Design.', d: 'The whole page in 1 direction. You send 1 list of changes.' },
+      { t: 'Build.', d: 'Responsive, fast, with your forms and tools connected.' },
+      { t: 'Launch.', d: 'You check it on staging, then it goes live. Adam reviews every step first.' },
+    ]}]},
+    { h: 'What it <span>costs</span>', blocks: [{ kind: 'text', big: true, html: [
+      'From $6,000. 50% to start, 40% when the design is approved, 10% at launch. Not sure yet? Start with the <a href="/concept">$1,499 homepage concept</a>. See all prices on the <a href="/pricing">pricing page</a>.',
+    ]}]},
+    { h: 'What clients <span>say</span>', blocks: [
+      { kind: 'quote', text: '“Super organized, clear timelines, and they just get it. The designs are honestly some of the coolest stuff I have seen out there.”', name: 'Rokas Judickas', role: 'Founding designer at Sintra.ai', avatar: 'rokas' },
+    ]},
+    { h: 'Related <span>services</span>', blocks: [{ kind: 'links', items: [
+      { label: 'Full website', href: '/services/full-website' },
+      { label: 'Homepage concept', href: '/concept' },
+      { label: 'Website Team, monthly', href: '/services/website-team' },
+      { label: 'Motion and 3D', href: '/services/motion-3d' },
+    ]}]},
+  ]}
+  faqTitle="Landing page <span>questions</span>"
+  faq={[
+    { q: 'How fast can it go live?', a: 'In 2–3 weeks. Your reviews take 2 working days each, so we keep the date.' },
+    { q: 'Do you write the copy?', a: 'Yes. You send what you have, we write the page with AI and agree it with you on a short call.' },
+    { q: 'Which platform do you build on?', a: 'Code with Claude, Webflow or Framer. Same price on all 3. We agree it before we start.' },
+    { q: 'Can my team edit it after launch?', a: 'Yes. In the CMS, or by asking AI in plain words. We show your team how on the handover call.' },
+    { q: 'What is not included?', a: 'Brand or logo, screens inside your product, Shopify or WordPress builds, more than 1 language, and hosting or tool fees.' },
+    { q: 'Can I add more pages later?', a: 'Yes. A full website starts at $10,000, or our team can add pages every month on the Website Team plan.' },
+  ]}
+  closing="Have a launch date? Tell us about it."
+  extraSchema={[service('Landing page design and build', 'Landing page design', description, path)]}
+/>

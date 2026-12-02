@@ -1,0 +1,53 @@
+---
+import LandingPage from '../../components/LandingPage.astro';
+import { service } from '../../data/schema';
+// Сервисная страница по уроку W5. Цены на бренд нет (brain/agency/offers.md, TODO): «priced on the call»
+const title = "Brand identity for AI and tech startups | Unroot Design";
+const description = "Logo, type, colour and a visual system for a startup before a launch or a raise, made to work on the website first.";
+const path = '/services/brand-identity';
+---
+<LandingPage title={title} description={description}
+  media="javelin"
+  crumbs={[{ name: 'Home', href: '/' }, { name: 'Services', href: '/services' }, { name: 'Brand identity' }]}
+  h1="Brand identity <span>for a launch or a raise</span>"
+  lede="Logo, type, colour and a visual system, made to work on your website first, then in the product, decks and posts."
+  sections={[
+    { h: 'When you <span>need it</span>', blocks: [{ kind: 'steps', items: [
+      { d: '"We want to look more mature, more enterprise."' },
+      { d: '"The website, the deck and the product all look different."' },
+      { d: '"We are raising, and the brand still looks like a side project."' },
+    ]}]},
+    { h: 'When you <span>don\'t</span>', blocks: [{ kind: 'text', big: true, html: [
+      'If you are new and have no customers yet, a new logo will not change much. Start with a website that explains the product. We will tell you that on the call.',
+    ]}]},
+    { h: 'Work', blocks: [
+      { kind: 'work', items: [
+        { slug: 'dreamie', html: '<b>Ambient Dreamie</b>: the brand, 3D renders and the launch website for a sleep tech device, made by one small team.' },
+        { slug: 'javelin', html: '<b>Javelin VP</b>: a new logo and website for a $125M seed and Series A fund.' },
+      ]},
+    ]},
+    { h: 'What <span>you get</span>', blocks: [{ kind: 'tiles', items: [
+      'A logo and its versions for the website, the product and social.',
+      'Type, colour and the visual language.',
+      'Brand guidelines your team can follow without us.',
+      'Templates and assets for a launch: social, decks, ads.',
+    ]}]},
+    { h: 'What it <span>costs</span>', blocks: [{ kind: 'text', big: true, html: [
+      'Priced on the call, because it depends on what you need. Often done together with a <a href="/services/full-website">full website</a>. See the <a href="/pricing">pricing page</a> for websites and monthly plans.',
+    ]}]},
+    { h: 'Related <span>services</span>', blocks: [{ kind: 'links', items: [
+      { label: 'Full website', href: '/services/full-website' },
+      { label: 'Motion and 3D', href: '/services/motion-3d' },
+      { label: 'Logo design', href: '/logo-design' },
+      { label: 'Website Team, monthly', href: '/services/website-team' },
+    ]}]},
+  ]}
+  faqTitle="Brand <span>questions</span>"
+  faq={[
+    { q: 'Do we need a new brand before the website?', a: 'Not always. If you are early, we work with your logo and colours and make the website clear first.' },
+    { q: 'Can you do the brand and the website together?', a: 'Yes. One team does both, so the website, the product and the deck look like one company.' },
+    { q: 'Do you use AI?', a: 'To explore many directions fast. Designers make every decision.' },
+  ]}
+  closing="Raising or launching soon? Tell us about it."
+  extraSchema={[service('Brand identity for startups', 'Brand identity design', description, path)]}
+/>

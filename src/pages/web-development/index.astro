@@ -8,8 +8,14 @@ const I = '/images/';
 <ServicePage title={title} description={description} related="web-development"
   tag="Website development"
   h1="Webflow and Framer" acc="development"
-  lede="We build websites in Webflow and Framer that load fast, work on every screen and stay easy to update. We design too, but this page is about the build: turning a design into a live website."
+  lede="We build websites in Webflow, Framer or code with Claude. They load fast, work on every screen, and your team edits them without us. We design too, but this page is about the build."
   sections={[
+    { tag: 'When you need it', title: 'You have the design,', acc: 'not the build', blocks: [{ kind: 'list', items: [
+      { t: '"Our designer made it in Figma, and nobody can build it well."' },
+      { t: '"Every small change needs a developer."' },
+      { t: '"The last build was done wrong, and we keep fixing it."' },
+      { t: '"We are moving off WordPress and want a website our team can run."' },
+    ]}]},
     { tag: 'Approach', title: 'What development means', acc: 'in our studio', image: { src: I + 'logo-unlok-clothing-brand.jpg' }, blocks: [
       { kind: 'text', paras: ['Development is where the website becomes a system: predictable layout rules, reusable components, structured content, and a setup your team can update without breaking the design. We use Webflow and Framer for production websites, with the same rules we would use in code.'] },
       { kind: 'list', items: [
@@ -37,4 +43,20 @@ const I = '/images/';
       { kind: 'list', items: ['Content (or a clear draft)', '2 or 3 reference websites you like', 'Platform decision (or we help you choose)', 'Access to domain and accounts when it is time to launch'] },
       { kind: 'text', paras: ['If you have a Figma file, we can build from that. If you do not, we can define the design direction as part of the process.'] },
     ]},
+    { tag: 'Work', title: 'Websites', acc: 'we built', blocks: [
+      { kind: 'pills', items: ['Javelin VP: WordPress to Webflow', 'Trustyfy: Webflow', 'Switch: Framer', 'Epsilon Health: Webflow'],
+        links: { 'Javelin VP: WordPress to Webflow': '/case-studies/javelinvp', 'Trustyfy: Webflow': '/case-studies/trustyfy', 'Switch: Framer': '/case-studies/switch', 'Epsilon Health: Webflow': '/case-studies/epsilon-health' },
+        note: 'Javelin VP’s team now updates their website without a developer. Certified Webflow Partner.' },
+    ]},
+    { tag: 'Time and price', title: 'How long', acc: 'and what it costs', blocks: [{ kind: 'list', items: [
+      { t: 'Development plan, $6,000 a month', d: 'You send the designs, we build them. Month 1: your homepage and 1 landing page live, with a CMS your team can edit.' },
+      { t: 'Landing page, from $6,000', d: 'Designed and built, live in 2–3 weeks.' },
+      { t: 'Full website, from $10,000', d: '5–10 pages, designed and built, live in 4–6 weeks.' },
+    ]}]},
+    { tag: 'Questions', title: 'Development', acc: 'questions', blocks: [{ kind: 'list', items: [
+      { t: 'Webflow, Framer or code?', d: 'We help you pick. Code with Claude is the most flexible, and your team edits it by asking AI. Same price on all 3.' },
+      { t: 'Can you build from our Figma file?', d: 'Yes. We check every breakpoint and fix small design gaps ourselves.' },
+      { t: 'Who owns it?', d: 'You do: the code or the project, and all assets, once it is paid.' },
+      { t: 'Do you fix bugs after launch?', d: 'Yes, for 14 days. After that, the monthly plan covers new pages and changes.' },
+    ]}]},
   ]} />

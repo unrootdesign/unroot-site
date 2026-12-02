@@ -1,31 +1,46 @@
 ---
 import ServicePage from '../components/ServicePage.astro';
-// title и description дословно из Webflow
-const title = "Branding & Design Services for Modern Companies | Unroot Design";
-const description = "Build a bold, scalable brand with Unroot.design. We craft modern, timeless identities and websites that help startups and tech companies grow.";
+// Урок W5 (2026-12-02): страница услуг повторяет предложения с главной и ведёт на отдельную страницу каждой услуги. Цены: brain/agency/pricing.md «What's public»
+const title = "Website design and development services for startups | Unroot Design";
+const description = "Homepage concept, landing page, full website, a monthly website team, Webflow and Framer development, motion and 3D, brand identity. One team for AI and tech startups.";
 const I = '/images/';
+const see = (label: string, href: string) => ({ kind: 'pills' as const, items: [label], links: { [label]: href } });
 ---
 <ServicePage title={title} description={description}
   tag="Services"
-  h1="Branding and design services" acc="for startups and tech companies"
-  lede="Brand identity, website design, development in Webflow and Framer, 3D and AI visuals. One small team does all of it, so your brand, website and launch visuals look like one company."
+  h1="Website design and development" acc="for AI and tech startups"
+  lede="From a 7-day concept to a monthly website team. One team designs and builds it, so your website, product and launch visuals look like one company."
   sections={[
-    { id: 'branding', tag: 'Service 01', title: 'Full', acc: 'branding', image: { src: I + 'ambient-dreamie-brand-identity.jpg', alt: 'Ambient Dreamie brand identity' }, blocks: [{ kind: 'text', paras: [
-      'A complete brand identity, not only a logo: strategy, positioning, tone of voice, visual identity and guidelines. People see the same company on your website, in the product, in decks and on social media, and trust it faster.',
-      'We start with your market and competitors and find what makes you different. Then we turn it into a visual system: colors, typography, brand assets and templates your team can use without us.',
-    ]}]},
-    { id: 'website-design', tag: 'Service 02', title: 'Website', acc: 'design', image: { src: I + 'modern-hero-sections-collage.avif', alt: 'Collage of modern hero sections' }, blocks: [{ kind: 'text', paras: [
-      'Websites that look like your brand and do their job: clear navigation, layouts that work on every screen, typography and imagery picked for your product.',
-      'We design every page around one question: what does a visitor need to understand before they sign up, book a demo or buy? Then the layout leads them there, section by section.',
-    ]}]},
-    { id: 'website-development', tag: 'Service 03', title: 'Website', acc: 'development', image: { src: I + 'website-development-services-webflow-framer.avif', alt: 'Website development in Webflow and Framer' }, blocks: [{ kind: 'text', paras: [
-      'We build in Webflow and Framer, and write custom code when the project needs it. The result loads fast, stays secure and takes new pages without a rebuild.',
-      'Your team edits content in the CMS without calling us. A landing page, a marketing website or a custom web platform: we pick the platform that fits your goals and how you want to maintain the website.',
-    ]}]},
-    { id: '3d', tag: 'Service 04', title: '3D custom', acc: 'visuals', image: { src: I + '3d-custom-visuals-concepts.avif', alt: '3D custom visuals' }, blocks: [{ kind: 'text', paras: [
-      'Product renders, promo visuals and interactive 3D elements. A hero image for your homepage or a key visual for a campaign, made for your brand instead of taken from a stock library.',
-    ]}]},
-    { id: 'ai', tag: 'Service 05', title: 'AI visuals,', acc: 'concept design', image: { src: I + 'ai-visuals-illustartion.avif', alt: 'AI visuals illustration' }, blocks: [{ kind: 'text', paras: [
-      'We use AI to explore concepts, art direction and design variations in hours instead of days. AI speeds up the search, our designers make the decisions.',
-    ]}]},
+    { id: 'concept', tag: 'Service 01', title: 'Homepage', acc: 'concept', image: { src: I + 'modern-hero-sections-collage.avif', alt: 'Collage of modern hero sections' }, blocks: [
+      { kind: 'text', paras: ['Your new homepage, animated, as a live preview in 7 days. $1,499, and it goes toward the website if you start within 60 days.'] },
+      see('See the concept', '/concept'),
+    ]},
+    { id: 'landing-page', tag: 'Service 02', title: 'Landing', acc: 'page', blocks: [
+      { kind: 'text', paras: ['1 long page, about 10 sections, written, designed and built for a launch, a raise or ads. Live in 2–3 weeks, from $6,000.'] },
+      see('See the landing page', '/services/landing-page'),
+    ]},
+    { id: 'website-design', tag: 'Service 03', title: 'Full', acc: 'website', image: { src: I + 'Ambient-Dreamie-Hero-Section.avif', alt: 'Ambient Dreamie website hero' }, blocks: [
+      { kind: 'text', paras: ['5–10 pages, written, designed and built, live in 4–6 weeks before your launch or raise. From $10,000.'] },
+      see('See the full website', '/services/full-website'),
+    ]},
+    { id: 'website-team', tag: 'Service 04', title: 'Website Team,', acc: 'monthly', blocks: [
+      { kind: 'text', paras: ['The same senior designer and developer on your website every month: new pages, launches and tests. From $6,000 a month, pause after any month.'] },
+      see('See the Website Team', '/services/website-team'),
+    ]},
+    { id: 'website-development', tag: 'Service 05', title: 'Webflow and Framer', acc: 'development', image: { src: I + 'website-development-services-webflow-framer.avif', alt: 'Website development in Webflow and Framer' }, blocks: [
+      { kind: 'text', paras: ['You have the design, we build it in Webflow, Framer or code with Claude. Your team edits it without us.'] },
+      see('See development', '/web-development'),
+    ]},
+    { id: '3d', tag: 'Service 06', title: 'Motion', acc: 'and 3D', image: { src: I + '3d-custom-visuals-concepts.avif', alt: '3D custom visuals' }, blocks: [
+      { kind: 'text', paras: ['Scroll animation, 3D product renders and a short intro video, so visitors see your product instead of reading about it.'] },
+      see('See motion and 3D', '/services/motion-3d'),
+    ]},
+    { id: 'branding', tag: 'Service 07', title: 'Brand', acc: 'identity', image: { src: I + 'ambient-dreamie-brand-identity.jpg', alt: 'Ambient Dreamie brand identity' }, blocks: [
+      { kind: 'text', paras: ['Logo, type, colour and a visual system for a launch or a raise, made to work on the website first.'] },
+      see('See brand identity', '/services/brand-identity'),
+    ]},
+    { id: 'ai', tag: 'Fixing an AI-built website', title: 'AI MVP', acc: 'redesign', image: { src: I + 'ai-visuals-illustartion.avif', alt: 'AI visuals illustration' }, blocks: [
+      { kind: 'text', paras: ['Your MVP shipped fast and the website still shows version 1. We change 5 things first, starting with a 7-day concept.'] },
+      see('See AI MVP redesign', '/web-design/ai-mvp-redesign'),
+    ]},
   ]} />
