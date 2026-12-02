@@ -418,7 +418,9 @@ body.x { --xbg: var(--white); --xpad: var(--gut); }
 .xq__arr { background: var(--bg); }
 
 /* правки Adam 2026-12-02: цифры над логотипами, 6 плиток работ, космические тёмные блоки */
-.xnums { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gut); }
+/* цифры стоят в тех же колонках, что и логотипы под ними: рядом и по одной линии (Adam, 2026-12-02) */
+.xnums { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--xgap); }
+@media (max-width: 1000px) { .xnums { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .xnums b { display: block; font-size: clamp(2.75rem, 5vw, 4.5rem); font-weight: 400; letter-spacing: -.03em; line-height: 1; }
 .xnums span { display: block; margin-top: 10px; font-size: 1rem; color: var(--ink-2); }
 .xcard--you .xcard__img--you { position: relative; display: grid; place-items: center; background: var(--night); overflow: hidden; }
