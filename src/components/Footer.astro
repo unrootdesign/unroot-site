@@ -23,6 +23,9 @@ const year = new Date().getFullYear();
 const ext = (h: string) => h.startsWith('http');
 ---
 <footer class="ft">
+  <canvas class="stars" aria-hidden="true"></canvas>
+  <div class="ft__glow ft__glow--a" aria-hidden="true"></div>
+  <div class="ft__glow ft__glow--b" aria-hidden="true"></div>
 
   <section class="ftcta">
     <h2 class="h2">Send us a link. <span class="acc">Get a homepage</span></h2>
@@ -68,27 +71,13 @@ const ext = (h: string) => h.startsWith('http');
   .ft .btn--line { color: #fff; }
   .ft__cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; max-width: var(--wrap); margin: clamp(80px, 10vw, 120px) auto 0; padding-top: 48px; border-top: 1px solid rgba(255,255,255,.14); }
   @media (max-width: 760px) { .ft__cols { grid-template-columns: 1fr 1fr; } }
-  h3 { font: 500 var(--caps-fs)/1 var(--mono); letter-spacing: var(--caps-ls); text-transform: var(--caps-tt); color: var(--violet-lt); margin-bottom: 22px; }
+  h3 { font: 500 .68rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--violet-lt); margin-bottom: 22px; }
   ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 20px; font-size: .95rem; line-height: 1.25; }
   ul a { color: rgba(255,255,255,.86); transition: color var(--t) var(--ease); }
   ul a:hover { color: var(--violet); }
   .ft__bar { max-width: var(--wrap); margin: 64px auto 0; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.14);
-    display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font: 500 var(--caps-fs)/1 var(--mono); letter-spacing: var(--caps-ls); text-transform: var(--caps-tt); color: rgba(255,255,255,.5); }
+    display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font: 500 .68rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.5); }
   .ft__bar nav { display: flex; gap: 24px; }
   .ft__bar a { transition: color var(--t) var(--ease); }
   .ft__bar a:hover { color: var(--violet); }
-  /* упрощение 2026-12-02: тёмный футер без свечения и шума, светлая кнопка */
-  .ft { padding-inline: var(--gut); }
-  .ft::after { display: none; }
-  .ftcta { max-width: none; margin: 0; text-align: left; }
-  .ftcta .h2 { font-size: var(--h2); max-width: 16ch; }
-  .ftcta .acc { color: rgba(255,255,255,.55); }
-  .ftcta .ctas { margin: 36px 0 0; }
-  .ft .btn--main { background: #fff; color: var(--ink); }
-  .ft .btn--main:hover { background: rgba(255,255,255,.85); }
-  .ft .btn--line { box-shadow: inset 0 0 0 1px rgba(255,255,255,.5); }
-  .ft .btn--line:hover { background: #fff; color: var(--ink); }
-  .ft__cols, .ft__bar { max-width: none; }
-  h3 { color: rgba(255,255,255,.55); font-weight: 400; }
-  ul a:hover, .ft__bar a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
 </style>

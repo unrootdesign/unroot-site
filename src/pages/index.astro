@@ -75,7 +75,11 @@ const schema: unknown[] = [];
 
   <!-- 1б. Доказательства сразу под героем: клиент и его цифра -->
   <section class="xs xproof" id="clients" aria-label="Clients">
-    <div class="xw xbig"><p class="xbig__n">$130M+</p><p class="xbig__s">raised by our clients</p></div>
+    <ul class="xw xnums">
+      <li><b>9</b><span>years</span></li>
+      <li><b>100+</b><span>projects</span></li>
+      <li><b>$130M+</b><span>raised by our clients</span></li>
+    </ul>
     <ul class="xw xproof__l">
       {home.proof.map(c => <li><img src={`${M}logos/${c.logo}.png`} alt={c.name} style={`height:${c.h}px`} loading="lazy" /><span><b>{c.name}</b>{c.fact}</span></li>)}
     </ul>
@@ -84,7 +88,7 @@ const schema: unknown[] = [];
   <section class="xs xwork2" id="work" aria-label="Case studies">
     <div class="xw">
       <p class="tag xtag"><i></i>Work</p>
-      <h2 class="xh2 xh2--wide">From a $125M fund <span>to a $44K Kickstarter</span></h2>
+      <h2 class="xh2 xh2--wide">From a $44K Kickstarter <span>to a $125M fund</span></h2>
     </div>
     <div class="xw xcards">
       {home.work.map(w => (
@@ -94,11 +98,17 @@ const schema: unknown[] = [];
           <span class="xcard__stat"><b>{w.stat}</b><span>{w.statLabel} · {w.name}</span></span>
         </a>
       ))}
+      <div class="xcard xcard--you">
+        <span class="xcard__img xcard__img--you"><canvas class="stars" data-d=".3" aria-hidden="true"></canvas><span>Your website here</span></span>
+        <span class="xcard__d">Here could be your case study.</span>
+        <span class="xcard__ctas"><a class="btn btn--main" href={BUY_CONCEPT}><span>Start with a concept</span><Tri /></a><a class="link" href={CALL}>Book a call</a></span>
+      </div>
     </div>
   </section>
 
   <!-- 3. Что мы делаем: 4 живых предложения, от концепта до команды на месяц -->
   <section class="xs" id="services" aria-label="Services">
+    <canvas class="stars" data-d=".3" aria-hidden="true"></canvas>
     <div class="xw">
       <p class="tag xtag"><i></i>Services</p>
       <h2 class="xh2 xh2--wide">From a 7-day concept <span>to a monthly team</span></h2>
@@ -116,10 +126,6 @@ const schema: unknown[] = [];
           <p class="tag xtag"><i></i>Team</p>
           <h2 class="xh2">The people on the call <span>do the work</span></h2>
           <p class="xt__p">A team of 5 in Warsaw, no account managers in between. You get a Slack channel with the designers and a status every Friday.</p>
-        </div>
-        <div class="xt__nums">
-          <div><b>9</b><span>years</span></div>
-          <div><b>100+</b><span>projects</span></div>
         </div>
       </div>
     </div>

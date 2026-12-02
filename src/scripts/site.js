@@ -185,7 +185,7 @@
     if(RM) return;
     new IntersectionObserver(es=>es.forEach(e=>{const was=run; run=e.isIntersecting; if(run&&!was) requestAnimationFrame(t=>{ lt=t; tick(t); });})).observe(host);
   };
-  // звёзды выключены (упрощение 2026-12-02)
+  document.querySelectorAll('.stars').forEach(cv=>stars(cv.parentElement,cv));
 
 
 

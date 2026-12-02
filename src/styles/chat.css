@@ -59,9 +59,3 @@
     .chat-fab{right:16px;bottom:16px}
   }
   html.menu-open .chat-fab{display:none}
-/* упрощение 2026-12-02: чёрное вместо фиолетового */
-.chat-fab { background: var(--ink); }
-.chat-fab:hover { background: #3a3a3a; }
-.msg__who { color: var(--ink-2); }
-.chip, .sug { background: var(--pale); color: var(--ink); }
-.chat__in button { background: var(--ink); }

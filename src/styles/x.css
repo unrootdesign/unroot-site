@@ -373,9 +373,7 @@ html:has(body.x) { scroll-behavior: smooth; }
 .xproof__l span { font-size: 1rem; color: var(--ink-2); }
 /* работы: 2 колонки, первая карточка во всю ширину */
 .xcards { grid-template-columns: 1fr 1fr; gap: clamp(56px, 6vw, 96px) var(--gut); margin-top: clamp(48px, 6vw, 80px); }
-.xcard:first-child { grid-column: 1 / -1; }
 .xcard__img { box-shadow: none; background: var(--bg); }
-.xcard:first-child .xcard__img { aspect-ratio: 21 / 9; }
 .xcard__d { margin-top: 24px; font-size: clamp(1.3rem, 2vw, 2rem); line-height: 1.2; letter-spacing: -.015em; color: var(--ink); max-width: 28ch; }
 .xcard:hover .xcard__d { color: var(--ink-2); }
 .xcard__stat { margin-top: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 1rem; color: var(--ink-2); }
@@ -409,23 +407,26 @@ html:has(body.x) { scroll-behavior: smooth; }
 .xstart__p { color: var(--ink); font-size: clamp(1.15rem, 1.6vw, 1.5rem); line-height: 1.33; max-width: 40ch; }
 .xstart__call { color: var(--ink); }
 .xstart__call:hover { color: var(--ink-2); }
-.xstart .btn--main { background: var(--ink); color: #fff; }
 /* вкладки и названия концептов в герое */
-.xc__mode button::after { background: var(--ink); }
 @media (max-width: 760px) {
   .xcards { grid-template-columns: 1fr; }
-  .xcard:first-child .xcard__img { aspect-ratio: 16 / 9; }
 }
-.xc__pair figcaption.after { color: var(--ink); }
-.xc__pair figure:last-child img { box-shadow: 0 0 0 1px var(--line); }
-.xc__arrow { color: var(--ink-3); }
-.xq__play { background: var(--ink); }
-.xq__play:hover { background: #3a3a3a; }
 /* на главной свой блок «Start with your new homepage», поэтому призыв футера не повторяем */
-body.x .ftcta { display: none; }
-body.x .ft__cols { margin-top: 0; padding-top: 0; border-top: 0; }
 /* белый фон главной, как у референса; серой остаётся только секция отзывов */
 body.x { --xbg: var(--white); --xpad: var(--gut); }
 .xc__frame { box-shadow: 0 0 0 1px var(--line); }
 .xq__arr { background: var(--bg); }
-.chat-fab { box-shadow: 0 0 0 1px rgba(255,255,255,.35); }
+
+/* правки Adam 2026-12-02: цифры над логотипами, 6 плиток работ, космические тёмные блоки */
+.xnums { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gut); }
+.xnums b { display: block; font-size: clamp(2.75rem, 5vw, 4.5rem); font-weight: 400; letter-spacing: -.03em; line-height: 1; }
+.xnums span { display: block; margin-top: 10px; font-size: 1rem; color: var(--ink-2); }
+.xcard--you .xcard__img--you { position: relative; display: grid; place-items: center; background: var(--night); overflow: hidden; }
+.xcard__img--you span { position: relative; z-index: 1; color: rgba(255,255,255,.7); font-size: clamp(1.2rem, 2vw, 1.75rem); letter-spacing: -.015em; }
+.xcard__ctas { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
+#services { background: var(--night); isolation: isolate; overflow: hidden; }
+#services::before { content: ""; position: absolute; z-index: 0; pointer-events: none; width: 900px; aspect-ratio: 1; right: -320px; top: -420px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(137,97,231,.5), rgba(137,97,231,0)); }
+#services > .xw { position: relative; z-index: 1; }
+#services .xh2 span { color: var(--violet-lt); }
+@media (max-width: 760px) { .xnums { grid-template-columns: 1fr 1fr; } }
