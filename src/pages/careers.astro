@@ -3,8 +3,8 @@ import Base from '../layouts/Base.astro';
 import Tri from '../components/Tri.astro';
 
 // title дословно из Webflow, description написан заново (в Webflow не было)
-const title = "Careers | Unroot.design";
-const description = "Open roles at Unroot Design. We are a small remote studio designing and building websites for AI and tech startups, and we are hiring an AI-native web designer.";
+const title = "Careers: senior, AI-native, 10x | Unroot Design";
+const description = "Open roles at Unroot Design. We are a small remote studio designing and building websites for AI and tech startups, and we are hiring senior, AI-native web and brand designers.";
 
 /* Заявки уходят через Web3Forms на почту владельца ключа.
    Ключ в переменной PUBLIC_WEB3FORMS_KEY в настройках Cloudflare Pages. */
@@ -20,9 +20,10 @@ const principles = [
   { t: 'You are already learning', d: 'Show us what you tried last month. We invest in people who push their craft now, not someday.' },
 ];
 const roles = [
-  { dep: 'Design', t: 'AI-Native Web Designer', open: true, d: 'Web, brand and motion in 1 person. You design in Figma, then vibe code the concept into a live prototype yourself, with whatever AI tools get it there fastest.' },
-  { dep: 'Development', t: 'AI-First Webflow / Framer Developer', open: false, d: 'You turn a Figma file into a clean, responsive build in days, not weeks. AI writes the custom code and animations with you, and you check every breakpoint yourself.' },
-  { dep: 'Management', t: 'Project Manager', open: false, d: 'A project manager fluent in design and development logic. You keep projects moving on your own, far beyond forwarding messages.' },
+  { dep: 'Design', t: 'Senior AI-Native Web Designer', open: true, d: 'Web, brand and motion in 1 person. You design in Figma, then vibe code the concept into a live prototype yourself, with whatever AI tools get it there fastest.' },
+  { dep: 'Design', t: 'Senior AI-Native Brand Designer', open: true, d: 'Brand identities for AI and tech startups: logo, type, colour, the visual system and the assets a launch needs. You explore directions with AI, decide with taste, and hand the web team a system they can build on.' },
+  { dep: 'Development', t: 'Senior AI-Native Webflow / Framer Developer', open: false, d: 'You turn a Figma file into a clean, responsive build in days, not weeks. AI writes the custom code and animations with you, and you check every breakpoint yourself.' },
+  { dep: 'Management', t: 'Senior AI-Native Project Manager', open: false, d: 'A project manager fluent in design and development logic. You keep projects moving on your own, far beyond forwarding messages.' },
 ];
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
@@ -30,11 +31,22 @@ const pad = (n: number) => String(n).padStart(2, '0');
   <header class="phead">
     <div class="wrap">
       <p class="tag"><i></i>Careers</p>
-      <h1 class="h1 cr__h1">Together, we build <span class="acc">more than products</span></h1>
-      <p class="lede">A small remote team designing and building websites for AI and tech startups. We hire people who are already pushing their craft forward.</p>
-      <div class="ctas"><a class="btn btn--main" href="#roles"><span>Explore roles</span><Tri /></a></div>
+      <h1 class="h1 cr__h1">Senior, AI-native people <span class="acc">who deliver 10x</span></h1>
+      <p class="lede">We only hire senior people. No juniors, no mid-level. Our clients are AI and tech startups, and they get the best work we can do. Everyone here is AI-native. They know the tools, work fast and deliver 10x.</p>
+      <div class="ctas"><a class="btn btn--main" href="#roles"><span>See open roles</span><Tri /></a></div>
     </div>
   </header>
+
+  <section class="sec">
+    <div class="wrap">
+      <p class="tag"><i></i>Who we hire</p>
+      <h2 class="h2">Senior only. <span class="acc">AI-native, every role.</span></h2>
+      <ol class="cr__grid cr__grid--2">
+        <li><span class="mono">01</span><b>Senior only</b><p>No junior or mid-level roles. We care about quality, and our clients work with the people who do the work, not trainees.</p></li>
+        <li><span class="mono">02</span><b>AI-native, every role</b><p>You already design, build and test with AI every day. That is how you move fast and deliver 10x, without cutting corners.</p></li>
+      </ol>
+    </div>
+  </section>
 
   <section class="sec">
     <div class="wrap">
@@ -112,6 +124,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .cr__grid { list-style: none; margin: clamp(32px, 4vw, 48px) 0 0; padding: 1px 0 0 1px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   @media (max-width: 1100px) { .cr__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 760px) { .cr__grid { grid-template-columns: 1fr; } }
+  .cr__grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 760px) { .cr__grid--2 { grid-template-columns: 1fr; } }
   .cr__grid li { border: 1px solid var(--line); margin: -1px 0 0 -1px; padding: clamp(20px, 2.4vw, 32px); }
   .cr__grid span { color: var(--violet-d); }
   .cr__grid b { display: block; margin-top: 18px; font-size: clamp(1.3rem, 2vw, 1.6rem); font-weight: 500; letter-spacing: -.03em; line-height: 1.2; }

@@ -286,8 +286,9 @@ const wide = (s: { blocks: Block[] }) => s.blocks.some(b => WIDE.includes(b.kind
   .lpp { margin-top: 0; }
   .lpp__a { margin-top: auto; display: grid; gap: 18px; }
   .lpp__a .xp__btn { margin-top: 0; }
-  .lpp__more { color: #fff; justify-self: start; }
-  .lpp__more:hover { color: var(--violet-lt); }
+  .lpp__more { justify-self: start; }
+  .xp__c--concept .lpp__more { color: #fff; }
+  .xp__c--concept .lpp__more:hover { color: var(--violet-lt); }
   .xp__c--concept :global(.btn--main .tri) { color: #fff; }
   .xp__c--concept .xp__d { color: color-mix(in srgb, #fff 72%, transparent); }
 

@@ -1,22 +1,45 @@
 ---
 import LandingPage from '../components/LandingPage.astro';
 import { BUY_CONCEPT } from '../data/links';
-// Ноябрь 2026: публичная цена осталась только у концепта. Полный сайт оцениваем после созвона.
-// Тексты собраны из Batch 1 (Adam), без цен спринта и месяца
-const title = "Website design pricing for startups | Unroot Design";
-const description = "The homepage concept is $1,499 in 7 days. The full website is priced after a call, once we know what you need.";
+// Декабрь 2026 (урок W5 «The pages that sell»): публичные цены, которые Adam разрешил 2026-12-02:
+// концепт $1,499, лендинг от $6,000, сайт от $10,000, Website Team $6,000 / $6,000 / $10,000 в месяц, неделя работы $2,500.
+// Не на сайте: цена Motion, Website days, агентский месяц, часы и ставки.
+const title = "Website pricing for startups | Unroot Design";
+const description = "Landing page from $6,000, full website from $10,000, a monthly website team from $6,000. Or start with a $1,499 homepage concept in 7 days.";
 const org = { '@type': 'Organization', name: 'Unroot Design', url: 'https://unroot.design' };
 ---
 <LandingPage title={title} description={description}
   crumbs={[{ name: 'Home', href: '/' }, { name: 'Pricing' }]}
-  h1="Website design pricing <span>for startups</span>"
-  lede="2 ways to start. Take the $1,499 homepage concept, or tell us about the full project on a call and we send you an estimate."
+  h1="Website pricing <span>for startups</span>"
+  lede="What a website costs with us, in dollars. The final number comes after a 30 minute call, once we know your pages and your date."
   sections={[
-    { h: '2 ways <span>to start</span>', blocks: [{ kind: 'plans', cols: 2, items: [
-      { name: 'Not sure where to start?', price: '$1,499', unit: 'homepage concept, 7 days', btn: 'concept', more: { label: 'How the concept works', href: '/concept' },
-        d: 'An animated homepage concept, hero plus 3 sections. Designed in Figma and turned into a live preview you can click through and share with your team. The files are yours. No revisions: the concept is our vision for your product, and we discuss changes on a call after it. The $1,499 goes toward the full website if you start within 60 days.' },
-      { name: 'Know what you need?', price: 'Let’s talk', unit: 'full website, priced after a call', btn: 'call',
-        d: 'The price depends on what you need. Tell us about the project in a 30 minute call, and we send you an estimate. You can also start with the concept and price the rest after it.' },
+    { h: 'A website team, <span>without hiring one</span>', blocks: [
+      { kind: 'text', html: ['The same senior people every month. You send requests in Slack, and we ship pages, launches and tests. Pause after any month.'] },
+      { kind: 'plans', cols: 3, items: [
+        { name: 'Design + Development', price: '$10,000', unit: 'a month', btn: 'call',
+          d: 'For startups that ship pages every month and have nobody on the website. Month 1: your homepage update and 1 launch page, designed and live. Month 2: 3 more pages, launch assets and a test on the hero.' },
+        { name: 'Design', price: '$6,000', unit: 'a month', btn: 'call',
+          d: 'You have a developer but no website designer. Month 1: homepage update and 1 landing page, ready to build in Figma. Month 2: 3 subpages and launch assets.' },
+        { name: 'Development', price: '$6,000', unit: 'a month', btn: 'call',
+          d: 'You have a designer. We build what they design, in Webflow, Framer or code. Month 1: homepage and 1 landing page live, with a CMS your team can edit. Month 2: the rest of the pages, speed and SEO fixes.' },
+      ]},
+      { kind: 'quote', text: '“We\'re happy to pay almost even 2x that to you guys because of the relationship we\'ve built. We want to work with partners who are thoughtful and kind and communicative.”', name: 'Jonah Neuss', role: 'Co-founder at Wow House Studio, working with us for 3+ years', avatar: 'jonah' },
+    ]},
+    { h: 'One project, <span>one price</span>', blocks: [
+      { kind: 'text', html: ['A fixed price for the result, even when it takes 2 months.'] },
+      { kind: 'plans', cols: 2, items: [
+        { name: 'Full website', price: 'from $10,000', unit: 'live in 4–6 weeks', btn: 'call', more: { label: 'Dreamie: live 3 weeks before a $44K Kickstarter', href: '/case-studies/dreamie' },
+          d: '5–10 pages, written, designed and built. CMS, 2 rounds of changes, a handover call and 14 days of bug fixes.' },
+        { name: 'Landing page', price: 'from $6,000', unit: 'live in 2–3 weeks', btn: 'call', more: { label: 'Switch: a landing page for an app used by 100K+ college students', href: '/case-studies/switch' },
+          d: '1 long page, about 10 sections, designed and built.' },
+      ]},
+      { kind: 'text', html: ['Motion, 3D and a product video can be added. Priced on the call.', 'Payment: 50% to start, 40% when the design is approved, 10% at launch.'] },
+    ]},
+    { h: 'Not ready <span>for a project?</span>', blocks: [{ kind: 'plans', cols: 2, items: [
+      { name: 'Homepage concept', price: '$1,499', unit: '7 days', btn: 'concept', more: { label: 'How the concept works', href: '/concept' },
+        d: 'Your new homepage, animated, as a live preview. It goes toward the website if you start within 60 days. Trustyfy started with a concept, then took the full website.' },
+      { name: '1 week of work', price: '$2,500', unit: '1 week', btn: 'call',
+        d: 'Our team works for you all week, on the tasks you send. In 1 week a US agency got 4 homepage concepts, about 12 sections each. If you continue, it counts as week 1 of the monthly plan.' },
     ]}]},
     { h: 'What every project <span>includes</span>', blocks: [{ kind: 'tiles', items: [
       'A private Slack channel with the people doing the work.',
@@ -24,27 +47,37 @@ const org = { '@type': 'Organization', name: 'Unroot Design', url: 'https://unro
       'All files are yours once the project is paid: Figma, the Webflow or Framer project, code and assets.',
       'A handover call. After it your team changes copy, pages and posts by asking AI in plain words.',
     ]}]},
+    { h: 'What\'s not <span>in the price</span>', blocks: [{ kind: 'tiles', items: [
+      'Brand or logo. We work with yours.',
+      'Screens inside your product: dashboards, app flows.',
+      'Shopify, WordPress or HubSpot builds.',
+      'Hosting, domain and tool fees. They run on your accounts.',
+      'More than 1 language.',
+    ]}]},
     { h: 'Who is <span>behind it</span>', blocks: [
-      { kind: 'text', html: ['A team of 5 in Warsaw, with no account managers in between. 9 years, 100+ projects, $130M+ raised by clients.'] },
+      { kind: 'text', html: ['A team of 5 in Warsaw, with no account managers in between. 9 years, 100+ projects, $130M+ raised by clients. Certified Webflow Partner. <a class="link" href="https://www.trustpilot.com/review/unroot.design" target="_blank" rel="noopener">3 reviews on Trustpilot, all 5 stars</a>.'] },
       { kind: 'quote', text: '“We could not have been happier with his work and strongly recommend him to any future clients.”', name: 'Tasnia Huque', role: 'Principal at Javelin VP', avatar: 'tasnia' },
       { kind: 'links', items: [{ label: 'Website design for AI startups', href: '/web-design/ai-startups' }, { label: 'Book a call', href: '/call' }] },
     ]},
   ]}
   faqTitle="Pricing <span>questions</span>"
   faq={[
-    { q: 'How much does a startup website cost with Unroot?', a: 'It depends on what you need. Tell us about the project on a call, and we send you an estimate. If you want to see the direction first, start with the $1,499 concept.' },
-    { q: 'How long does a website take?', a: 'The concept takes 7 days. A landing page plus a few pages fits into 1 month. A full website takes 1–2 months.' },
+    { q: 'How much does a startup website cost with Unroot?', a: 'A landing page starts at $6,000, a full website at $10,000. The final price depends on your pages and your date. We send it after a 30 minute call.' },
+    { q: 'How long does a website take?', a: 'The concept takes 7 days. A landing page takes 2–3 weeks. A full website takes 4–6 weeks.' },
+    { q: 'Can I stop the monthly plan?', a: 'Yes. You can pause after any month.' },
     { q: 'What if I do not move forward after the concept?', a: 'You keep the concept and can build it with anyone. If you start the full website with us within 60 days, the $1,499 goes toward it.' },
     { q: 'Who owns the files?', a: 'You do. Figma files, the Webflow or Framer project, code and assets: everything is yours once the project is paid.' },
-    { q: 'Are revisions included in the concept?', a: 'No. The concept is 1 direction, done once. Revisions happen in the full project, which is priced separately.' },
+    { q: 'Are revisions included in the concept?', a: 'No. The concept is 1 direction, done once. Revisions happen in the full project: 2 rounds are included.' },
     { q: 'Can I give input before you start?', a: 'Send any context you have, we read all of it. We do not ask for moodboards or brand kits: choosing the direction is our job.' },
     { q: 'Will I be able to edit the website myself afterwards?', a: 'Yes. We set it up so you change copy, pages and posts by asking AI in plain words, and we show your team how on a handover call.' },
     { q: 'What happens if you go quiet for a week?', a: 'We do not. You get a private Slack channel with the people doing the work, weekly updates and a status message every Friday, good news or not.' },
-    { q: 'Is an AI doing the design?', a: 'No. Designers make every decision on direction and layout. AI helps us write the code, which is why a landing page plus a few pages fits into a month.' },
+    { q: 'Is an AI doing the design?', a: 'No. Designers make every decision on direction and layout. AI helps us write the code, which is why a landing page is live in 2–3 weeks.' },
     { q: 'Do you only work with AI startups?', a: 'Most of our clients build in AI, fintech and health. If you sell a complex product and need a website that explains it fast, we are likely a fit.' },
   ]}
   closing="Take the concept, or want a call first?"
-  extraSchema={[{
-    '@context': 'https://schema.org', '@type': 'Offer', name: 'Homepage concept', price: '1499', priceCurrency: 'USD', url: BUY_CONCEPT, seller: org,
-  }]}
+  extraSchema={[
+    { '@context': 'https://schema.org', '@type': 'Offer', name: 'Homepage concept', price: '1499', priceCurrency: 'USD', url: BUY_CONCEPT, seller: org },
+    { '@context': 'https://schema.org', '@type': 'Offer', name: 'Landing page', priceSpecification: { '@type': 'PriceSpecification', minPrice: '6000', priceCurrency: 'USD' }, seller: org },
+    { '@context': 'https://schema.org', '@type': 'Offer', name: 'Full website', priceSpecification: { '@type': 'PriceSpecification', minPrice: '10000', priceCurrency: 'USD' }, seller: org },
+  ]}
 />
