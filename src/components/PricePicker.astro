@@ -9,6 +9,30 @@ type Plan = {
   get: string[]; who: string[]; proof?: { label: string; href?: string }; buy?: boolean;
 };
 const tabs: { id: string; label: string; flag?: string; groups: { label: string; plans: Plan[] }[] }[] = [
+  { id: 'projects', label: 'Projects', groups: [
+    { label: 'Fixed price', plans: [
+      { id: 'site', name: 'Full website', price: 'from $10,000', unit: '4–6 weeks',
+        line: '5–10 pages, written, designed and built, live before your launch or raise.',
+        note: 'Payment: 50% to start, 40% when the design is approved, 10% at launch.',
+        get: ['Copy, design and build for every page', 'CMS for blog, updates or case studies', '2 rounds of changes, a handover call, 14 days of bug fixes', 'Code with Claude, Webflow or Framer, same price', 'Motion, 3D and a product video: priced on the call'],
+        who: ['Adam: creative direction, reviews everything', 'Senior designer', 'Senior developer'],
+        proof: { label: 'Dreamie: live 3 weeks before a $44K Kickstarter', href: '/case-studies/dreamie' } },
+      { id: 'lp', name: 'Landing page', price: 'from $6,000', unit: '2–3 weeks',
+        line: '1 long page, about 10 sections, designed and built. For a launch, a raise or ads.',
+        note: 'Payment: 50% to start, 40% when the design is approved, 10% at launch.',
+        get: ['Copy, design and build', '2 rounds of changes', 'A handover call and all files'],
+        who: ['Adam: creative direction, reviews everything', 'Senior designer', 'Senior developer'],
+        proof: { label: 'Switch: a landing page for an app used by 100K+ college students', href: '/case-studies/switch' } },
+    ]},
+    { label: 'Start small', plans: [
+      { id: 'concept', name: 'Homepage concept', price: '$1,499', unit: '7 days', buy: true,
+        line: 'Your new homepage, animated, as a live preview you can share with your team.',
+        note: 'Goes toward the website if you start within 60 days.',
+        get: ['Hero and 3–4 sections, animated', 'Our direction for your redesign', 'The files are yours. 1 direction, no revisions'],
+        who: ['Adam: creative direction', 'Senior designer'],
+        proof: { label: 'Trustyfy started with a concept, then took the full website', href: '/case-studies/trustyfy' } },
+    ]},
+  ]},
   { id: 'monthly', label: 'Monthly plans', flag: 'Most teams', groups: [
     { label: 'Website Team', plans: [
       { id: 'dd', name: 'Design + Development', price: '$10,000', unit: 'a month',
@@ -35,30 +59,6 @@ const tabs: { id: string; label: string; flag?: string; groups: { label: string;
         get: ['Any mix of design and build tasks', 'A wrap-up on Friday', 'All files are yours'],
         who: ['Adam: reviews everything', 'The designers and developers your tasks need'],
         proof: { label: 'A US agency got 4 homepage concepts, about 12 sections each, in 1 week' } },
-    ]},
-  ]},
-  { id: 'projects', label: 'Projects', groups: [
-    { label: 'Fixed price', plans: [
-      { id: 'site', name: 'Full website', price: 'from $10,000', unit: '4–6 weeks',
-        line: '5–10 pages, written, designed and built, live before your launch or raise.',
-        note: 'Payment: 50% to start, 40% when the design is approved, 10% at launch.',
-        get: ['Copy, design and build for every page', 'CMS for blog, updates or case studies', '2 rounds of changes, a handover call, 14 days of bug fixes', 'Code with Claude, Webflow or Framer, same price', 'Motion, 3D and a product video: priced on the call'],
-        who: ['Adam: creative direction, reviews everything', 'Senior designer', 'Senior developer'],
-        proof: { label: 'Dreamie: live 3 weeks before a $44K Kickstarter', href: '/case-studies/dreamie' } },
-      { id: 'lp', name: 'Landing page', price: 'from $6,000', unit: '2–3 weeks',
-        line: '1 long page, about 10 sections, designed and built. For a launch, a raise or ads.',
-        note: 'Payment: 50% to start, 40% when the design is approved, 10% at launch.',
-        get: ['Copy, design and build', '2 rounds of changes', 'A handover call and all files'],
-        who: ['Adam: creative direction, reviews everything', 'Senior designer', 'Senior developer'],
-        proof: { label: 'Switch: a landing page for an app used by 100K+ college students', href: '/case-studies/switch' } },
-    ]},
-    { label: 'Start small', plans: [
-      { id: 'concept', name: 'Homepage concept', price: '$1,499', unit: '7 days', buy: true,
-        line: 'Your new homepage, animated, as a live preview you can share with your team.',
-        note: 'Goes toward the website if you start within 60 days.',
-        get: ['Hero and 3–4 sections, animated', 'Our direction for your redesign', 'The files are yours. 1 direction, no revisions'],
-        who: ['Adam: creative direction', 'Senior designer'],
-        proof: { label: 'Trustyfy started with a concept, then took the full website', href: '/case-studies/trustyfy' } },
     ]},
   ]},
 ];

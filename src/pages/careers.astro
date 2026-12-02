@@ -20,7 +20,7 @@ const principles = [
   { t: 'You are already learning', d: 'Show us what you tried last month. We invest in people who push their craft now, not someday.' },
 ];
 const roles = [
-  { dep: 'Design', t: 'Web Designer who codes', open: true, d: 'Web, brand and motion in 1 person. You design in Figma, then turn the concept into a live, clickable prototype yourself, with whatever AI tools get you there fastest.' },
+  { dep: 'Design', t: 'Web Designer', open: true, d: 'Web, brand and motion in 1 person. You design in Figma, then turn the concept into a live, clickable prototype yourself, with whatever AI tools get you there fastest.' },
   { dep: 'Design', t: 'Brand Designer', open: true, d: 'Logos, type, colour and the visual system for AI and tech startups before a launch or a raise. You explore wide with AI, pick with taste, and hand the web team a system they can build on.' },
   { dep: 'Development', t: 'Webflow and Framer Developer', open: false, d: 'A Figma file in, a clean responsive build out, in days. AI writes the custom code and animations with you; you check every breakpoint yourself.' },
   { dep: 'Management', t: 'Project Manager', open: false, d: 'You keep projects moving without being asked: the plan, the client updates, the next step. Fluent in how design and code get made, far beyond forwarding messages.' },
@@ -76,17 +76,17 @@ const pad = (n: number) => String(n).padStart(2, '0');
             {r.open ? (
               <a href="#apply" data-role={r.t}>
                 <span class="mono cr__dep">{r.dep}</span>
-                <span class="cr__rt">{r.t}</span>
+                <span class="cr__rt">{r.t}<span class="cr__ai"> / AI-native</span></span>
                 <span class="cr__rd">{r.d}</span>
-                <span class="mono cr__meta"><b class="cr__live">Hiring now</b> Senior · AI-native · Remote · Full-time or part-time</span>
+                <span class="mono cr__meta"><b class="cr__live">Hiring now</b> Senior · Remote · Full-time or part-time</span>
                 <span class="link cr__go">Apply <Tri /></span>
               </a>
             ) : (
               <div class="cr__closed" aria-disabled="true">
                 <span class="mono cr__dep">{r.dep}</span>
-                <span class="cr__rt">{r.t}</span>
+                <span class="cr__rt">{r.t}<span class="cr__ai"> / AI-native</span></span>
                 <span class="cr__rd">{r.d}</span>
-                <span class="mono cr__meta">Senior · AI-native · Not hiring right now</span>
+                <span class="mono cr__meta">Senior · Not hiring right now</span>
                 <span class="mono cr__go cr__shut">Closed</span>
               </div>
             )}
@@ -120,7 +120,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
         <label class="f"><span class="mono">Role</span>
           <select name="role" required>
             <option value="">Select a role</option>
-            {roles.map(r => <option value={r.t} disabled={!r.open}>{r.open ? r.t : `${r.t} (closed)`}</option>)}
+            {roles.map(r => <option value={`${r.t} / AI-native`} disabled={!r.open}>{r.open ? `${r.t} / AI-native` : `${r.t} / AI-native (closed)`}</option>)}
             <option value="Other">Other</option>
           </select>
         </label>
@@ -165,8 +165,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .f { display: grid; gap: 8px; }
   .f input::placeholder, .f textarea::placeholder { color: var(--ink-3); opacity: .8; }
   /* закрытые позиции: серый блок цвета линий, текст приглушён */
-  .cr__roles .cr__closed { margin-inline: -22px; padding-inline: 22px; background: color-mix(in srgb, var(--line) 45%, var(--white)); border-bottom-color: var(--white); cursor: not-allowed; }
+  .cr__roles .cr__closed { margin-inline: -22px; padding-inline: 22px; background: #F0F0F0; border-bottom-color: var(--white); cursor: not-allowed; }
   .cr__closed > * { opacity: .6; }
+  .cr__closed .cr__dep, .cr__closed .cr__rt, .cr__closed .cr__ai { color: #6B6B6B; }
+  .cr__ai { color: var(--ink-3); font-weight: 400; }
   .cr__live { font-weight: 500; color: var(--violet-d); margin-right: 10px; }
   .cr__any { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "t go" "d go"; column-gap: 40px; row-gap: 8px; margin-top: 28px; padding: 24px 28px; border: 1px dashed var(--violet); transition: background var(--t) var(--ease); }
   .cr__any:hover { background: var(--pale); }
