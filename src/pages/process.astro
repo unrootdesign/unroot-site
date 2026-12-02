@@ -1,0 +1,66 @@
+---
+import LandingPage from '../components/LandingPage.astro';
+import { service } from '../data/schema';
+// Процесс (урок W5, Adrian): одна строка про AI и людей, во что верим, 6 шагов. Строка от Adam 2026-12-02.
+// Источники: brain/processes/delivery.md, onboarding.md, sales.md «How we work, in 5 lines», scope.md
+const title = "How we work: designers decide, AI does the heavy lifting | Unroot Design";
+const description = "How a website project with Unroot goes, step by step: the call, the concept, copy, design, build and handover. Senior designers make every call, AI speeds up the work.";
+const path = '/process';
+---
+<LandingPage title={title} description={description}
+  media="javelin"
+  crumbs={[{ name: 'Home', href: '/' }, { name: 'Process' }]}
+  h1="Designers decide. <span>AI does the heavy lifting.</span>"
+  lede="AI speeds up the work. Senior designers make every call, and Adam reviews every piece before you see it."
+  sections={[
+    { h: 'What we <span>believe</span>', blocks: [{ kind: 'steps', items: [
+      { t: 'Senior people make the calls.', d: 'No juniors on your project. The person on the call does the work.' },
+      { t: 'Show, don’t tell.', d: 'People scan, they don’t read. So we show the product working instead of describing it.' },
+      { t: 'Nothing reaches you unchecked.', d: 'Adam reviews every piece before it goes to you.' },
+      { t: 'Start small.', d: 'A 7-day concept or 1 week of work, before a big commitment.' },
+      { t: 'Your team runs the website.', d: 'You edit it by asking AI or in the CMS, without calling us.' },
+      { t: 'Bad news on Friday too.', d: 'A status every Friday, good news or not.' },
+    ]}]},
+    { h: 'How a project <span>goes</span>', blocks: [{ kind: 'steps', items: [
+      { t: 'Call, 30 minutes.', d: 'We ask, you talk: your product, your date, and what the website must do.' },
+      { t: 'Concept or plan.', d: 'A 7-day homepage concept, or a written plan with 2 options and a timeline.' },
+      { t: 'Copy.', d: 'What each page says, written with you before any design.' },
+      { t: 'Design.', d: '1 direction for the whole website. You send 1 list of changes per round.' },
+      { t: 'Build.', d: 'In code with Claude, Webflow or Framer. Fast on a phone, with your tools connected.' },
+      { t: 'Launch and handover.', d: 'A recorded handover call, all files yours, 14 days of bug fixes. Or we stay on monthly.' },
+    ]}]},
+    { h: 'Where AI <span>helps, and where it doesn’t</span>', blocks: [{ kind: 'tiles', items: [
+      'AI drafts copy from your docs. We edit it until it sounds like you.',
+      'AI explores many visual directions fast. Designers pick one and refine it.',
+      'AI writes code with our developers. They check every screen size themselves.',
+      'Taste, direction and the final yes stay human.',
+    ]}]},
+    { h: 'What we need <span>from you</span>', blocks: [{ kind: 'tiles', items: [
+      'One person who approves the design.',
+      'Your brief and copy, or we start with placeholder text.',
+      'Brand assets and access to your accounts.',
+      'Feedback as 1 list per round, within 4 working days.',
+    ]}]},
+    { h: 'How it <span>went for others</span>', blocks: [
+      { kind: 'text', html: ['Dreamie: 8 days from kickoff to the first wireframes, and the website live 3 weeks before their Kickstarter. <a href="/case-studies/dreamie">Read the case study</a>.'] },
+      { kind: 'quote', text: '“Super organized, clear timelines, and they just get it.”', name: 'Rokas Judickas', role: 'Founding designer at Sintra.ai', avatar: 'rokas' },
+    ]},
+    { h: 'Where to <span>start</span>', blocks: [{ kind: 'links', items: [
+      { label: 'Homepage concept, $1,499', href: '/concept' },
+      { label: 'Landing page', href: '/services/landing-page' },
+      { label: 'Full website', href: '/services/full-website' },
+      { label: 'Website Team, monthly', href: '/services/website-team' },
+      { label: 'Pricing', href: '/pricing' },
+    ]}]},
+  ]}
+  faqTitle="Process <span>questions</span>"
+  faq={[
+    { q: 'Is an AI doing the design?', a: 'No. Designers make every decision on direction and layout. AI speeds up the drafts and the code.' },
+    { q: 'Who is my contact?', a: 'Adam. All talk happens in a shared Slack channel, and he reviews every piece before you see it.' },
+    { q: 'How often will I hear from you?', a: 'Updates 1–2 times a week in Slack, and a status every Friday. Designs are shown on a call or a Loom.' },
+    { q: 'How long do I have for each review?', a: '4 working days, 2 on a landing page. If feedback comes later, the launch date moves by the same days.' },
+    { q: 'Do I get the same people all the way?', a: 'Yes. The same senior designer and developer from start to finish, and on monthly work, every month.' },
+  ]}
+  closing="Want to see how it would go for you?"
+  extraSchema={[service('Website design and development process', 'Website design', description, path)]}
+/>

@@ -256,6 +256,8 @@ const wide = (s: { blocks: Block[] }) => s.blocks.some(b => WIDE.includes(b.kind
   /* первый экран: как герой главной, крошки вместо значка */
   .lph { padding-top: 72px; }
   .lph .crumbs { margin-bottom: 28px; }
+  /* заголовок первого экрана меньше, чем на главной (Adam, 2026-12-02) */
+  .lph__h { font-size: clamp(2.3rem, 3.8vw, 3.5rem); line-height: 1.04; }
   .lph__h :global(span) { color: var(--ink-4); }
   .lph__t--solo .lph__h { max-width: 14ch; }
   .lph__s { max-width: 46ch; }
