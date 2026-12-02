@@ -1,6 +1,7 @@
 ---
 import LandingPage from '../../components/LandingPage.astro';
 import { service } from '../../data/schema';
+import { quotes } from '../../data/quotes';
 // Сервисная страница по уроку W5 (Adrian): когда нужно, что получаете, сроки, цена «от», работы, вопросы. Цены: brain/agency/pricing.md «What's public»
 const title = "Landing page design and build for startups | Unroot Design";
 const description = "One long page, about 10 sections, written, designed and built in 2–3 weeks. From $6,000. For a launch, a raise or ads.";
@@ -32,7 +33,7 @@ const path = '/services/landing-page';
       'Page titles, descriptions and social previews.',
       'A handover call and all files: Figma, code or the project, assets.',
     ]}]},
-    { h: 'How it goes, <span>2–3 weeks</span>', blocks: [{ kind: 'steps', items: [
+    { h: 'How it goes, <span>2–3 weeks</span>', blocks: [{ kind: 'timeline', items: [
       { t: 'Kickoff.', d: 'A 30 minute call. We agree what the page must do and who approves it.' },
       { t: 'Copy.', d: 'We write the page with you and agree it on a short call.' },
       { t: 'Design.', d: 'The whole page in 1 direction. You send 1 list of changes.' },
@@ -43,7 +44,7 @@ const path = '/services/landing-page';
       'From $6,000. 50% to start, 40% when the design is approved, 10% at launch. Not sure yet? Start with the <a href="/concept">$1,499 homepage concept</a>. See all prices on the <a href="/pricing">pricing page</a>.',
     ]}]},
     { h: 'What clients <span>say</span>', blocks: [
-      { kind: 'quote', text: '“Super organized, clear timelines, and they just get it. The designs are honestly some of the coolest stuff I have seen out there.”', name: 'Rokas Judickas', role: 'Founding designer at Sintra.ai', avatar: 'rokas' },
+      { kind: 'quotes', items: quotes('rokas') },
     ]},
     { h: 'Related <span>services</span>', blocks: [{ kind: 'links', items: [
       { label: 'Full website', href: '/services/full-website' },

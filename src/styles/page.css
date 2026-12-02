@@ -1,0 +1,139 @@
+/* ══ Внутренние страницы (Adam, 2026-12-03): одна система для всех страниц, кроме главной ══
+   Один размер заголовков, один вид карточек, одна сетка. Каждая секция: метка, заголовок, под ними содержимое на всю ширину.
+   Используют LandingPage, ServicePage и careers. Цвета и шрифт из tokens.css, слайдер отзывов из x.css (.xq). */
+
+.pg {
+  --pg-h1: clamp(2.1rem, 3.6vw, 3.25rem);
+  --pg-h2: clamp(1.7rem, 2.6vw, 2.5rem);
+  --pg-lede: clamp(1.05rem, 1.25vw, 1.2rem);
+  --pg-t: 1.15rem;          /* заголовок карточки и крупный текст */
+  --pg-p: 1rem;             /* обычный текст */
+  --pg-gap: 16px;           /* между карточками */
+  --pg-sec: clamp(80px, 9vw, 128px);   /* между секциями */
+  --pg-head: clamp(32px, 3.6vw, 48px); /* от заголовка до содержимого */
+}
+
+/* ── первый экран ── */
+.pg-hero { padding: clamp(40px, 5vw, 72px) var(--gut) 0; }
+.pg-hero__in { max-width: var(--wrap); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+.pg-hero__in--solo { grid-template-columns: minmax(0, 1fr); }
+.pg-hero .crumbs { margin-bottom: 24px; font-size: .9rem; }
+.pg-hero .xbadge { display: inline-block; margin-bottom: 24px; }
+.pg-hero .tag { margin-bottom: 20px; }
+.pg-h1 { font-size: var(--pg-h1); font-weight: 400; letter-spacing: -.03em; line-height: 1.04; max-width: 18ch; text-wrap: balance; }
+.pg-h1 span, .pg-h1 .acc { color: var(--ink-4); }
+.pg-lede { margin-top: 20px; font-size: var(--pg-lede); line-height: 1.45; color: var(--ink-2); max-width: 44ch; }
+.pg-ctas { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+.pg-media { aspect-ratio: 16 / 9; overflow: hidden; background: var(--bg); }
+.pg-media video, .pg-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 900px) { .pg-hero__in { grid-template-columns: 1fr; } }
+
+/* ── секция ── */
+.pg-sec { padding: var(--pg-sec) var(--gut) 0; scroll-margin-top: var(--bar); }
+.pg-sec > .pg-w { max-width: var(--wrap); margin-inline: auto; }
+.pg-sec--grey, .pg-sec--dark { margin-top: var(--pg-sec); padding-bottom: var(--pg-sec); }
+.pg-sec--grey + .pg-sec, .pg-sec--dark + .pg-sec { padding-top: var(--pg-sec); }
+.pg-sec--grey + .pg-sec--grey, .pg-sec--grey + .pg-sec--dark, .pg-sec--dark + .pg-sec--grey, .pg-sec--dark + .pg-sec--dark { margin-top: 0; }
+.pg-sec--grey { background: var(--bg); }
+.pg-sec--dark { background: var(--night); color: #fff; position: relative; overflow: hidden; isolation: isolate; }
+.pg-sec--dark::before { content: ""; position: absolute; z-index: -1; pointer-events: none; width: 900px; aspect-ratio: 1; right: -320px; top: -420px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(137,97,231,.45), rgba(137,97,231,0)); }
+.pg-sec .tag { margin-bottom: 20px; }
+.pg-sec--dark .tag { background: rgba(255,255,255,.1); color: #fff; }
+.pg-h2 { font-size: var(--pg-h2); font-weight: 400; letter-spacing: -.025em; line-height: 1.06; max-width: 24ch; text-wrap: balance; }
+.pg-h2 span, .pg-h2 .acc { color: var(--ink-4); }
+.pg-sec--dark .pg-h2 span { color: var(--violet-lt); }
+.pg-body { margin-top: var(--pg-head); }
+.pg-body > * + * { margin-top: var(--pg-gap); }
+.pg-body > .pg-text + *, .pg-body > * + .pg-text, .pg-body > * + .pg-links { margin-top: 28px; }
+
+/* ── текст ── */
+.pg-text { max-width: 62ch; }
+.pg-text p { font-size: var(--pg-lede); line-height: 1.5; color: var(--ink); }
+.pg-text p + p { margin-top: .9em; }
+.pg-sec--dark .pg-text p { color: #fff; }
+.pg-text a, .pg-card a { color: inherit; text-decoration: underline; text-decoration-color: var(--violet); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.pg-text a:hover, .pg-card a:hover { color: var(--violet-d); }
+.pg-sec--dark .pg-text a { text-decoration-color: var(--violet-lt); }
+.pg-sec--dark .pg-text a:hover { color: var(--violet-lt); }
+.pg-text b { font-weight: 500; }
+
+/* ── карточки: шаги, плитки, колонки, одна система ── */
+.pg-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: var(--pg-gap); }
+.pg-card { display: flex; flex-direction: column; gap: 12px; padding: clamp(22px, 2.4vw, 32px); background: var(--bg); min-height: 100%; }
+.pg-sec--grey .pg-card { background: var(--white); }
+.pg-card__n { font-size: .9rem; color: var(--violet-d); font-variant-numeric: tabular-nums; margin-bottom: 12px; }
+.pg-card__t { font-size: var(--pg-t); font-weight: 500; letter-spacing: -.015em; line-height: 1.3; }
+.pg-card__d { font-size: var(--pg-p); line-height: 1.55; color: var(--ink-2); }
+.pg-card--quote .pg-card__t { font-weight: 400; }
+@media (max-width: 1000px) { .pg-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .pg-cards { grid-template-columns: 1fr; } }
+
+/* ── таймлайн: линия, точки, время над шагом ── */
+.pg-tl { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 0 var(--pg-gap); }
+.pg-tl li { position: relative; padding-top: 36px; }
+.pg-tl li::before { content: ""; position: absolute; left: 0; right: calc(-1 * var(--pg-gap)); top: 7px; height: 1px; background: var(--line-b); }
+.pg-tl li:last-child::before { right: 0; }
+.pg-tl li::after { content: ""; position: absolute; left: 0; top: 2px; width: 11px; height: 11px; border-radius: 50%; background: var(--violet); box-shadow: 0 0 0 4px var(--white); }
+.pg-sec--grey .pg-tl li::after { box-shadow: 0 0 0 4px var(--bg); }
+.pg-tl__k { display: block; font-size: .9rem; color: var(--violet-d); font-variant-numeric: tabular-nums; }
+.pg-tl__t { display: block; margin-top: 10px; font-size: var(--pg-t); font-weight: 500; letter-spacing: -.015em; line-height: 1.3; }
+.pg-tl__d { margin-top: 8px; font-size: var(--pg-p); line-height: 1.55; color: var(--ink-2); padding-right: 8px; }
+@media (max-width: 1000px) {
+  .pg-tl { grid-template-columns: 1fr; gap: 0; }
+  .pg-tl li { padding: 0 0 32px 32px; }
+  .pg-tl li::before { left: 5px; right: auto; top: 6px; bottom: -6px; width: 1px; height: auto; }
+  .pg-tl li:last-child::before { display: none; }
+  .pg-tl li::after { top: 2px; }
+  .pg-tl__t { margin-top: 6px; }
+}
+
+/* ── ссылки дальше: плашки ── */
+.pg-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.pg-links a { display: inline-flex; align-items: center; gap: 10px; padding: 12px 16px; background: var(--bg); color: var(--ink); font-size: var(--pg-p); transition: background var(--t) var(--ease), color var(--t) var(--ease); }
+.pg-links a:hover { background: var(--ink); color: #fff; }
+.pg-sec--grey .pg-links a { background: var(--white); }
+.pg-sec--dark .pg-links a { background: rgba(255,255,255,.1); color: #fff; }
+.pg-sec--dark .pg-links a:hover { background: #fff; color: var(--ink); }
+
+/* ── работы: карточки как на главной ── */
+.pg-work { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: clamp(32px, 4vw, 48px) var(--pg-gap); }
+.pg-work .xcard__d { margin-top: 18px; font-size: var(--pg-t); line-height: 1.35; letter-spacing: -.01em; max-width: none; }
+.pg-work .xcard__d b { font-weight: 500; }
+.pg-work .xcard__stat { margin-top: 14px; }
+.pg-work .xcard__stat b { font-size: clamp(1.6rem, 2.4vw, 2.25rem); }
+@media (max-width: 1000px) { .pg-work { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .pg-work { grid-template-columns: 1fr; } }
+
+/* ── цены ── */
+.pg-plans { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: var(--pg-gap); }
+.pg-plan { display: flex; flex-direction: column; padding: clamp(24px, 2.6vw, 36px); background: var(--bg); }
+.pg-plan__n { font-size: var(--pg-t); font-weight: 500; letter-spacing: -.015em; }
+.pg-plan__p { margin-top: 20px; font-size: clamp(2rem, 3.2vw, 2.75rem); letter-spacing: -.03em; line-height: 1; }
+.pg-plan__p small { margin-left: 8px; font-size: 1rem; letter-spacing: 0; color: var(--ink-3); }
+.pg-plan__d { margin-top: 16px; font-size: var(--pg-p); line-height: 1.55; color: var(--ink-2); }
+.pg-plan__a { margin-top: auto; padding-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+@media (max-width: 1000px) { .pg-plans { grid-template-columns: 1fr; } }
+
+/* ── отзывы: слайдер главной на серой секции ── */
+.pg .xq { box-shadow: none; min-height: 0; background: var(--white); }
+.pg .xq p { font-weight: 400; font-size: clamp(1.25rem, 2vw, 1.75rem); line-height: 1.32; letter-spacing: -.015em; }
+.pg .xq--v .xq__vt p { font-size: clamp(1.15rem, 1.6vw, 1.45rem); }
+.pg .xq__arr { background: var(--bg); }
+.pg .xq__arr:hover { background: var(--ink); color: #fff; }
+.pg .xq__tp { background: none; color: var(--ink-2); text-decoration: underline; text-underline-offset: 4px; }
+.pg .xq__tp:hover { background: none; color: var(--ink); }
+
+/* ── вопросы ── */
+.pg-faq { max-width: 60rem; }
+.pg-faq .fq summary { font-size: var(--pg-t); }
+
+/* ── последняя строка перед футером ── */
+.pg-end { padding: var(--pg-sec) var(--gut); }
+.pg-end__in { max-width: var(--wrap); margin-inline: auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px 48px; padding-top: clamp(40px, 5vw, 64px); border-top: 1px solid var(--line); }
+.pg-end__h { font-size: var(--pg-h2); font-weight: 400; letter-spacing: -.025em; line-height: 1.06; max-width: 20ch; text-wrap: balance; }
+.pg-end .pg-ctas { margin-top: 0; }
+
+/* ── логотипы клиентов с цифрой, как на главной ── */
+.pg-logos { margin: 0 0 clamp(32px, 4vw, 48px) !important; }
+.pg-nums { margin: 0 !important; }

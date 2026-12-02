@@ -3,6 +3,8 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Tri from './Tri.astro';
+import '../styles/x.css';
+import '../styles/page.css';
 import { BUY_CONCEPT, CALL } from '../data/links';
 
 type Item = string | { t: string; d?: string };
@@ -13,7 +15,7 @@ type Block =
   | { kind: 'pills'; items: string[]; note?: string; links?: Record<string, string> }
   | { kind: 'compare'; cols: { t: string; items: string[] }[]; note?: string }
   | { kind: 'gallery'; images: { src: string; alt?: string }[] };
-export interface Section { id?: string; tag: string; title: string; acc?: string; blocks: Block[]; image?: { src: string; alt?: string } }
+export interface Section { id?: string; tag: string; title: string; acc?: string; blocks: Block[]; image?: { src: string; alt?: string }; video?: string }
 export interface Props {
   title: string; description: string;
   tag: string; h1: string; acc?: string; lede: string;
@@ -28,67 +30,72 @@ const posts = p.related ? (await getCollection('blog', x => x.data.category === 
 const itemT = (i: Item) => typeof i === 'string' ? i : i.t;
 const itemD = (i: Item) => typeof i === 'string' ? '' : (i.d ?? '');
 ---
-<Base title={p.title} description={p.description}>
-  <header class="phead">
-    <div class="wrap">
-      <p class="tag"><i></i>{p.tag}</p>
-      <h1 class="h1 sv__h1">{p.h1}{p.acc && <> <span class="acc">{p.acc}</span></>}</h1>
-      <p class="lede">{p.lede}</p>
-      <div class="ctas">
-        <a class="btn btn--main" href={BUY_CONCEPT}><span>Get a concept, <span class="nw">$1,499</span></span><Tri /></a>
-        <a class="btn btn--line" href={CALL}><span>Discuss a project</span><Tri /></a>
+<Base title={p.title} description={p.description} bodyClass="x pg">
+  <section class="pg-hero">
+    <div class="pg-hero__in pg-hero__in--solo">
+      <div>
+        <p class="tag xtag"><i></i>{p.tag}</p>
+        <h1 class="pg-h1">{p.h1}{p.acc && <> <span>{p.acc}</span></>}</h1>
+        <p class="pg-lede">{p.lede}</p>
+        <div class="pg-ctas">
+          <a class="btn btn--main" href={BUY_CONCEPT}><span>Get a concept, <span class="nw">$1,499</span></span><Tri /></a>
+          <a class="btn btn--line" href={CALL}><span>Discuss a project</span><Tri /></a>
+        </div>
       </div>
-      {p.hero && <img class="sv__hero" src={p.hero.src} alt={p.hero.alt ?? ''} loading="eager" decoding="async" />}
     </div>
-  </header>
+    {p.hero && <div class="pg-w sv__hero"><img src={p.hero.src} alt={p.hero.alt ?? ''} loading="eager" decoding="async" /></div>}
+  </section>
 
   {p.sections.map((s) => (
-    <section class="sec" id={s.id}>
-      <div class={`wrap sv__row${s.image ? ' sv__row--img' : ''}`}>
-        <div class="sv__main">
-          <p class="tag"><i></i>{s.tag}</p>
-          <h2 class="h2">{s.title}{s.acc && <> <span class="acc">{s.acc}</span></>}</h2>
-          {s.blocks.map((b) => (
-            <div class="sv__block">
-              {b.kind === 'steps' && (
-                <ol class="sv__steps">{b.items.map((it, i) => (
-                  <li><span class="mono sv__n">{String(i + 1).padStart(2, '0')}</span><b>{it.t}</b>{it.d && <p>{it.d}</p>}</li>
-                ))}</ol>
-              )}
-              {b.kind === 'list' && (
-                <ul class="sv__list">{b.items.map((it) => (
-                  <li><b>{itemT(it)}</b>{itemD(it) && <span>{itemD(it)}</span>}</li>
-                ))}</ul>
-              )}
-              {b.kind === 'text' && <div class="sv__text">{b.paras.map((t) => <p>{t}</p>)}</div>}
-              {b.kind === 'pills' && (
-                <div><ul class="sv__pills">{b.items.map((t) => <li class="mono">{b.links?.[t] ? <a href={b.links[t]}>{t} <Tri /></a> : t}</li>)}</ul>{b.note && <p class="sv__note">{b.note}</p>}</div>
-              )}
-              {b.kind === 'compare' && (
-                <div>
-                  <div class="sv__cmp">{b.cols.map((c) => (
-                    <div><p class="mono sv__cmpk">{c.t}</p><ul class="sv__list">{c.items.map((t) => <li><b>{t}</b></li>)}</ul></div>
-                  ))}</div>
-                  {b.note && <p class="sv__note">{b.note}</p>}
-                </div>
-              )}
-              {b.kind === 'gallery' && (
-                <div class="sv__gal">{b.images.map((g) => <img src={g.src} alt={g.alt ?? ''} loading="lazy" decoding="async" />)}</div>
-              )}
-            </div>
-          ))}
+    <section class="pg-sec" id={s.id}>
+      <div class={`pg-w${s.image || s.video ? ' sv__row' : ''}`}>
+        <div>
+          <p class="tag xtag"><i></i>{s.tag}</p>
+          <h2 class="pg-h2">{s.title}{s.acc && <> <span>{s.acc}</span></>}</h2>
+          <div class="pg-body">
+            {s.blocks.map((b) => (
+              <>
+                {b.kind === 'steps' && (
+                  <ul class="pg-cards" style={`--n:${Math.min(b.items.length, s.image || s.video ? 2 : 4)}`}>{b.items.map((it, i) => (
+                    <li class="pg-card"><span class="pg-card__n">{String(i + 1).padStart(2, '0')}</span><p class="pg-card__t">{it.t}</p>{it.d && <p class="pg-card__d">{it.d}</p>}</li>
+                  ))}</ul>
+                )}
+                {b.kind === 'list' && (
+                  <ul class="pg-cards" style={`--n:${s.image || s.video ? 2 : 3}`}>{b.items.map((it) => (
+                    <li class="pg-card"><p class="pg-card__t">{itemT(it)}</p>{itemD(it) && <p class="pg-card__d">{itemD(it)}</p>}</li>
+                  ))}</ul>
+                )}
+                {b.kind === 'text' && <div class="pg-text">{b.paras.map((t) => <p>{t}</p>)}</div>}
+                {b.kind === 'pills' && (
+                  <div><ul class="pg-links">{b.items.map((t) => <li>{b.links?.[t] ? <a href={b.links[t]}>{t} <Tri /></a> : <span class="sv__pill">{t}</span>}</li>)}</ul>{b.note && <p class="sv__note">{b.note}</p>}</div>
+                )}
+                {b.kind === 'compare' && (
+                  <div>
+                    <div class="pg-cards" style="--n:2">{b.cols.map((c) => (
+                      <div class="pg-card"><p class="pg-card__t">{c.t}</p><ul class="sv__ul">{c.items.map((t) => <li>{t}</li>)}</ul></div>
+                    ))}</div>
+                    {b.note && <p class="sv__note">{b.note}</p>}
+                  </div>
+                )}
+                {b.kind === 'gallery' && (
+                  <div class="sv__gal">{b.images.map((g) => <img src={g.src} alt={g.alt ?? ''} loading="lazy" decoding="async" />)}</div>
+                )}
+              </>
+            ))}
+          </div>
         </div>
-        {s.image && <img class="sv__img" src={s.image.src} alt={s.image.alt ?? ''} loading="lazy" decoding="async" />}
+        {s.video ? <div class="pg-media"><video src={`/home/v-${s.video}.mp4`} poster={`/home/v-${s.video}.jpg`} autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
+          : s.image && <div class="pg-media"><img src={s.image.src} alt={s.image.alt ?? ''} loading="lazy" decoding="async" /></div>}
       </div>
     </section>
   ))}
 
   {posts.length > 0 && (
-    <section class="sec">
-      <div class="wrap">
-        <p class="tag"><i></i>Also read</p>
-        <h2 class="h2">From <span class="acc">the blog</span></h2>
-        <ul class="cards sv__posts">
+    <section class="pg-sec">
+      <div class="pg-w">
+        <p class="tag xtag"><i></i>Also read</p>
+        <h2 class="pg-h2">From <span>the blog</span></h2>
+        <ul class="cards pg-body sv__posts">
           {posts.map(x => (
             <li class="card"><a href={`/${x.data.category}/${x.data.slug}`}>
               {x.data.cover && <img class="card__img" src={x.data.cover} alt={x.data.coverAlt} loading="lazy" decoding="async" />}
@@ -101,39 +108,20 @@ const itemD = (i: Item) => typeof i === 'string' ? '' : (i.d ?? '');
       </div>
     </section>
   )}
+  <div class="pg-sec"></div>
 </Base>
 
 <style>
-  .sv__h1 { max-width: 20ch; }
-  .sv__hero { width: 100%; margin-top: clamp(40px, 5vw, 64px); border: 1px solid var(--line); background: var(--bg); }
-  .sv__row { display: grid; gap: clamp(28px, 5vw, 72px); }
-  .sv__row--img { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); align-items: start; }
-  @media (max-width: 960px) { .sv__row--img { grid-template-columns: 1fr; } }
-  .sv__img { width: 100%; border: 1px solid var(--line); background: var(--bg); position: sticky; top: calc(var(--bar) + 32px); }
-  @media (max-width: 960px) { .sv__img { position: static; } }
-  .sv__block { margin-top: clamp(28px, 3.4vw, 44px); }
-  .sv__steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0; padding: 1px 0 0 1px; }
-  .sv__steps li { border: 1px solid var(--line); margin: -1px 0 0 -1px; padding: clamp(18px, 2vw, 24px); background: var(--white); }
-  .sv__n { color: var(--violet-d); }
-  .sv__steps b { display: block; margin-top: 16px; font-size: 1.1rem; font-weight: 500; letter-spacing: -.02em; line-height: 1.3; }
-  .sv__steps p { margin-top: 8px; font-size: .92rem; line-height: 1.55; color: var(--ink-2); }
-  .sv__list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
-  .sv__list li { position: relative; padding: 14px 0 14px 22px; border-bottom: 1px solid var(--line); }
-  .sv__list li::before { content: ""; position: absolute; left: 1px; top: 1.3em; width: 7px; height: 7px; background: var(--violet); clip-path: polygon(0 0, 100% 0, 100% 100%); }
-  .sv__list b { font-weight: 500; font-size: 1.02rem; letter-spacing: -.01em; }
-  .sv__list span { display: block; margin-top: 4px; color: var(--ink-2); font-size: .94rem; line-height: 1.5; }
-  .sv__text { max-width: 62ch; }
-  .sv__text p { color: var(--ink-2); font-size: 1.04rem; line-height: 1.7; }
-  .sv__text p + p { margin-top: 1em; }
-  .sv__pills { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-  .sv__pills li { padding: 9px 12px; background: var(--pale); color: var(--violet-d); }
-  .sv__pills a { display: inline-flex; align-items: center; gap: 8px; text-decoration: underline; text-underline-offset: 3px; }
-  .sv__pills a:hover { color: var(--ink); }
+  .sv__hero { margin-top: clamp(40px, 5vw, 64px); }
+  .sv__hero img { display: block; width: 100%; background: var(--bg); }
+  .sv__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+  .sv__row .pg-media { position: sticky; top: calc(var(--bar) + 32px); }
+  @media (max-width: 960px) { .sv__row { grid-template-columns: 1fr; } .sv__row .pg-media { position: static; } }
+  .sv__pill { display: inline-flex; padding: 12px 16px; background: var(--bg); }
   .sv__note { margin-top: 18px; color: var(--ink-2); max-width: 62ch; }
-  .sv__cmp { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 40px); }
-  @media (max-width: 700px) { .sv__cmp { grid-template-columns: 1fr; } }
-  .sv__cmpk { color: var(--violet-d); margin-bottom: 14px; }
-  .sv__gal { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-  .sv__gal img { width: 100%; border: 1px solid var(--line); background: var(--bg); }
-  .sv__posts { margin-top: clamp(32px, 4vw, 48px); }
+  .sv__ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .sv__ul li { padding-left: 18px; position: relative; color: var(--ink-2); line-height: 1.5; }
+  .sv__ul li::before { content: ""; position: absolute; left: 0; top: .7em; width: 8px; height: 1px; background: var(--violet); }
+  .sv__gal { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--pg-gap); }
+  .sv__gal img { width: 100%; background: var(--bg); }
 </style>

@@ -1,6 +1,7 @@
 ---
 import LandingPage from '../../components/LandingPage.astro';
 import { service } from '../../data/schema';
+import { quotes } from '../../data/quotes';
 // Сервисная страница по уроку W5. Цены: brain/agency/pricing.md «What's public»; состав: brain/agency/scope.md «Full website»
 const title = "Startup website design and build, 5–10 pages | Unroot Design";
 const description = "5–10 pages, written, designed and built, live in 4–6 weeks before your launch or raise. From $10,000.";
@@ -33,7 +34,7 @@ const path = '/services/full-website';
       '2 rounds of changes, a handover call, and 14 days of bug fixes after launch.',
       'All files are yours once it is paid: Figma, the code or the project, assets.',
     ]}]},
-    { h: 'How it goes, <span>4–6 weeks</span>', blocks: [{ kind: 'steps', items: [
+    { h: 'How it goes, <span>4–6 weeks</span>', blocks: [{ kind: 'timeline', items: [
       { t: 'Kickoff.', d: 'A 30 minute call: the pages, the date, and who approves the design.' },
       { t: 'Copy.', d: 'What each page says, agreed before any design.' },
       { t: 'Homepage design.', d: 'It sets the direction for every page. Round 1 of changes.' },
@@ -45,7 +46,7 @@ const path = '/services/full-website';
       'From $10,000. Motion, 3D and a product video can be added, priced on the call. 50% to start, 40% when the design is approved, 10% at launch. See all prices on the <a href="/pricing">pricing page</a>.',
     ]}]},
     { h: 'What clients <span>say</span>', blocks: [
-      { kind: 'quote', text: '“Adam and the Unroot team delivered a standout launch site for us. Collaboration was smooth from design through build, and they handled every detail with care.”', name: 'Adrian Canoso', role: 'CEO and Co-Founder at Ambient Dreamie', avatar: 'adrian' },
+      { kind: 'quotes', items: quotes('adrian') },
     ]},
     { h: 'Related <span>services</span>', blocks: [{ kind: 'links', items: [
       { label: 'Landing page', href: '/services/landing-page' },

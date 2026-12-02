@@ -1,0 +1,55 @@
+---
+// Отзывы слайдером, как на главной (#reviews): одна карточка, стрелки внизу справа, видео-отзыв с кнопкой Watch.
+// Один отзыв: та же карточка без стрелок.
+import type { Quote } from '../data/quotes';
+const { items } = Astro.props as { items: Quote[] };
+const M = '/home/';
+---
+<div class="xq qs" data-qs>
+  {items.map((q, i) => q.video ? (
+    <blockquote class={`xq--v${i === 0 ? ' on' : ''}`}>
+      <div class="xq__vid">
+        <video src={`${M}${q.video}.mp4`} poster={`${M}${q.video}.jpg`} preload="none" playsinline></video>
+        <button type="button" class="xq__play" aria-label={`Play the video from ${q.name}`}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z" fill="currentColor"/></svg>Watch</button>
+      </div>
+      <div class="xq__vt">
+        <p>&ldquo;{q.text}&rdquo;</p>
+        <footer>
+          {q.avatar && <img src={`${M}av-${q.avatar}.jpg`} alt="" width="44" height="44" loading="lazy" />}
+          <span><b>{q.name}</b>{q.role}</span>
+        </footer>
+      </div>
+    </blockquote>
+  ) : (
+    <blockquote class={i === 0 ? 'on' : ''}>
+      <p>&ldquo;{q.text}&rdquo;</p>
+      <footer>
+        {q.avatar && <img src={`${M}av-${q.avatar}.jpg`} alt="" width="44" height="44" loading="lazy" />}
+        <span><b>{q.name}</b>{q.role}</span>
+      </footer>
+      {q.url && <a class="xq__tp" href={q.url} target="_blank" rel="noopener">See on Trustpilot ↗</a>}
+    </blockquote>
+  ))}
+  {items.length > 1 && (
+    <div class="xq__nav">
+      <button type="button" class="xq__arr" data-d="-1" aria-label="Previous review">←</button>
+      <button type="button" class="xq__arr" data-d="1" aria-label="Next review">→</button>
+    </div>
+  )}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-qs]').forEach((root) => {
+    const qs = root.querySelectorAll<HTMLElement>('blockquote');
+    let qi = 0;
+    const go = (i: number) => {
+      qi = (i + qs.length) % qs.length;
+      qs.forEach((q, k) => q.classList.toggle('on', k === qi));
+      root.querySelectorAll('video').forEach((v) => v.pause());
+    };
+    root.querySelectorAll<HTMLButtonElement>('.xq__play').forEach((b) => b.addEventListener('click', () => {
+      const v = b.parentElement!.querySelector('video')!; v.controls = true; v.play(); b.hidden = true;
+    }));
+    root.querySelectorAll<HTMLButtonElement>('.xq__arr').forEach((b) => b.addEventListener('click', () => go(qi + Number(b.dataset.d))));
+  });
+</script>

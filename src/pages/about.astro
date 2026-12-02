@@ -1,10 +1,11 @@
 ---
 import LandingPage from '../components/LandingPage.astro';
+import { quotes } from '../data/quotes';
 // About (урок W5, Adrian): настоящая студия, люди и роли, как работаем с AI. Черновик для правок Adam 2026-12-02.
 // Имена команды на сайте только с OK Adam: пока только Adam, остальные по ролям. Фото: добавит Adam (никакого стока).
 // Цифры: brain/agency/proof.md «Numbers»
 const title = "About Unroot Design: a senior team for AI and tech startups | Unroot Design";
-const description = "Unroot Design is a team of 5 in Warsaw, plus 2–3 contractors. 9 years, 100+ projects, websites for AI, fintech and health startups.";
+const description = "Unroot Design is a senior team of 5 in Warsaw. 9 years, 100+ projects, websites for AI, fintech and health startups.";
 const org = { '@context': 'https://schema.org', '@type': 'Organization', name: 'Unroot Design', url: 'https://unroot.design',
   founder: { '@type': 'Person', name: 'Adam K' }, address: { '@type': 'PostalAddress', addressLocality: 'Warsaw', addressCountry: 'PL' } };
 ---
@@ -12,28 +13,26 @@ const org = { '@context': 'https://schema.org', '@type': 'Organization', name: '
   badge
   crumbs={[{ name: 'Home', href: '/' }, { name: 'About' }]}
   h1="A small senior team <span>that designs and builds websites</span>"
-  lede="Unroot Design is a team of 5 in Warsaw, plus 2–3 contractors when a project needs more hands. For 9 years we have made websites for startups, mostly in AI, fintech and health."
+  lede="Unroot Design is a senior team of 5 in Warsaw. For 9 years we have made websites for startups, mostly in AI, fintech and health."
   sections={[
-    { h: 'In <span>numbers</span>', blocks: [{ kind: 'tiles', items: [
-      '9 years designing and building websites.',
-      '100+ projects.',
-      '$130M+ raised by our clients.',
-      'Certified Webflow Partner. 3 reviews on Trustpilot, all 5 stars.',
-    ]}]},
-    { h: 'Who you <span>work with</span>', blocks: [{ kind: 'steps', items: [
+    { tag: 'Numbers', h: 'In <span>numbers</span>', blocks: [{ kind: 'nums', items: [
+      { n: '9', l: 'years' },
+      { n: '100+', l: 'projects' },
+      { n: '$130M+', l: 'raised by our clients' },
+      { n: '3', l: 'Trustpilot reviews, all 5 stars' },
+    ]}, { kind: 'text', html: ['Certified Webflow Partner.'] }]},
+    { tag: 'Team', h: 'Who you <span>work with</span>', blocks: [{ kind: 'steps', items: [
       { t: 'Adam K, founder.', d: 'On every call with you, and reviews every piece of work before you see it.' },
       { t: 'Senior designers.', d: 'Web, brand and motion. The same designer from the first concept to launch.' },
-      { t: 'Developers.', d: 'Code with Claude, Webflow and Framer. They check every screen size themselves.' },
-      { t: 'Designer.', d: 'Launch assets, social and the visuals around your website.' },
-      { t: 'Contractors, 2–3.', d: 'Extra designers and developers we know well, when a project needs more hands.' },
+      { t: 'Senior developers.', d: 'Code with Claude, Webflow and Framer. They check every screen size themselves.' },
     ]}, { kind: 'text', html: ['No account managers in between. The people on the call do the work.'] }]},
-    { h: 'What <span>we believe</span>', blocks: [{ kind: 'steps', items: [
+    { tag: 'Approach', h: 'How we <span>deliver</span>', blocks: [{ kind: 'steps', items: [
       { t: 'Show, don’t tell.', d: 'People scan, they don’t read. A website should show the product working.' },
       { t: 'Clarity beats decoration.', d: 'Words and structure first, design second.' },
       { t: 'Reliability gets renewals.', d: 'The design gets compliments. Being on time every week is why clients stay.' },
       { t: 'Long-term over one-off.', d: 'Our longest client has sent us work every month for 3+ years.' },
     ]}]},
-    { h: 'How we work <span>with AI</span>', blocks: [
+    { tag: 'AI', h: 'How we work <span>with AI</span>', blocks: [
       { kind: 'tiles', items: [
         'AI drafts copy from your docs. We edit it until it sounds like you.',
         'AI explores many visual directions fast. Designers pick one and refine it.',
@@ -42,19 +41,16 @@ const org = { '@context': 'https://schema.org', '@type': 'Organization', name: '
       ]},
       { kind: 'text', html: ['What stays human: taste, direction and the final yes. See <a href="/process">how a project goes</a>.'] },
     ]},
-    { h: 'Who we <span>work for</span>', blocks: [
+    { tag: 'Clients', h: 'Who we <span>work for</span>', blocks: [
+      { kind: 'logos' },
       { kind: 'work', items: [
-        { slug: 'javelin', html: '<b>Javelin VP</b>, a $125M seed and Series A fund.' },
-        { slug: 'trustyfy', html: '<b>Trustyfy</b>, fintech, $6.8M raised.' },
-        { slug: 'dreamie', html: '<b>Ambient Dreamie</b>, sleep tech, $44K on Kickstarter.' },
+        { slug: 'javelin', html: '<b>Javelin VP</b>: brand and website for a seed and Series A fund.' },
+        { slug: 'trustyfy', html: '<b>Trustyfy</b>: website for a payments startup, crypto and fiat in one app.' },
+        { slug: 'dreamie', html: '<b>Ambient Dreamie</b>: brand, 3D and website for a sleep tech device.' },
       ]},
-      { kind: 'text', html: ['<b>Sintra</b>, AI, $17M seed: our team has designed their website for 2 years. <b>Wow House Studio</b> has worked with us every month for 3+ years.'] },
-      { kind: 'quote', text: '“Super organized, clear timelines, and they just get it. The designs are honestly some of the coolest stuff I have seen out there.”', name: 'Rokas Judickas', role: 'Founding designer at Sintra.ai', avatar: 'rokas' },
-      { kind: 'quote', text: '“We want to work with partners who are thoughtful and kind and communicative. And you guys have demonstrated all of that!”', name: 'Jonah Neuss', role: 'Co-founder at Wow House Studio', avatar: 'jonah' },
-      { kind: 'quote', text: '“We could not have been happier with his work and strongly recommend him to any future clients. He is creative and very timely with responses, which we really appreciated.”', name: 'Tasnia Huque', role: 'Principal at Javelin VP', avatar: 'tasnia' },
-      { kind: 'quote', text: '“Collaboration was smooth from design through build, and they handled every detail with care.”', name: 'Adrian Canoso', role: 'CEO and Co-Founder at Ambient Dreamie', avatar: 'adrian' },
     ]},
-    { h: 'Next <span>steps</span>', blocks: [{ kind: 'links', items: [
+    { tag: 'Testimonials', h: 'What clients <span>say</span>', blocks: [{ kind: 'quotes', items: quotes('rokas') }]},
+    { tag: 'Next', h: 'Next <span>steps</span>', blocks: [{ kind: 'links', items: [
       { label: 'How a project goes', href: '/process' },
       { label: 'Pricing', href: '/pricing' },
       { label: 'Services', href: '/services' },

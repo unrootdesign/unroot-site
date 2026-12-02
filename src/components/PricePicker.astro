@@ -33,7 +33,7 @@ const tabs: { id: string; label: string; flag?: string; groups: { label: string;
         proof: { label: 'Trustyfy started with a concept, then took the full website', href: '/case-studies/trustyfy' } },
     ]},
   ]},
-  { id: 'monthly', label: 'Monthly plans', flag: 'Most teams', groups: [
+  { id: 'monthly', label: 'Monthly plans', flag: 'For teams', groups: [
     { label: 'Website Team', plans: [
       { id: 'dd', name: 'Design + Development', price: '$10,000', unit: 'a month',
         line: 'A senior designer and a senior developer, the same people every month. Pages go from design to live with no hand-off.',
@@ -63,10 +63,10 @@ const tabs: { id: string; label: string; flag?: string; groups: { label: string;
   ]},
 ];
 ---
-<section class="xs pk" id="plans">
-  <div class="xw">
+<section class="pg-sec pk" id="plans">
+  <div class="pg-w">
     <div class="pk__top">
-      <h2 class="xh2">Pick how you <span>want to work</span></h2>
+      <div><p class="tag xtag"><i></i>Plans</p><h2 class="pg-h2">Pick how you <span>want to work</span></h2></div>
       <div class="pk__tabs" role="tablist" aria-label="Monthly plans or projects">
         {tabs.map((t, i) => (
           <button type="button" role="tab" class={`pk__tab${i === 0 ? ' on' : ''}`} aria-selected={i === 0 ? 'true' : 'false'} data-tab={t.id}>
@@ -117,13 +117,13 @@ const tabs: { id: string; label: string; flag?: string; groups: { label: string;
 
 <style>
   .pk__top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 40px; }
-  .pk__top .xh2 span { color: var(--ink-3); }
+  
   .pk__tabs { display: inline-flex; border: 1px solid var(--line-b); padding: 4px; gap: 4px; }
   .pk__tab { appearance: none; border: 0; background: none; padding: 10px 18px; font: inherit; font-size: .95rem; color: var(--ink-2); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
   .pk__tab em { font-style: normal; font-size: .75rem; padding: 2px 8px; background: var(--pale); color: var(--violet-d); }
   .pk__tab.on { background: var(--ink); color: var(--white); }
   .pk__tab.on em { background: var(--violet); color: #fff; }
-  .pk__body { margin-top: clamp(28px, 4vw, 48px); display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(20px, 3vw, 40px); align-items: start; }
+  .pk__body { margin-top: var(--pg-head); display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(20px, 3vw, 40px); align-items: start; }
   .pk__body[hidden] { display: none; }
   @media (max-width: 900px) { .pk__body { grid-template-columns: 1fr; } }
   .pk__g + .pk__g { margin-top: 28px; }
@@ -135,11 +135,11 @@ const tabs: { id: string; label: string; flag?: string; groups: { label: string;
   .pk__rn { font-size: 1.1rem; font-weight: 500; }
   .pk__rp { font-size: 1.05rem; color: var(--ink-2); white-space: nowrap; }
   .pk__rp small { font-size: .85em; }
-  .pk__p { border: 1px solid var(--line); background: var(--white); padding: clamp(24px, 3vw, 40px); box-shadow: var(--xsh, none); }
+  .pk__p { background: var(--bg); padding: clamp(24px, 3vw, 40px); }
   .pk__p[hidden] { display: none; }
-  .pk__pn { font-size: clamp(1.4rem, 2.2vw, 1.8rem); font-weight: 500; letter-spacing: -.02em; }
+  .pk__pn { font-size: var(--pg-t); font-weight: 500; letter-spacing: -.015em; }
   .pk__pl { margin-top: 10px; color: var(--ink-2); line-height: 1.55; max-width: 52ch; }
-  .pk__pp { margin-top: 24px; font-size: clamp(2.4rem, 4.5vw, 3.6rem); letter-spacing: -.03em; line-height: 1; }
+  .pk__pp { margin-top: 20px; font-size: clamp(2rem, 3.2vw, 2.75rem); letter-spacing: -.03em; line-height: 1; }
   .pk__pp small { font-size: 1rem; letter-spacing: 0; color: var(--ink-3); margin-left: 10px; }
   .pk__note { margin-top: 12px; font-size: .92rem; color: var(--ink-3); }
   .pk__btn { margin-top: 24px; }

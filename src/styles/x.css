@@ -418,8 +418,8 @@ body.x { --xbg: var(--white); --xpad: var(--gut); }
 
 /* правки Adam 2026-12-02: цифры над логотипами, 6 плиток работ, космические тёмные блоки */
 /* цифры стоят в тех же колонках, что и логотипы под ними: рядом и по одной линии (Adam, 2026-12-02) */
-.xnums { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--xgap); }
-@media (max-width: 1000px) { .xnums { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.xnums { list-style: none; margin: 0 auto; padding: 0; display: flex; flex-wrap: wrap; gap: 32px clamp(40px, 6vw, 96px); }
+/* цифры рядом друг с другом, не по колонкам логотипов (Adam, 2026-12-03) */
 .xnums b { display: block; font-size: clamp(2.75rem, 5vw, 4.5rem); font-weight: 400; letter-spacing: -.03em; line-height: 1; }
 .xnums span { display: block; margin-top: 10px; font-size: 1rem; color: var(--ink-2); }
 .xcard--you .xcard__img--you { position: relative; display: grid; place-items: center; background: var(--night); overflow: hidden; }
@@ -430,4 +430,4 @@ body.x { --xbg: var(--white); --xpad: var(--gut); }
   background: radial-gradient(closest-side, rgba(137,97,231,.5), rgba(137,97,231,0)); }
 #services > .xw { position: relative; z-index: 1; }
 #services .xh2 span { color: var(--violet-lt); }
-@media (max-width: 760px) { .xnums { grid-template-columns: 1fr 1fr; } }
+

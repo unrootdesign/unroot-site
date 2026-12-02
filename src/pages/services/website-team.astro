@@ -1,6 +1,7 @@
 ---
 import LandingPage from '../../components/LandingPage.astro';
 import { service } from '../../data/schema';
+import { quotes } from '../../data/quotes';
 // Сервисная страница по уроку W5. Цены: brain/agency/pricing.md «What's public»; что в месяце: brain/agency/offers.md «Monthly plans»
 const title = "Website Team: a monthly design and development team | Unroot Design";
 const description = "A senior designer and developer on your website every month. New pages, launches and tests. From $6,000 a month, pause after any month.";
@@ -26,14 +27,14 @@ const path = '/services/website-team';
       { name: 'Development', price: '$6,000', unit: 'a month', btn: 'call',
         d: 'For teams with a designer. Month 1: homepage and 1 landing page live, with a CMS. Month 2: the rest of the pages, speed and SEO fixes.' },
     ]}]},
-    { h: 'How a <span>month goes</span>', blocks: [{ kind: 'steps', items: [
+    { h: 'How a <span>month goes</span>', blocks: [{ kind: 'timeline', items: [
       { t: 'Plan.', d: 'At the start of the month we agree what ships, in order.' },
       { t: 'Weekly deliverables.', d: 'Each week something is designed or live. You send requests in Slack.' },
       { t: 'Reviews.', d: 'Adam reviews everything before you see it. You get a status every Friday.' },
       { t: 'Month end.', d: 'A short look back, and the plan for next month. Pause any time after.' },
     ]}]},
     { h: 'Teams that <span>stay</span>', blocks: [
-      { kind: 'quote', text: '“We\'re happy to pay almost even 2x that to you guys because of the relationship we\'ve built. We want to work with partners who are thoughtful and kind and communicative.”', name: 'Jonah Neuss', role: 'Co-founder at Wow House Studio, monthly with us for 3+ years', avatar: 'jonah' },
+      { kind: 'quotes', items: quotes('jonah') },
       { kind: 'text', html: ['Trustyfy and Dreamie came back to us with new work after their websites went live. See <a href="/case-studies/trustyfy">Trustyfy</a> and <a href="/case-studies/dreamie">Dreamie</a>.'] },
     ]},
     { h: 'Not ready <span>for a month?</span>', blocks: [{ kind: 'text', big: true, html: [

@@ -7,7 +7,7 @@ const description = "Logo, type, colour and a visual system for a startup before
 const path = '/services/brand-identity';
 ---
 <LandingPage title={title} description={description}
-  media="javelin"
+  image={{ src: '/images/ambient-dreamie-brand-identity.jpg', alt: 'Ambient Dreamie brand identity: logo, colours, type and app screens' }}
   crumbs={[{ name: 'Home', href: '/' }, { name: 'Services', href: '/services' }, { name: 'Brand identity' }]}
   h1="Brand identity <span>for a launch or a raise</span>"
   lede="Logo, type, colour and a visual system, made to work on your website first, then in the product, decks and posts."
@@ -47,6 +47,12 @@ const path = '/services/brand-identity';
     { q: 'Do we need a new brand before the website?', a: 'Not always. If you are early, we work with your logo and colours and make the website clear first.' },
     { q: 'Can you do the brand and the website together?', a: 'Yes. One team does both, so the website, the product and the deck look like one company.' },
     { q: 'Do you use AI?', a: 'To explore many directions fast. Designers make every decision.' },
+    { q: 'What do we get at the end?', a: 'A logo and its versions, type, colour, the visual language, brand guidelines and launch templates for social, decks and ads.' },
+    { q: 'Will the brand work on the website?', a: 'Yes. We design it for the website first, then for the product, decks and posts.' },
+    { q: 'Who works on the brand?', a: 'A senior designer, and Adam reviews every piece before you see it.' },
+    { q: 'Do we own the files?', a: 'Yes. All files are yours once the project is paid.' },
+    { q: 'How much does a brand cost?', a: 'It is priced on the call, because it depends on what you need. It is often done together with a full website.' },
+    { q: 'What do you need from us to start?', a: 'Your product, who it is for, your launch or raise date, and any brand you have now, even a rough one.' },
   ]}
   closing="Raising or launching soon? Tell us about it."
   extraSchema={[service('Brand identity for startups', 'Brand identity design', description, path)]}

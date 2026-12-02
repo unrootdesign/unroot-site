@@ -14,25 +14,17 @@ const org = { '@type': 'Organization', name: 'Unroot Design', url: 'https://unro
   h1="Website pricing <span>for startups</span>"
   lede="Monthly plans and fixed projects, each with its price. Pick one to see what is in it. The final number comes after a 30 minute call."
   sections={[
-    { h: 'Teams that <span>stay with us</span>', blocks: [
+    { tag: 'Testimonials', h: 'Teams that <span>stay with us</span>', blocks: [
       { kind: 'quote', text: '“We\'re happy to pay almost even 2x that to you guys because of the relationship we\'ve built. We want to work with partners who are thoughtful and kind and communicative.”', name: 'Jonah Neuss', role: 'Co-founder at Wow House Studio, working with us for 3+ years', avatar: 'jonah' },
     ]},
-    { h: 'What every project <span>includes</span>', blocks: [{ kind: 'tiles', items: [
+    { tag: 'Included', h: 'What every project <span>includes</span>', blocks: [{ kind: 'tiles', items: [
       'A private Slack channel with the people doing the work.',
       'Weekly updates and a status message every Friday, good news or not.',
       'All files are yours once the project is paid: Figma, the Webflow or Framer project, code and assets.',
       'A handover call. After it your team changes copy, pages and posts by asking AI in plain words.',
-    ]}]},
-    { h: 'What\'s not <span>in the price</span>', blocks: [{ kind: 'tiles', items: [
-      'Brand or logo. We work with yours.',
-      'Screens inside your product: dashboards, app flows.',
-      'Shopify, WordPress or HubSpot builds.',
-      'Hosting, domain and tool fees. They run on your accounts.',
-      'More than 1 language.',
-    ]}]},
-    { h: 'Who is <span>behind it</span>', blocks: [
+    ]}, { kind: 'text', html: ['Priced separately: a new brand or logo (we can make it, see <a href="/services/brand-identity">brand identity</a>), screens inside your product, more than 1 language. Hosting and tool fees run on your accounts.'] }]},
+    { tag: 'Team', h: 'Who is <span>behind it</span>', blocks: [
       { kind: 'text', html: ['A team of 5 in Warsaw, with no account managers in between. 9 years, 100+ projects, $130M+ raised by clients. Certified Webflow Partner. <a class="link" href="https://www.trustpilot.com/review/unroot.design" target="_blank" rel="noopener">3 reviews on Trustpilot, all 5 stars</a>.'] },
-      { kind: 'quote', text: '“We could not have been happier with his work and strongly recommend him to any future clients.”', name: 'Tasnia Huque', role: 'Principal at Javelin VP', avatar: 'tasnia' },
       { kind: 'links', items: [{ label: 'Website design for AI startups', href: '/web-design/ai-startups' }, { label: 'Book a call', href: '/call' }] },
     ]},
   ]}

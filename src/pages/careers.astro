@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Tri from '../components/Tri.astro';
+import '../styles/x.css';
+import '../styles/page.css';
 
 // title дословно из Webflow, description написан заново (в Webflow не было)
 const title = "Careers: senior, AI-native, 10x | Unroot Design";
@@ -35,41 +37,41 @@ const faq = [
 ];
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
-<Base title={title} description={description}>
-  <header class="phead">
-    <div class="wrap">
-      <p class="tag"><i></i>Careers</p>
-      <h1 class="h1 cr__h1">Senior, AI-native people <span class="acc">who deliver 10x</span></h1>
-      <p class="lede">We only hire senior people. No juniors, no mid-level. Our clients are AI and tech startups, and they get the best work we can do. Everyone here is AI-native. They know the tools, work fast and deliver 10x.</p>
-      <div class="ctas"><a class="btn btn--main" href="#roles"><span>See open roles</span><Tri /></a></div>
-    </div>
-  </header>
+<Base title={title} description={description} bodyClass="x pg">
+  <section class="pg-hero">
+    <div class="pg-hero__in pg-hero__in--solo"><div>
+      <p class="tag xtag"><i></i>Careers</p>
+      <h1 class="pg-h1">Senior, AI-native people <span>who deliver 10x</span></h1>
+      <p class="pg-lede">We only hire senior people. No juniors, no mid-level. Our clients are AI and tech startups, and they get the best work we can do. Everyone here is AI-native. They know the tools, work fast and deliver 10x.</p>
+      <div class="pg-ctas"><a class="btn btn--main" href="#roles"><span>See open roles</span><Tri /></a></div>
+    </div></div>
+  </section>
 
-  <section class="sec">
-    <div class="wrap">
-      <p class="tag"><i></i>Who we hire</p>
-      <h2 class="h2">Senior only. <span class="acc">AI-native, every role.</span></h2>
-      <ol class="cr__grid cr__grid--2">
-        <li><span class="mono">01</span><b>Senior only</b><p>No junior or mid-level roles. We care about quality, and our clients work with the people who do the work, not trainees.</p></li>
-        <li><span class="mono">02</span><b>AI-native, every role</b><p>You already design, build and test with AI every day. That is how you move fast and deliver 10x, without cutting corners.</p></li>
+  <section class="pg-sec">
+    <div class="pg-w">
+      <p class="tag xtag"><i></i>Who we hire</p>
+      <h2 class="pg-h2">Senior only. <span>AI-native, every role.</span></h2>
+      <ol class="pg-cards pg-body" style="--n:2">
+        <li class="pg-card"><span class="pg-card__n">01</span><p class="pg-card__t">Senior only</p><p class="pg-card__d">No junior or mid-level roles. We care about quality, and our clients work with the people who do the work, not trainees.</p></li>
+        <li class="pg-card"><span class="pg-card__n">02</span><p class="pg-card__t">AI-native, every role</p><p class="pg-card__d">You already design, build and test with AI every day. That is how you move fast and deliver 10x, without cutting corners.</p></li>
       </ol>
     </div>
   </section>
 
-  <section class="sec">
-    <div class="wrap">
-      <p class="tag"><i></i>How we work</p>
-      <h2 class="h2">What it takes <span class="acc">to work with us</span></h2>
-      <ol class="cr__grid">
-        {principles.map((p, i) => <li><span class="mono">{pad(i + 1)}</span><b>{p.t}</b><p>{p.d}</p></li>)}
+  <section class="pg-sec">
+    <div class="pg-w">
+      <p class="tag xtag"><i></i>How we work</p>
+      <h2 class="pg-h2">What it takes <span>to work with us</span></h2>
+      <ol class="pg-cards pg-body" style="--n:3">
+        {principles.map((p, i) => <li class="pg-card"><span class="pg-card__n">{pad(i + 1)}</span><p class="pg-card__t">{p.t}</p><p class="pg-card__d">{p.d}</p></li>)}
       </ol>
     </div>
   </section>
 
-  <section class="sec" id="roles">
-    <div class="wrap">
-      <p class="tag"><i></i>Hiring now</p>
-      <h2 class="h2">Open <span class="acc">roles</span></h2>
+  <section class="pg-sec" id="roles">
+    <div class="pg-w">
+      <p class="tag xtag"><i></i>Hiring now</p>
+      <h2 class="pg-h2">Open <span>roles</span></h2>
       <ul class="cr__roles">
         {roles.map(r => (
           <li>
@@ -101,12 +103,12 @@ const pad = (n: number) => String(n).padStart(2, '0');
     </div>
   </section>
 
-  <section class="sec" id="apply">
-    <div class="wrap cr__two">
+  <section class="pg-sec" id="apply">
+    <div class="pg-w cr__two">
       <div>
-        <p class="tag"><i></i>Apply</p>
-        <h2 class="h2">Join the <span class="acc">Unroot team</span></h2>
-        <p class="lede">Every application is read by a person. If it is a fit, we will reply within a week.</p>
+        <p class="tag xtag"><i></i>Apply</p>
+        <h2 class="pg-h2">Join the <span>Unroot team</span></h2>
+        <p class="pg-lede">Every application is read by a person. If it is a fit, we will reply within a week.</p>
         <div class="cr__faq">
           {faq.map((f, i) => <details class="fq" open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}
         </div>
@@ -136,7 +138,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 </Base>
 
 <style>
-  .cr__h1 { max-width: 18ch; }
+  #apply { padding-bottom: var(--pg-sec); }
   .cr__grid { list-style: none; margin: clamp(32px, 4vw, 48px) 0 0; padding: 1px 0 0 1px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   @media (max-width: 1100px) { .cr__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 760px) { .cr__grid { grid-template-columns: 1fr; } }
@@ -146,14 +148,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .cr__grid span { color: var(--violet-d); }
   .cr__grid b { display: block; margin-top: 18px; font-size: clamp(1.3rem, 2vw, 1.6rem); font-weight: 500; letter-spacing: -.03em; line-height: 1.2; }
   .cr__grid p { margin-top: 10px; color: var(--ink-2); line-height: 1.6; max-width: 52ch; }
-  .cr__roles { list-style: none; padding: 0; margin: clamp(32px, 4vw, 48px) 0 0; border-top: 1px solid var(--line); }
+  .cr__roles { list-style: none; padding: 0; margin: var(--pg-head) 0 0; border-top: 1px solid var(--line); }
   .cr__roles a, .cr__roles .cr__closed { display: grid; grid-template-columns: 160px minmax(0, 1fr) auto; grid-template-areas: "dep t go" "dep d go" "dep m go"; column-gap: clamp(20px, 3vw, 40px); row-gap: 8px;
     padding: 24px 0; border-bottom: 1px solid var(--line); position: relative; transition: padding var(--t) var(--ease); }
   .cr__roles a::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--violet); transform: scaleY(0); transition: transform .35s var(--ease); }
   .cr__roles a:hover { padding-left: 22px; }
   .cr__roles a:hover::before { transform: scaleY(1); }
   .cr__dep { grid-area: dep; color: var(--violet-d); padding-top: 6px; }
-  .cr__rt { grid-area: t; font-size: clamp(1.3rem, 2vw, 1.6rem); font-weight: 500; letter-spacing: -.03em; transition: color var(--t) var(--ease); }
+  .cr__rt { grid-area: t; font-size: var(--pg-t); font-weight: 500; letter-spacing: -.015em; transition: color var(--t) var(--ease); }
   .cr__roles a:hover .cr__rt { color: var(--violet-d); }
   .cr__rd { grid-area: d; color: var(--ink-2); max-width: 60ch; }
   .cr__meta { grid-area: m; color: var(--ink-3); }

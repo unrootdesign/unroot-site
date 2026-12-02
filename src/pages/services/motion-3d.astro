@@ -1,13 +1,14 @@
 ---
 import LandingPage from '../../components/LandingPage.astro';
 import { service } from '../../data/schema';
+import { quotes } from '../../data/quotes';
 // Сервисная страница по уроку W5. Цена Motion не публичная (brain/agency/pricing.md): «priced on the call»
 const title = "Motion, 3D and product visuals for startup websites | Unroot Design";
 const description = "Scroll animation, 3D product renders and a short intro video, so visitors see your product instead of reading about it.";
 const path = '/services/motion-3d';
 ---
 <LandingPage title={title} description={description}
-  media="chatarmin"
+  image={{ src: '/images/3d-custom-visuals-concepts.avif', alt: '3D renders and product visuals by Unroot Design' }}
   crumbs={[{ name: 'Home', href: '/' }, { name: 'Services', href: '/services' }, { name: 'Motion and 3D' }]}
   h1="Motion and 3D <span>that show the product</span>"
   lede="Scroll animation, 3D renders and a short intro video, so visitors see what your product does instead of reading a paragraph."
@@ -30,7 +31,7 @@ const path = '/services/motion-3d';
       'A 1-minute intro video for the homepage, launches and investor meetings.',
       'Animated concepts to agree the look before the full build.',
     ]}]},
-    { h: 'How it goes', blocks: [{ kind: 'steps', items: [
+    { h: 'How it goes', blocks: [{ kind: 'timeline', items: [
       { t: 'Show us the product.', d: 'The device, the interface or the flow, and what people must understand.' },
       { t: 'Concepts.', d: 'Animated directions first, so you see the motion, not a description of it.' },
       { t: 'Production.', d: 'Renders, animation and video, reviewed by Adam before you see them.' },
@@ -40,7 +41,7 @@ const path = '/services/motion-3d';
       'Usually added to a <a href="/services/full-website">full website</a> and priced on the call, because it depends on the product and the scope. Want to see the direction first? Start with the <a href="/concept">$1,499 homepage concept</a>, animated.',
     ]}]},
     { h: 'What clients <span>say</span>', blocks: [
-      { kind: 'quote', text: '“As a designer, I appreciated their can-do approach to exploring and refining ideas, then implementing them faithfully in production.”', name: 'Adrian Canoso', role: 'CEO and Co-Founder at Ambient Dreamie', avatar: 'adrian' },
+      { kind: 'quotes', items: quotes('adrian') },
     ]},
     { h: 'Related <span>services</span>', blocks: [{ kind: 'links', items: [
       { label: 'Full website', href: '/services/full-website' },
