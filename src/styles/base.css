@@ -197,8 +197,6 @@ h1, h2, h3, h4 { font-weight: 400; letter-spacing: -.02em; line-height: 1.02; }
 .h1 { letter-spacing: -.03em; line-height: 1; }
 .h2 .acc, .h3 .acc, .h1 .acc { color: var(--ink-4); }
 .lede { font-size: clamp(1.1rem, 1.5vw, 1.5rem); line-height: 1.35; color: var(--ink); max-width: 40ch; }
-.tag { background: none; padding: 0; color: var(--ink-2); font-weight: 400; gap: 0; }
-.tag i { display: none; }
 .mono { font-weight: 400; }
 .link { font-weight: 400; font-size: 1rem; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .link .tri { display: none; }
