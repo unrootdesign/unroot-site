@@ -1,0 +1,69 @@
+---
+import LandingPage from '../components/LandingPage.astro';
+// About (урок W5, Adrian): настоящая студия, люди и роли, как работаем с AI. Черновик для правок Adam 2026-12-02.
+// Имена команды на сайте только с OK Adam: пока только Adam, остальные по ролям. Фото: добавит Adam (никакого стока).
+// Цифры: brain/agency/proof.md «Numbers»
+const title = "About Unroot Design: a senior team for AI and tech startups | Unroot Design";
+const description = "Unroot Design is a team of 5 in Warsaw, plus 2–3 contractors. 9 years, 100+ projects, websites for AI, fintech and health startups.";
+const org = { '@context': 'https://schema.org', '@type': 'Organization', name: 'Unroot Design', url: 'https://unroot.design',
+  founder: { '@type': 'Person', name: 'Adam Kowalski' }, address: { '@type': 'PostalAddress', addressLocality: 'Warsaw', addressCountry: 'PL' } };
+---
+<LandingPage title={title} description={description}
+  badge
+  crumbs={[{ name: 'Home', href: '/' }, { name: 'About' }]}
+  h1="A small senior team <span>that designs and builds websites</span>"
+  lede="Unroot Design is a team of 5 in Warsaw, plus 2–3 contractors when a project needs more hands. For 9 years we have made websites for startups, mostly in AI, fintech and health."
+  sections={[
+    { h: 'In <span>numbers</span>', blocks: [{ kind: 'tiles', items: [
+      '9 years designing and building websites.',
+      '100+ projects.',
+      '$130M+ raised by our clients.',
+      'Certified Webflow Partner. 3 reviews on Trustpilot, all 5 stars.',
+    ]}]},
+    { h: 'Who you <span>work with</span>', blocks: [{ kind: 'steps', items: [
+      { t: 'Adam Kowalski, founder.', d: 'On every call with you, and reviews every piece of work before you see it.' },
+      { t: 'Senior designers.', d: 'Web, brand and motion. The same designer from the first concept to launch.' },
+      { t: 'Developers.', d: 'Code with Claude, Webflow and Framer. They check every screen size themselves.' },
+      { t: 'Designer.', d: 'Launch assets, social and the visuals around your website.' },
+      { t: 'Contractors, 2–3.', d: 'Extra designers and developers we know well, when a project needs more hands.' },
+    ]}, { kind: 'text', html: ['No account managers in between. The people on the call do the work.'] }]},
+    { h: 'What <span>we believe</span>', blocks: [{ kind: 'steps', items: [
+      { t: 'Show, don’t tell.', d: 'People scan, they don’t read. A website should show the product working.' },
+      { t: 'Clarity beats decoration.', d: 'Words and structure first, design second.' },
+      { t: 'Reliability gets renewals.', d: 'The design gets compliments. Being on time every week is why clients stay.' },
+      { t: 'Long-term over one-off.', d: 'Our longest client has sent us work every month for 3+ years.' },
+    ]}]},
+    { h: 'How we work <span>with AI</span>', blocks: [
+      { kind: 'tiles', items: [
+        'AI drafts copy from your docs. We edit it until it sounds like you.',
+        'AI explores many visual directions fast. Designers pick one and refine it.',
+        'AI writes code with our developers, so a landing page is live in 2–3 weeks.',
+        'Your team edits the website by asking AI in plain words.',
+      ]},
+      { kind: 'text', html: ['What stays human: taste, direction and the final yes. See <a href="/process">how a project goes</a>.'] },
+    ]},
+    { h: 'Who we <span>work for</span>', blocks: [
+      { kind: 'work', items: [
+        { slug: 'javelin', html: '<b>Javelin VP</b>, a $125M seed and Series A fund.' },
+        { slug: 'trustyfy', html: '<b>Trustyfy</b>, fintech, $6.8M raised.' },
+        { slug: 'dreamie', html: '<b>Ambient Dreamie</b>, sleep tech, $44K on Kickstarter.' },
+      ]},
+      { kind: 'quote', text: '“We could not have been happier with his work and strongly recommend him to any future clients. He is creative and very timely with responses, which we really appreciated.”', name: 'Tasnia Huque', role: 'Principal at Javelin VP', avatar: 'tasnia' },
+    ]},
+    { h: 'Next <span>steps</span>', blocks: [{ kind: 'links', items: [
+      { label: 'How a project goes', href: '/process' },
+      { label: 'Pricing', href: '/pricing' },
+      { label: 'Services', href: '/services' },
+      { label: 'Join the team', href: '/careers' },
+    ]}]},
+  ]}
+  faqTitle="About <span>questions</span>"
+  faq={[
+    { q: 'Where are you based?', a: 'Warsaw, Poland. We work with startups in other countries over Slack and calls.' },
+    { q: 'Who will I talk to?', a: 'Adam, the founder. He is on every call and reviews all the work. You also get a shared Slack channel with the people doing it.' },
+    { q: 'Are you a real team or freelancers?', a: 'A team of 5, plus 2–3 contractors we work with often. The same people stay on your project from start to finish.' },
+    { q: 'Do you hire?', a: 'Yes, senior and AI-native people only. Open roles are on the careers page.' },
+  ]}
+  closing="Want to meet the people who would do the work?"
+  extraSchema={[org]}
+/>
