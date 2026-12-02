@@ -9,8 +9,8 @@ publishDate: 2026-01-28
 updatedDate: 2026-08-04
 author: "Adam"
 featured: false
-cover: "/cms/Cover-Image-Webflow-VS-Framer.avif"
-coverAlt: ""   # TODO alt не было в Webflow
+cover: "/cms/cover-responsive-design.avif"
+coverAlt: "One website layout in Figma, shown on a laptop and a phone"
 ogImage: "/cms/OG-Unroot-Design-3.jpg"
 faq:
   - q: "Can you redesign our website and rebuild it in Webflow or Framer without breaking conversions?"
