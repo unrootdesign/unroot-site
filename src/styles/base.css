@@ -30,9 +30,9 @@ p { text-wrap: pretty; }
 /* ── метки и заголовки ──────────────────── */
 .tag { display: inline-flex; align-items: center; gap: 9px; padding: 7px 10px 7px 9px; margin-bottom: 26px;
   background: var(--pale); color: var(--violet-d);
-  font: 500 var(--caps-fs)/1 var(--mono); letter-spacing: var(--caps-ls); text-transform: uppercase; }
+  font: 500 var(--caps-fs)/1 var(--mono); letter-spacing: var(--caps-ls); text-transform: var(--caps-tt); }
 .tag i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
-.mono { font: 500 var(--caps-fs)/1.3 var(--mono); letter-spacing: var(--caps-ls); text-transform: uppercase; }
+.mono { font: 500 var(--caps-fs)/1.3 var(--mono); letter-spacing: var(--caps-ls); text-transform: var(--caps-tt); }
 .h1 { font-size: var(--h1); line-height: 1; letter-spacing: -.045em; }
 .h2 { font-size: var(--h2); }
 .h3 { font-size: var(--h3); }
@@ -44,7 +44,7 @@ p { text-wrap: pretty; }
 .ctas { display: flex; gap: 0; flex-wrap: wrap; margin-top: 36px; width: fit-content; max-width: 100%; }
 .ctas .btn { flex: 1 1 auto; }
 .btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 12px;
-  font: 500 var(--caps-fs)/1 var(--f); letter-spacing: var(--caps-ls); text-transform: uppercase; white-space: nowrap;
+  font: 500 var(--caps-fs)/1 var(--f); letter-spacing: var(--caps-ls); text-transform: var(--caps-tt); white-space: nowrap;
   padding: 17px 20px; border: 0; border-radius: 0; cursor: var(--cur-ptr); overflow: hidden; isolation: isolate;
   -webkit-tap-highlight-color: transparent;
   transition: background var(--t) var(--ease), color var(--t) var(--ease), box-shadow var(--t) var(--ease); }
@@ -57,7 +57,7 @@ p { text-wrap: pretty; }
 .btn--line:hover { background: var(--violet-hi); color: #fff; box-shadow: inset 0 0 0 1px var(--violet-hi); }
 .btn--line:hover .tri { color: #fff; }
 .btn:focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; }
-.link { display: inline-flex; align-items: center; gap: 10px; font: 500 var(--caps-fs)/1 var(--mono); letter-spacing: var(--caps-ls); text-transform: uppercase; transition: color var(--t) var(--ease); }
+.link { display: inline-flex; align-items: center; gap: 10px; font: 500 var(--caps-fs)/1 var(--mono); letter-spacing: var(--caps-ls); text-transform: var(--caps-tt); transition: color var(--t) var(--ease); }
 .link .tri { width: 7px; height: 7px; color: var(--violet); }
 .link:hover { color: var(--violet-d); }
 
@@ -124,7 +124,7 @@ p { text-wrap: pretty; }
 .quote footer { display: flex; align-items: center; gap: 14px; margin-top: 28px; }
 .quote img { width: 46px; height: 46px; object-fit: cover; border-radius: 50%; }
 .quote b { display: block; font-weight: 500; font-size: .96rem; line-height: 1.3; }
-.quote s { text-decoration: none; display: block; margin-top: 3px; font: 500 var(--caps-fs)/1.3 var(--mono); letter-spacing: var(--caps-ls); text-transform: uppercase; color: var(--ink-3); }
+.quote s { text-decoration: none; display: block; margin-top: 3px; font: 500 var(--caps-fs)/1.3 var(--mono); letter-spacing: var(--caps-ls); text-transform: var(--caps-tt); color: var(--ink-3); }
 
 /* ── карточки (кейсы, статьи) ───────────── */
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; list-style: none; padding: 1px 0 0 1px; }
@@ -149,7 +149,7 @@ p { text-wrap: pretty; }
 .ob::before { content: ""; position: absolute; z-index: 0; pointer-events: none; width: 720px; aspect-ratio: 1; right: -280px; top: -360px; border-radius: 50%;
   background: radial-gradient(closest-side, rgba(137,97,231,.5), rgba(137,97,231,0)); }
 .ob > *:not(.stars) { position: relative; z-index: 1; }
-.ob__k { font: 500 var(--caps-fs)/1 var(--mono); letter-spacing: var(--caps-ls); text-transform: uppercase; color: var(--violet-lt); }
+.ob__k { font: 500 var(--caps-fs)/1 var(--mono); letter-spacing: var(--caps-ls); text-transform: var(--caps-tt); color: var(--violet-lt); }
 .ob__h { margin-top: 14px; font-size: clamp(1.7rem, 2.6vw, 2.3rem); font-weight: 500; letter-spacing: -.04em; line-height: 1.08; }
 .ob__s { margin-top: 10px; color: rgba(255,255,255,.66); max-width: 52ch; }
 .stars { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; display: block; }
@@ -190,3 +190,44 @@ a.btn[href^="http"]::after, .ft__cols a[href^="http"]::after { content: "↗"; p
 @keyframes spark-run { to { --spark-a: 360deg; } }
 @keyframes spark-tw { from { transform: scale(1); filter: brightness(1); } to { transform: scale(1.04) rotate(.5deg); filter: brightness(1.4); opacity: .55; } }
 @media (prefers-reduced-motion: reduce) { .spark:hover::after, .spark:hover::before { animation: none; } }
+
+/* ══ упрощение 2026-12-02 (референс widelab.co): один шрифт обычного веса, чёрное и белое, без эффектов ══ */
+:root { --cur: auto; --cur-ptr: pointer; }
+body { line-height: 1.55; }
+h1, h2, h3, h4 { font-weight: 400; letter-spacing: -.02em; line-height: 1.02; }
+.h1 { letter-spacing: -.03em; line-height: 1; }
+.h2 .acc, .h3 .acc, .h1 .acc { color: var(--ink-4); }
+.lede { font-size: clamp(1.1rem, 1.5vw, 1.5rem); line-height: 1.35; color: var(--ink); max-width: 40ch; }
+.tag { background: none; padding: 0; color: var(--ink-2); font-weight: 400; gap: 0; }
+.tag i { display: none; }
+.mono { font-weight: 400; }
+.btn { font-weight: 500; font-size: 1rem; padding: 16px 22px; }
+.btn--main { background: var(--ink); color: #fff; }
+.btn--main:hover { background: #3a3a3a; }
+.btn--line { box-shadow: inset 0 0 0 1px var(--ink); }
+.btn--line .tri { color: currentColor; }
+.btn--line:hover { background: var(--ink); color: #fff; box-shadow: inset 0 0 0 1px var(--ink); }
+.btn:focus-visible { outline-color: var(--ink); }
+.link { font-weight: 400; font-size: 1rem; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.link .tri { display: none; }
+.link:hover { color: var(--ink-2); }
+.crumbs a { color: var(--ink-2); }
+.prose { color: var(--ink-2); }
+.prose a { color: var(--ink); text-decoration-color: var(--ink-3); }
+.prose a:hover { text-decoration-color: var(--ink); }
+.prose li::marker { color: var(--ink-3); }
+.prose blockquote { border-left-color: var(--ink); }
+.prose h2, .prose h3 { font-weight: 400; }
+.fq::before { background: var(--ink); }
+.fq summary { font-weight: 400; font-size: 1.2rem; }
+.fq summary:hover, .fq[open] summary { color: var(--ink); }
+.fq[open] summary::after { color: var(--ink); }
+.quote p { font-weight: 400; }
+.card:hover { border-color: var(--ink); }
+.card a:hover .card__t { color: var(--ink-2); }
+.card__k { background: none; padding: 0; color: var(--ink-3); }
+.card__t { font-weight: 400; font-size: 1.35rem; }
+.ob::before, .stars { display: none; }
+.ob__k { color: rgba(255,255,255,.6); }
+.ob .btn--main { background: #fff; color: var(--ink); }
+.spark::before, .spark::after { display: none; }

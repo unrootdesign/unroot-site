@@ -75,6 +75,7 @@ const schema: unknown[] = [];
 
   <!-- 1б. Доказательства сразу под героем: клиент и его цифра -->
   <section class="xs xproof" id="clients" aria-label="Clients">
+    <div class="xw xbig"><p class="xbig__n">$130M+</p><p class="xbig__s">raised by our clients</p></div>
     <ul class="xw xproof__l">
       {home.proof.map(c => <li><img src={`${M}logos/${c.logo}.png`} alt={c.name} style={`height:${c.h}px`} loading="lazy" /><span><b>{c.name}</b>{c.fact}</span></li>)}
     </ul>
@@ -89,9 +90,8 @@ const schema: unknown[] = [];
       {home.work.map(w => (
         <a class="xcard" href={w.cs ? `/case-studies/${w.cs}` : w.url}>
           <span class="xcard__img"><img src={`${M}w-${w.slug}-1.jpg`} alt={w.name} width="1600" height="900" loading="lazy" decoding="async" /></span>
-          <span class="xcard__name"><b>{w.name}</b>{w.kind}</span>
-          <span class="xcard__stat"><b>{w.stat}</b> {w.statLabel}</span>
           <span class="xcard__d">{w.desc}</span>
+          <span class="xcard__stat"><b>{w.stat}</b><span>{w.statLabel} · {w.name}</span></span>
         </a>
       ))}
     </div>
@@ -120,7 +120,6 @@ const schema: unknown[] = [];
         <div class="xt__nums">
           <div><b>9</b><span>years</span></div>
           <div><b>100+</b><span>projects</span></div>
-          <div><b>$130M+</b><span>raised by our clients</span></div>
         </div>
       </div>
     </div>

@@ -5,7 +5,7 @@
   /* курсор: за мышью тянется пушистый след из светящихся точек и мягких облачков,
      точки ложатся с разбросом, почти сразу разлетаются, всплывают и гаснут. На тёмных блоках звёзды светлые, на светлом фоне фиолетовые */
   (()=>{
-    if(RM || matchMedia('(pointer:coarse)').matches) return;
+    if(true || RM || matchMedia('(pointer:coarse)').matches) return;   // след курсора выключен (упрощение 2026-12-02)
     const cv=document.createElement('canvas'); cv.className='comet'; cv.setAttribute('aria-hidden','true');
     document.body.appendChild(cv);
     const ctx=cv.getContext('2d');
@@ -185,7 +185,7 @@
     if(RM) return;
     new IntersectionObserver(es=>es.forEach(e=>{const was=run; run=e.isIntersecting; if(run&&!was) requestAnimationFrame(t=>{ lt=t; tick(t); });})).observe(host);
   };
-  document.querySelectorAll('.stars').forEach(cv=>stars(cv.parentElement,cv));
+  // звёзды выключены (упрощение 2026-12-02)
 
 
 

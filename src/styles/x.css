@@ -108,7 +108,7 @@ html:has(body.x) { scroll-behavior: smooth; }
 .xg__stat { font-size: .92rem; color: var(--ink-3); white-space: nowrap; }
 .xg__stat b { font-size: 1.45rem; font-weight: 500; letter-spacing: -.04em; color: var(--ink); margin-right: 4px; }
 .xg__go { flex: none; display: inline-flex; align-items: center; gap: 10px; padding: 13px 14px; margin: -6px 0; color: var(--ink); box-shadow: inset 0 0 0 1px var(--violet);
-  font: 500 var(--caps-fs)/1 var(--f); letter-spacing: var(--caps-ls); text-transform: uppercase; transition: background var(--t) var(--ease), color var(--t) var(--ease); }
+  font: 500 var(--caps-fs)/1 var(--f); letter-spacing: var(--caps-ls); text-transform: var(--caps-tt); transition: background var(--t) var(--ease), color var(--t) var(--ease); }
 .xg__go .tri { width: 7px; height: 7px; color: var(--violet); }
 .xg:hover .xg__go, .xg__go:hover { background: var(--violet); color: #fff; box-shadow: none; }
 
@@ -131,7 +131,7 @@ html:has(body.x) { scroll-behavior: smooth; }
 .xq footer b { display: block; color: var(--ink); font-weight: 500; }
 /* ссылка на Trustpilot живёт в правом верхнем углу карточки, отдельно от отступов */
 .xq__tp { position: absolute; top: 0; right: 0; padding: 12px 16px; background: var(--pale); color: var(--violet-d); white-space: nowrap;
-  font: 500 var(--caps-fs)/1 var(--f); letter-spacing: var(--caps-ls); text-transform: uppercase; transition: background var(--t) var(--ease), color var(--t) var(--ease); }
+  font: 500 var(--caps-fs)/1 var(--f); letter-spacing: var(--caps-ls); text-transform: var(--caps-tt); transition: background var(--t) var(--ease), color var(--t) var(--ease); }
 .xq__tp:hover { background: var(--violet); color: #fff; }
 .xq__nav { position: absolute; right: clamp(28px, 3.4vw, 48px); bottom: clamp(28px, 3.4vw, 48px); display: flex; gap: 6px; }
 .xq__arr { width: 40px; height: 40px; display: grid; place-items: center; border: 0; background: var(--xbg); font-size: 1.05rem; color: var(--ink); cursor: var(--cur-ptr);
@@ -201,7 +201,7 @@ html:has(body.x) { scroll-behavior: smooth; }
 .xpr b { display: block; margin-top: 8px; font-size: clamp(1.3rem, 1.9vw, 1.6rem); font-weight: 500; letter-spacing: -.035em; line-height: 1.15; }
 .xpr p { margin-top: 10px; font-size: .95rem; line-height: 1.55; color: var(--ink-2); }
 .xpr__tools { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.xpr__tools li { display: inline-flex; align-items: center; gap: 7px; padding: 6px 9px; font: 500 var(--caps-fs)/1 var(--f); letter-spacing: var(--caps-ls); text-transform: uppercase;
+.xpr__tools li { display: inline-flex; align-items: center; gap: 7px; padding: 6px 9px; font: 500 var(--caps-fs)/1 var(--f); letter-spacing: var(--caps-ls); text-transform: var(--caps-tt);
   color: var(--ink); background: var(--white); box-shadow: inset 0 0 0 1px var(--line); }
 .xpr__tools svg { width: 13px; height: 13px; flex: none; }
 
@@ -280,7 +280,7 @@ html:has(body.x) { scroll-behavior: smooth; }
 .xq__vid { position: relative; width: clamp(220px, 21vw, 300px); aspect-ratio: 4 / 5; overflow: hidden; background: var(--night); align-self: start; }
 .xq__vid video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .xq__play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 8px; padding: 12px 16px 12px 14px; border: 0;
-  background: var(--violet); color: #fff; cursor: var(--cur-ptr); font: 500 var(--caps-fs)/1 var(--f); letter-spacing: var(--caps-ls); text-transform: uppercase; transition: background var(--t) var(--ease); }
+  background: var(--violet); color: #fff; cursor: var(--cur-ptr); font: 500 var(--caps-fs)/1 var(--f); letter-spacing: var(--caps-ls); text-transform: var(--caps-tt); transition: background var(--t) var(--ease); }
 .xq__play svg { width: 12px; height: 12px; }
 .xq__play:hover { background: var(--violet-hi); }
 .xq__vt { display: flex; flex-direction: column; min-width: 0; }
@@ -347,3 +347,85 @@ html:has(body.x) { scroll-behavior: smooth; }
 .xr { max-width: 56rem; }
 @media (max-width: 1000px) { .xcards { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 760px) { .xcards { grid-template-columns: 1fr; } .xhero__stage { height: min(420px, 60svh); } }
+
+/* ══ упрощение 2026-12-02 (референс widelab.co): крупный обычный шрифт, чёрное и белое, без меток и теней ══ */
+.x { --xpad: var(--gut); }
+.xs { padding-top: clamp(96px, 11vw, 176px); }
+.xtag { display: none; }
+.xh2 { font-size: var(--h2); font-weight: 400; letter-spacing: -.025em; line-height: 1; max-width: 16ch; }
+.xh2--wide { max-width: 22ch; }
+.xh2 span { color: var(--ink-4); }
+/* герой */
+.xhero { padding-top: clamp(56px, 7vw, 112px); }
+.xhero__txt { max-width: none; }
+.xhero__h { font-size: var(--h1); font-weight: 400; letter-spacing: -.03em; line-height: 1; max-width: 20ch; }
+.xhero__h span { color: var(--ink-4); }
+.xhero__s { margin-top: clamp(24px, 3vw, 40px); font-size: clamp(1.15rem, 1.6vw, 1.5rem); line-height: 1.33; color: var(--ink); max-width: 36ch; }
+.xhero__ctas { margin-top: 32px; }
+.xhero__more { margin-top: 20px; }
+.xbadge { margin-bottom: 32px; }
+/* большая цифра и клиенты */
+.xproof { padding-top: clamp(96px, 11vw, 176px); }
+.xbig__n { font-size: clamp(5rem, 17vw, 17rem); font-weight: 400; letter-spacing: -.04em; line-height: .85; }
+.xbig__s { margin-top: 20px; font-size: clamp(1.15rem, 1.6vw, 1.5rem); color: var(--ink); }
+.xproof__l { margin-top: clamp(48px, 6vw, 80px); border-top-color: var(--line); }
+.xproof__l img { opacity: 1; }
+.xproof__l span { font-size: 1rem; color: var(--ink-2); }
+/* работы: 2 колонки, первая карточка во всю ширину */
+.xcards { grid-template-columns: 1fr 1fr; gap: clamp(56px, 6vw, 96px) var(--gut); margin-top: clamp(48px, 6vw, 80px); }
+.xcard:first-child { grid-column: 1 / -1; }
+.xcard__img { box-shadow: none; background: var(--bg); }
+.xcard:first-child .xcard__img { aspect-ratio: 21 / 9; }
+.xcard__d { margin-top: 24px; font-size: clamp(1.3rem, 2vw, 2rem); line-height: 1.2; letter-spacing: -.015em; color: var(--ink); max-width: 28ch; }
+.xcard:hover .xcard__d { color: var(--ink-2); }
+.xcard__stat { margin-top: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 1rem; color: var(--ink-2); }
+.xcard__stat b { font-size: clamp(2rem, 3vw, 3rem); font-weight: 400; letter-spacing: -.03em; line-height: 1; color: var(--ink); margin: 0; }
+/* что мы делаем: тёмная секция */
+#services { background: var(--night); color: #fff; padding-bottom: clamp(96px, 11vw, 176px); margin-top: clamp(96px, 11vw, 176px); }
+#services .xh2 span { color: rgba(255,255,255,.5); }
+.xo { gap: var(--gut); margin-top: clamp(48px, 6vw, 80px); }
+.xo li { border-top-color: rgba(255,255,255,.2); padding-top: 24px; }
+.xo__n { color: rgba(255,255,255,.55); font-size: 1rem; }
+.xo b { font-size: clamp(1.4rem, 2vw, 2rem); font-weight: 400; letter-spacing: -.015em; }
+.xo p { color: rgba(255,255,255,.7); font-size: 1rem; }
+.xo__note { color: rgba(255,255,255,.7); }
+#services .link { color: #fff; }
+/* команда */
+.xt__p { font-size: clamp(1.1rem, 1.5vw, 1.35rem); line-height: 1.4; color: var(--ink); }
+.xt__nums b { font-size: clamp(2.5rem, 4vw, 4rem); font-weight: 400; letter-spacing: -.03em; }
+.xt__nums span { font-size: 1rem; color: var(--ink-2); }
+/* отзывы: серая секция, белая карточка без тени */
+#reviews { background: var(--bg); margin-top: clamp(96px, 11vw, 176px); padding-bottom: clamp(96px, 11vw, 176px); }
+.xr { max-width: none; }
+.xq { box-shadow: none; min-height: 0; }
+.xq p { font-weight: 400; font-size: clamp(1.3rem, 2.2vw, 2rem); line-height: 1.3; letter-spacing: -.015em; }
+.xq__tp { background: none; color: var(--ink-2); text-decoration: underline; text-underline-offset: 4px; font-weight: 400; }
+.xq__tp:hover { background: none; color: var(--ink); }
+.xq__arr { background: var(--bg); }
+.xq__arr:hover { background: var(--ink); }
+/* один способ начать: без тёмной карточки и звёзд */
+.xstart__c { background: none; color: var(--ink); box-shadow: none; padding: 0; }
+.xstart__c .xh2 { color: var(--ink); }
+.xstart__p { color: var(--ink); font-size: clamp(1.15rem, 1.6vw, 1.5rem); line-height: 1.33; max-width: 40ch; }
+.xstart__call { color: var(--ink); }
+.xstart__call:hover { color: var(--ink-2); }
+.xstart .btn--main { background: var(--ink); color: #fff; }
+/* вкладки и названия концептов в герое */
+.xc__mode button::after { background: var(--ink); }
+@media (max-width: 760px) {
+  .xcards { grid-template-columns: 1fr; }
+  .xcard:first-child .xcard__img { aspect-ratio: 16 / 9; }
+}
+.xc__pair figcaption.after { color: var(--ink); }
+.xc__pair figure:last-child img { box-shadow: 0 0 0 1px var(--line); }
+.xc__arrow { color: var(--ink-3); }
+.xq__play { background: var(--ink); }
+.xq__play:hover { background: #3a3a3a; }
+/* на главной свой блок «Start with your new homepage», поэтому призыв футера не повторяем */
+body.x .ftcta { display: none; }
+body.x .ft__cols { margin-top: 0; padding-top: 0; border-top: 0; }
+/* белый фон главной, как у референса; серой остаётся только секция отзывов */
+body.x { --xbg: var(--white); --xpad: var(--gut); }
+.xc__frame { box-shadow: 0 0 0 1px var(--line); }
+.xq__arr { background: var(--bg); }
+.chat-fab { box-shadow: 0 0 0 1px rgba(255,255,255,.35); }

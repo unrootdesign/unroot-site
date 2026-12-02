@@ -4,46 +4,49 @@
    Старые имена --c-*, --fs-*, --sp-* оставлены, чтобы
    старые страницы не развалились, пока их переверстываем.
    ============================================================ */
+@font-face { font-family: "Overused Grotesk"; src: url("/fonts/OverusedGrotesk-VF.woff") format("woff"); font-weight: 300 900; font-display: swap; }
 @font-face { font-family: "Google Sans"; src: url("/fonts/google-sans-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Google Sans"; src: url("/fonts/google-sans-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 @font-face { font-family: "Google Sans"; src: url("/fonts/google-sans-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
 
 :root {
   /* цвет */
-  --ink:      #121116;   /* основной текст */
-  --ink-2:    #5D5B66;   /* второстепенный */
-  --ink-3:    #95939C;   /* подписи, серые части заголовков */
+  --ink:      #151515;   /* основной текст */
+  --ink-2:    #555555;   /* второстепенный */
+  --ink-3:    #767676;   /* мелкие подписи: 4.5:1 на белом */
+  --ink-4:    #8F8F8F;   /* серые части крупных заголовков: 3.2:1, только для текста от 24px */   /* подписи, серые части заголовков */
   --white:    #FFFFFF;
-  --bg:       color-mix(in srgb, var(--pale) 50%, var(--white));   /* фон секций справа, очень светлый фиолетовый */
-  --pale:     #EEE8FC;   /* плашки меток */
-  --violet:   #8961E7;   /* акцент: кнопки, выделения */
-  --violet-hi:#6538D6;   /* наведение на акцент */
-  --violet-d: #6A43D1;   /* фиолетовый текст на светлом */
-  --violet-lt:#B9A2F5;   /* фиолетовый на тёмном */
-  --night:    #1D1336;   /* футер и тёмные блоки */
-  --line:     rgba(18,17,22,.11);   /* все линии */
+  --bg:       #F2F2F2;   /* фон секций справа, очень светлый фиолетовый */
+  --pale:     #EEEEEE;   /* плашки меток */
+  --violet:   #151515;   /* упрощение 2026-12-02: акцент стал чёрным, фиолетовый был #8961E7 */   /* акцент: кнопки, выделения */
+  --violet-hi:#3A3A3A;   /* был #6538D6 */   /* наведение на акцент */
+  --violet-d: #555555;   /* был #6A43D1 */   /* фиолетовый текст на светлом */
+  --violet-lt:#A3A3A3;   /* был #B9A2F5 */   /* фиолетовый на тёмном */
+  --night:    #151515;   /* футер и тёмные блоки */
+  --line:     rgba(21,21,21,.12);   /* все линии */
   --line-b:   rgba(18,17,22,.2);    /* обводки кнопок */
 
   /* шрифты */
-  --f:    "Google Sans", ui-sans-serif, system-ui, sans-serif;
+  --f:    "Overused Grotesk", ui-sans-serif, system-ui, sans-serif;
   /* все надписи капсом (метки, навигация, кнопки, подписи): один размер, вес и разрядка, отличаются только цветом */
-  --caps-fs: .68rem;
-  --caps-ls: .08em;
+  --caps-fs: .875rem;
+  --caps-ls: 0;
+  --caps-tt: none;   /* упрощение 2026-12-02 (референс widelab.co): подписи обычным регистром */
   --mono: var(--f);   /* метки, навигация, подписи: Google Sans капсом */
 
   /* размеры заголовков */
-  --h1: clamp(2.5rem, 4vw, 3.9rem);
-  --h2: clamp(2.15rem, 3.5vw, 3.35rem);
-  --h3: clamp(1.5rem, 2.3vw, 2rem);
+  --h1: clamp(2.75rem, 6.2vw, 6.25rem);
+  --h2: clamp(2.25rem, 4.6vw, 4.75rem);
+  --h3: clamp(1.4rem, 2.1vw, 2rem);
 
   /* ритм */
   --bar: 52px;
   --rw: min(450px, max(360px, 34vw));   /* ширина левой колонки главной, не шире 450 */
   --rp: 40px;                          /* внутренний отступ левой колонки, по нему же встаёт навбар */
   --sx: clamp(16px, calc(4vw - 10px), 46px); /* боковой отступ правой колонки и навбара справа */
-  --gut: clamp(20px, 4vw, 56px);
+  --gut: clamp(20px, 2.8vw, 40px);
   --sec-y: clamp(64px, 8vw, 104px);
-  --wrap: 1140px;   /* общий контейнер контента, футер тоже по нему */
+  --wrap: 1360px;   /* общий контейнер контента, футер тоже по нему */
   --read: 68ch;
 
   --ease: cubic-bezier(.22,1,.36,1);
