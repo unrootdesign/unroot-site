@@ -1,5 +1,6 @@
 ---
 import LandingPage from '../components/LandingPage.astro';
+import PricePicker from '../components/PricePicker.astro';
 import { BUY_CONCEPT } from '../data/links';
 // Декабрь 2026 (урок W5 «The pages that sell»): публичные цены, которые Adam разрешил 2026-12-02:
 // концепт $1,499, лендинг от $6,000, сайт от $10,000, Website Team $6,000 / $6,000 / $10,000 в месяц, неделя работы $2,500.
@@ -11,36 +12,11 @@ const org = { '@type': 'Organization', name: 'Unroot Design', url: 'https://unro
 <LandingPage title={title} description={description}
   crumbs={[{ name: 'Home', href: '/' }, { name: 'Pricing' }]}
   h1="Website pricing <span>for startups</span>"
-  lede="What a website costs with us, in dollars. The final number comes after a 30 minute call, once we know your pages and your date."
+  lede="Monthly plans and fixed projects, each with its price. Pick one to see what is in it. The final number comes after a 30 minute call."
   sections={[
-    { h: 'A website team, <span>without hiring one</span>', blocks: [
-      { kind: 'text', html: ['The same senior people every month. You send requests in Slack, and we ship pages, launches and tests. Pause after any month.'] },
-      { kind: 'plans', cols: 3, items: [
-        { name: 'Design + Development', price: '$10,000', unit: 'a month', btn: 'call',
-          d: 'For startups that ship pages every month and have nobody on the website. Month 1: your homepage update and 1 launch page, designed and live. Month 2: 3 more pages, launch assets and a test on the hero.' },
-        { name: 'Design', price: '$6,000', unit: 'a month', btn: 'call',
-          d: 'You have a developer but no website designer. Month 1: homepage update and 1 landing page, ready to build in Figma. Month 2: 3 subpages and launch assets.' },
-        { name: 'Development', price: '$6,000', unit: 'a month', btn: 'call',
-          d: 'You have a designer. We build what they design, in Webflow, Framer or code. Month 1: homepage and 1 landing page live, with a CMS your team can edit. Month 2: the rest of the pages, speed and SEO fixes.' },
-      ]},
+    { h: 'Teams that <span>stay with us</span>', blocks: [
       { kind: 'quote', text: '“We\'re happy to pay almost even 2x that to you guys because of the relationship we\'ve built. We want to work with partners who are thoughtful and kind and communicative.”', name: 'Jonah Neuss', role: 'Co-founder at Wow House Studio, working with us for 3+ years', avatar: 'jonah' },
     ]},
-    { h: 'One project, <span>one price</span>', blocks: [
-      { kind: 'text', html: ['A fixed price for the result, even when it takes 2 months.'] },
-      { kind: 'plans', cols: 2, items: [
-        { name: 'Full website', price: 'from $10,000', unit: 'live in 4–6 weeks', btn: 'call', more: { label: 'Dreamie: live 3 weeks before a $44K Kickstarter', href: '/case-studies/dreamie' },
-          d: '5–10 pages, written, designed and built. CMS, 2 rounds of changes, a handover call and 14 days of bug fixes.' },
-        { name: 'Landing page', price: 'from $6,000', unit: 'live in 2–3 weeks', btn: 'call', more: { label: 'Switch: a landing page for an app used by 100K+ college students', href: '/case-studies/switch' },
-          d: '1 long page, about 10 sections, designed and built.' },
-      ]},
-      { kind: 'text', html: ['Motion, 3D and a product video can be added. Priced on the call.', 'Payment: 50% to start, 40% when the design is approved, 10% at launch.'] },
-    ]},
-    { h: 'Not ready <span>for a project?</span>', blocks: [{ kind: 'plans', cols: 2, items: [
-      { name: 'Homepage concept', price: '$1,499', unit: '7 days', btn: 'concept', more: { label: 'How the concept works', href: '/concept' },
-        d: 'Your new homepage, animated, as a live preview. It goes toward the website if you start within 60 days. Trustyfy started with a concept, then took the full website.' },
-      { name: '1 week of work', price: '$2,500', unit: '1 week', btn: 'call',
-        d: 'Our team works for you all week, on the tasks you send. In 1 week a US agency got 4 homepage concepts, about 12 sections each. If you continue, it counts as week 1 of the monthly plan.' },
-    ]}]},
     { h: 'What every project <span>includes</span>', blocks: [{ kind: 'tiles', items: [
       'A private Slack channel with the people doing the work.',
       'Weekly updates and a status message every Friday, good news or not.',
@@ -80,4 +56,6 @@ const org = { '@type': 'Organization', name: 'Unroot Design', url: 'https://unro
     { '@context': 'https://schema.org', '@type': 'Offer', name: 'Landing page', priceSpecification: { '@type': 'PriceSpecification', minPrice: '6000', priceCurrency: 'USD' }, seller: org },
     { '@context': 'https://schema.org', '@type': 'Offer', name: 'Full website', priceSpecification: { '@type': 'PriceSpecification', minPrice: '10000', priceCurrency: 'USD' }, seller: org },
   ]}
-/>
+>
+  <PricePicker slot="top" />
+</LandingPage>

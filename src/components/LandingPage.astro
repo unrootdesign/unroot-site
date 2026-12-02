@@ -88,6 +88,8 @@ const wide = (s: { blocks: Block[] }) => s.blocks.some(b => WIDE.includes(b.kind
     </div>
   </section>
 
+  <slot name="top" />
+
   {rows.map((r) => r.group ? (
     <section class="xs lps">
       <div class={`xw lpg lpg--${r.group.length}`}>

@@ -1,0 +1,170 @@
+---
+// Выбор плана на /pricing: вкладки «Monthly plans» и «Projects», слева список с ценами, справа подробности.
+// Цены только те, что Adam открыл 2026-12-02 (brain/agency/pricing.md, «What's public»).
+import Tri from './Tri.astro';
+import { BUY_CONCEPT, CALL } from '../data/links';
+
+type Plan = {
+  id: string; name: string; price: string; unit: string; line: string; note: string;
+  get: string[]; who: string[]; proof?: { label: string; href?: string }; buy?: boolean;
+};
+const tabs: { id: string; label: string; flag?: string; groups: { label: string; plans: Plan[] }[] }[] = [
+  { id: 'monthly', label: 'Monthly plans', flag: 'Most teams', groups: [
+    { label: 'Website Team', plans: [
+      { id: 'dd', name: 'Design + Development', price: '$10,000', unit: 'a month',
+        line: 'A senior designer and a senior developer, the same people every month. Pages go from design to live with no hand-off.',
+        note: 'Billed monthly. Pause after any month.',
+        get: ['Month 1: your homepage update and 1 launch page, designed and live', 'Month 2: 3 more pages, launch assets and a test on the hero', 'Requests in Slack, a status every Friday'],
+        who: ['Adam: creative direction, reviews everything', 'Senior designer', 'Senior developer'],
+        proof: { label: 'Wow House Studio has worked with us monthly for 3+ years' } },
+      { id: 'design', name: 'Design', price: '$6,000', unit: 'a month',
+        line: 'For teams with a developer but no website designer.',
+        note: 'Billed monthly. Pause after any month.',
+        get: ['Month 1: homepage update and 1 landing page, ready to build in Figma', 'Month 2: 3 subpages and launch assets', 'Requests in Slack, a status every Friday'],
+        who: ['Adam: creative direction, reviews everything', 'Senior designer'] },
+      { id: 'dev', name: 'Development', price: '$6,000', unit: 'a month',
+        line: 'For teams with a designer. We build what they design, in Webflow, Framer or code.',
+        note: 'Billed monthly. Pause after any month.',
+        get: ['Month 1: homepage and 1 landing page live, with a CMS your team can edit', 'Month 2: the rest of the pages, speed and SEO fixes', 'Requests in Slack, a status every Friday'],
+        who: ['Adam: reviews everything', 'Senior developer'] },
+    ]},
+    { label: 'Try us first', plans: [
+      { id: 'week', name: '1 week of work', price: '$2,500', unit: '1 week',
+        line: 'Our team works for you all week, on the tasks you send. You see how we work before you commit.',
+        note: 'If you continue, it counts as week 1 of a monthly plan.',
+        get: ['Any mix of design and build tasks', 'A wrap-up on Friday', 'All files are yours'],
+        who: ['Adam: reviews everything', 'The designers and developers your tasks need'],
+        proof: { label: 'A US agency got 4 homepage concepts, about 12 sections each, in 1 week' } },
+    ]},
+  ]},
+  { id: 'projects', label: 'Projects', groups: [
+    { label: 'Fixed price', plans: [
+      { id: 'site', name: 'Full website', price: 'from $10,000', unit: '4–6 weeks',
+        line: '5–10 pages, written, designed and built, live before your launch or raise.',
+        note: 'Payment: 50% to start, 40% when the design is approved, 10% at launch.',
+        get: ['Copy, design and build for every page', 'CMS for blog, updates or case studies', '2 rounds of changes, a handover call, 14 days of bug fixes', 'Code with Claude, Webflow or Framer, same price', 'Motion, 3D and a product video: priced on the call'],
+        who: ['Adam: creative direction, reviews everything', 'Senior designer', 'Senior developer'],
+        proof: { label: 'Dreamie: live 3 weeks before a $44K Kickstarter', href: '/case-studies/dreamie' } },
+      { id: 'lp', name: 'Landing page', price: 'from $6,000', unit: '2–3 weeks',
+        line: '1 long page, about 10 sections, designed and built. For a launch, a raise or ads.',
+        note: 'Payment: 50% to start, 40% when the design is approved, 10% at launch.',
+        get: ['Copy, design and build', '2 rounds of changes', 'A handover call and all files'],
+        who: ['Adam: creative direction, reviews everything', 'Senior designer', 'Senior developer'],
+        proof: { label: 'Switch: a landing page for an app used by 100K+ college students', href: '/case-studies/switch' } },
+    ]},
+    { label: 'Start small', plans: [
+      { id: 'concept', name: 'Homepage concept', price: '$1,499', unit: '7 days', buy: true,
+        line: 'Your new homepage, animated, as a live preview you can share with your team.',
+        note: 'Goes toward the website if you start within 60 days.',
+        get: ['Hero and 3–4 sections, animated', 'Our direction for your redesign', 'The files are yours. 1 direction, no revisions'],
+        who: ['Adam: creative direction', 'Senior designer'],
+        proof: { label: 'Trustyfy started with a concept, then took the full website', href: '/case-studies/trustyfy' } },
+    ]},
+  ]},
+];
+---
+<section class="xs pk" id="plans">
+  <div class="xw">
+    <div class="pk__top">
+      <h2 class="xh2">Pick how you <span>want to work</span></h2>
+      <div class="pk__tabs" role="tablist" aria-label="Monthly plans or projects">
+        {tabs.map((t, i) => (
+          <button type="button" role="tab" class={`pk__tab${i === 0 ? ' on' : ''}`} aria-selected={i === 0 ? 'true' : 'false'} data-tab={t.id}>
+            {t.label}{t.flag && <em>{t.flag}</em>}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    {tabs.map((t, ti) => (
+      <div class="pk__body" data-body={t.id} hidden={ti !== 0}>
+        <div class="pk__list">
+          {t.groups.map((g) => (
+            <div class="pk__g">
+              <p class="pk__gl">{g.label}</p>
+              {g.plans.map((p) => (
+                <button type="button" class={`pk__row${p === t.groups[0].plans[0] ? ' on' : ''}`} data-plan={p.id} aria-pressed={p === t.groups[0].plans[0] ? 'true' : 'false'}>
+                  <span class="pk__rn">{p.name}</span>
+                  <span class="pk__rp">{p.price}<small>{p.unit === 'a month' ? '/mo' : ''}</small></span>
+                </button>
+              ))}
+            </div>
+          ))}
+        </div>
+
+        <div class="pk__panels">
+          {t.groups.flatMap((g) => g.plans).map((p, pi) => (
+            <article class="pk__p" data-panel={p.id} hidden={pi !== 0}>
+              <h3 class="pk__pn">{p.name}</h3>
+              <p class="pk__pl">{p.line}</p>
+              <p class="pk__pp">{p.price}<small>{p.unit}</small></p>
+              <p class="pk__note">{p.note}</p>
+              <a class={`btn ${p.buy ? 'btn--main' : 'btn--line'} pk__btn`} href={p.buy ? BUY_CONCEPT : CALL}><span>{p.buy ? 'Get a concept' : 'Discuss a project'}</span><Tri /></a>
+              <div class="pk__cols">
+                <div><p class="pk__h">What you get</p><ul>{p.get.map((x) => <li>{x}</li>)}</ul></div>
+                <div><p class="pk__h">Who works on it</p><ul>{p.who.map((x) => <li>{x}</li>)}</ul></div>
+              </div>
+              {p.proof && (p.proof.href
+                ? <a class="link pk__proof" href={p.proof.href}>{p.proof.label} <Tri /></a>
+                : <p class="pk__proof">{p.proof.label}</p>)}
+            </article>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .pk__top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 40px; }
+  .pk__top .xh2 span { color: var(--ink-3); }
+  .pk__tabs { display: inline-flex; border: 1px solid var(--line-b); padding: 4px; gap: 4px; }
+  .pk__tab { appearance: none; border: 0; background: none; padding: 10px 18px; font: inherit; font-size: .95rem; color: var(--ink-2); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+  .pk__tab em { font-style: normal; font-size: .75rem; padding: 2px 8px; background: var(--pale); color: var(--violet-d); }
+  .pk__tab.on { background: var(--ink); color: var(--white); }
+  .pk__tab.on em { background: var(--violet); color: #fff; }
+  .pk__body { margin-top: clamp(28px, 4vw, 48px); display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(20px, 3vw, 40px); align-items: start; }
+  .pk__body[hidden] { display: none; }
+  @media (max-width: 900px) { .pk__body { grid-template-columns: 1fr; } }
+  .pk__g + .pk__g { margin-top: 28px; }
+  .pk__gl { font-size: .85rem; color: var(--ink-3); margin-bottom: 10px; }
+  .pk__row { appearance: none; width: 100%; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 18px 20px; margin-top: -1px;
+    border: 1px solid var(--line); background: var(--white); font: inherit; text-align: left; cursor: pointer; color: var(--ink); transition: border-color var(--t) var(--ease), background var(--t) var(--ease); }
+  .pk__row:hover { border-color: var(--ink-3); position: relative; }
+  .pk__row.on { border-color: var(--violet); background: var(--pale); position: relative; z-index: 1; }
+  .pk__rn { font-size: 1.1rem; font-weight: 500; }
+  .pk__rp { font-size: 1.05rem; color: var(--ink-2); white-space: nowrap; }
+  .pk__rp small { font-size: .85em; }
+  .pk__p { border: 1px solid var(--line); background: var(--white); padding: clamp(24px, 3vw, 40px); box-shadow: var(--xsh, none); }
+  .pk__p[hidden] { display: none; }
+  .pk__pn { font-size: clamp(1.4rem, 2.2vw, 1.8rem); font-weight: 500; letter-spacing: -.02em; }
+  .pk__pl { margin-top: 10px; color: var(--ink-2); line-height: 1.55; max-width: 52ch; }
+  .pk__pp { margin-top: 24px; font-size: clamp(2.4rem, 4.5vw, 3.6rem); letter-spacing: -.03em; line-height: 1; }
+  .pk__pp small { font-size: 1rem; letter-spacing: 0; color: var(--ink-3); margin-left: 10px; }
+  .pk__note { margin-top: 12px; font-size: .92rem; color: var(--ink-3); }
+  .pk__btn { margin-top: 24px; }
+  .pk__cols { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  @media (max-width: 600px) { .pk__cols { grid-template-columns: 1fr; } }
+  .pk__h { font-size: .85rem; color: var(--ink-3); margin-bottom: 10px; }
+  .pk__cols ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .pk__cols li { padding-left: 18px; position: relative; line-height: 1.45; }
+  .pk__cols li::before { content: ""; position: absolute; left: 0; top: .6em; width: 8px; height: 1px; background: var(--violet); }
+  .pk__proof { display: inline-block; margin-top: 24px; font-size: .95rem; color: var(--ink-2); }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.pk').forEach((root) => {
+    const tabs = root.querySelectorAll<HTMLButtonElement>('.pk__tab');
+    tabs.forEach((t) => t.addEventListener('click', () => {
+      tabs.forEach((x) => { const on = x === t; x.classList.toggle('on', on); x.setAttribute('aria-selected', String(on)); });
+      root.querySelectorAll<HTMLElement>('.pk__body').forEach((b) => { b.hidden = b.dataset.body !== t.dataset.tab; });
+    }));
+    root.querySelectorAll<HTMLElement>('.pk__body').forEach((body) => {
+      const rows = body.querySelectorAll<HTMLButtonElement>('.pk__row');
+      rows.forEach((r) => r.addEventListener('click', () => {
+        rows.forEach((x) => { const on = x === r; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); });
+        body.querySelectorAll<HTMLElement>('.pk__p').forEach((p) => { p.hidden = p.dataset.panel !== r.dataset.plan; });
+      }));
+    });
+  });
+</script>
