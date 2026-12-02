@@ -37,7 +37,7 @@
       go: 'start', btn: [BUY_BTN], next: ['concepts', 'call'] },
     call: { chip: 'Let’s talk', re: /call|talk|meet|book|contact|email|reach|human|person|discuss|chat with/,
       say: '30 minutes with the people who do the work. You tell us what you are building, we tell you what we would change on your website. No sales pitch.',
-      go: 'team', btn: [CALL_BTN], next: ['price'] },
+      go: 'start', btn: [CALL_BTN], next: ['price'] },
     services: { chip: 'What do you do?', re: /service|what do you do|offer|brand|logo|identity|webflow|framer|design system|social|vibe cod/,
       say: 'A homepage concept in 7 days, a landing page, a full website, or our designers and developers on your website every month.',
       go: 'services', next: ['work', 'price'] },

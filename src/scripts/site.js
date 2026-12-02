@@ -5,7 +5,7 @@
   /* курсор: за мышью тянется пушистый след из светящихся точек и мягких облачков,
      точки ложатся с разбросом, почти сразу разлетаются, всплывают и гаснут. На тёмных блоках звёзды светлые, на светлом фоне фиолетовые */
   (()=>{
-    if(true || RM || matchMedia('(pointer:coarse)').matches) return;   // след курсора выключен (упрощение 2026-12-02)
+    if(RM || matchMedia('(pointer:coarse)').matches) return;
     const cv=document.createElement('canvas'); cv.className='comet'; cv.setAttribute('aria-hidden','true');
     document.body.appendChild(cv);
     const ctx=cv.getContext('2d');

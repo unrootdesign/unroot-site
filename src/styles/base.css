@@ -192,7 +192,6 @@ a.btn[href^="http"]::after, .ft__cols a[href^="http"]::after { content: "↗"; p
 @media (prefers-reduced-motion: reduce) { .spark:hover::after, .spark:hover::before { animation: none; } }
 
 /* ══ упрощение 2026-12-02 (референс widelab.co): один шрифт обычного веса, чёрное и белое, без эффектов ══ */
-:root { --cur: auto; --cur-ptr: pointer; }
 body { line-height: 1.55; }
 h1, h2, h3, h4 { font-weight: 400; letter-spacing: -.02em; line-height: 1.02; }
 .h1 { letter-spacing: -.03em; line-height: 1; }

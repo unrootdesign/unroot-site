@@ -498,7 +498,7 @@
   onScroll();
 
   // старые ссылки вида /#offer, /#concepts ведут к нужной секции
-  const ALIAS = { offer: 'concept', concepts: 'concept', about: 'team', contact: 'team' };
+  const ALIAS = { offer: 'concept', concepts: 'concept', about: 'start', contact: 'start', team: 'start' };
   const h = location.hash.slice(1);
   if (ALIAS[h]) addEventListener('load', () => document.getElementById(ALIAS[h])?.scrollIntoView({ behavior: 'auto' }));
 })();
