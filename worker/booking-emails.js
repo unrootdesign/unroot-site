@@ -6,7 +6,8 @@
    4. "I'm on the call", 1 minute before the start
    Each email belongs to exactly one minute, so nothing is sent twice and nothing needs storing.
    A rescheduled call is a new booking in Cal.com, so it gets a new confirmation; a cancelled one gets nothing more.
-   Off unless BOOKING_EMAILS = "on" (wrangler.jsonc vars) and the RESEND_API_KEY secret is set. */
+   Off unless BOOKING_EMAILS = "on" (wrangler.jsonc vars) and the RESEND_API_KEY secret is set.
+   Sender domain unroot.design verified in Resend (region eu-west-1), DNS in Cloudflare: resend._domainkey TXT, send + rsend CNAME. */
 
 const EVENT_TYPE_ID = 767825; // cal.com/unrootdesign/30min, "Discovery call"
 const SITE = 'https://unroot.design';

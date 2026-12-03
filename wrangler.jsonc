@@ -7,7 +7,7 @@
   // every minute: emails before the Discovery call (worker/booking-emails.js)
   "triggers": { "crons": ["* * * * *"] },
   // "on" sends the emails; anything else keeps them off
-  "vars": { "BOOKING_EMAILS": "off" },
+  "vars": { "BOOKING_EMAILS": "on" },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
