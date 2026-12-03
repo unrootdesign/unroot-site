@@ -101,16 +101,23 @@ Since then: a product page for the launch weekend, its redesign, a podcast landi
 
 Two years after we started, Adrian came back for Dreamie's Amazon page. We designed 7 A+ modules, desktop and phone, on Amazon's fixed image sizes, from his product photos. Live on the listing since November 2026.
 
-<img src="/cms/dreamie-aplus-01-all-in-one.webp" alt="Amazon A+ module: an all-in-one bedside companion" width="1464" height="600" loading="lazy" />
+<img src="/cms/dreamie-aplus-desktop-1-podcasts.webp" alt="Amazon A+ module, desktop: podcasts and sleep sounds" width="1600" height="656" loading="lazy" />
 
-<img src="/cms/dreamie-aplus-02-podcasts.webp" alt="Amazon A+ module: podcasts and sleep sounds" width="1464" height="600" loading="lazy" />
+<img src="/cms/dreamie-aplus-desktop-2-sleep-routine.webp" alt="Amazon A+ module, desktop: a complete sleep routine" width="1600" height="656" loading="lazy" />
 
-<img src="/cms/dreamie-aplus-03-sleep-routine.webp" alt="Amazon A+ module: a complete sleep routine" width="1464" height="600" loading="lazy" />
+<img src="/cms/dreamie-aplus-desktop-3-bedtime-cue.webp" alt="Amazon A+ module, desktop: the bedtime cue" width="1600" height="656" loading="lazy" />
 
-<img src="/cms/dreamie-aplus-04-sounds.webp" alt="Amazon A+ module: sleep sounds" width="1464" height="600" loading="lazy" />
+<img src="/cms/dreamie-aplus-desktop-4-wake-up.webp" alt="Amazon A+ module, desktop: waking up with light" width="1600" height="656" loading="lazy" />
 
-<img src="/cms/dreamie-aplus-05-bedside-light.webp" alt="Amazon A+ module: the bedside light" width="1464" height="600" loading="lazy" />
+On the phone, the same sleep routine from night to morning:
 
-*5 of the 7 modules. Product photos: Ambient*
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+<img src="/cms/dreamie-aplus-phone-1-bedtime-cue.webp" alt="Amazon A+ module, phone: bedtime cue" width="1200" height="900" loading="lazy" style="margin:0;width:100%;height:auto" />
+<img src="/cms/dreamie-aplus-phone-2-wind-down.webp" alt="Amazon A+ module, phone: winding down" width="1200" height="900" loading="lazy" style="margin:0;width:100%;height:auto" />
+<img src="/cms/dreamie-aplus-phone-3-noise-mask.webp" alt="Amazon A+ module, phone: noise masking" width="1200" height="900" loading="lazy" style="margin:0;width:100%;height:auto" />
+<img src="/cms/dreamie-aplus-phone-4-wake-up.webp" alt="Amazon A+ module, phone: waking up" width="1200" height="900" loading="lazy" style="margin:0;width:100%;height:auto" />
+</div>
+
+*Product photos: Ambient*
 
 Launching a product people haven't seen yet? [Book a call](/call). Next case study: [Trustyfy](/case-studies/trustyfy).
