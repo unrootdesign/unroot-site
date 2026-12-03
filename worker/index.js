@@ -2,7 +2,9 @@
    /api/journey: one Slack card per booking or careers application, with the visit on it.
    Everything else: the static files from dist/ (env.ASSETS).
    Secrets (Cloudflare › Workers › unroot-site › Settings › Variables and Secrets, type Secret, never in the repo):
-   SLACK_VISITORS_WEBHOOK (Slack incoming webhook for #website-visitors), CAL_API_KEY (Cal.com API key, read bookings). */
+   SLACK_VISITORS_WEBHOOK (Slack incoming webhook for #website-visitors), CAL_API_KEY (Cal.com API key, read bookings), RESEND_API_KEY (Resend, sends the emails before the call). */
+
+import { bookingEmails } from './booking-emails.js';
 
 const LIVE = 'unroot.design';
 const PREVIEW = /^[a-z0-9-]+-unroot-site\.purple-union-b268\.workers\.dev$/;
@@ -15,6 +17,10 @@ export default {
       return journey(request, env, ctx);
     }
     return env.ASSETS.fetch(request);
+  },
+  // every minute: emails before the Discovery call (worker/booking-emails.js)
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(bookingEmails(event, env));
   },
 };
 

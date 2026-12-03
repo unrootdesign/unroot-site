@@ -4,6 +4,10 @@
   "compatibility_date": "2026-09-01",
   // /api/journey runs in worker/index.js (visitor journey to Slack); everything else is static
   "main": "worker/index.js",
+  // every minute: emails before the Discovery call (worker/booking-emails.js)
+  "triggers": { "crons": ["* * * * *"] },
+  // "on" sends the emails; anything else keeps them off
+  "vars": { "BOOKING_EMAILS": "off" },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
