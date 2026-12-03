@@ -9,7 +9,7 @@ import '../styles/page.css';
 // Contact page, 2 steps (cohort W5 L5, approved by Adam 2026-12-03). Texts: brain/marketing/website/pages/contact.md
 // Step 1 is sent the moment they press Next ("step 1 only" lead). Step 2 fires generate_lead.
 // Budget floor: under $6,000 is offered the $1,499 concept instead of a call (Adam, 2026-12-03).
-// Both steps go to /api/journey: a Slack card, and Attio once its webhook is set (worker/index.js).
+// Both steps go to /api/journey: a Slack card, and Attio once ATTIO_LEAD_TOKEN is set (worker/index.js).
 const title = "Contact Unroot Design: tell us about your project";
 const description = "Tell us about your website project in 2 short steps. We reply within 1 working day.";
 const q = quotes('adrian', 'rokas', 'tasnia').filter((x) => ['adrian', 'rokas', 'tasnia'].includes(x.avatar || ''));

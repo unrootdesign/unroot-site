@@ -3,7 +3,7 @@
    Everything else: the static files from dist/ (env.ASSETS).
    Secrets (Cloudflare › Workers › unroot-site › Settings › Variables and Secrets, type Secret, never in the repo):
    SLACK_VISITORS_WEBHOOK (Slack incoming webhook for #website-visitors), CAL_API_KEY (Cal.com API key, read bookings), RESEND_API_KEY (Resend, sends the emails before the call),
-   ATTIO_LEAD_WEBHOOK (optional: Attio workflow webhook for contact form leads). */
+   ATTIO_LEAD_TOKEN (optional: Attio API token, writes contact form leads). */
 
 import { bookingEmails } from './booking-emails.js';
 
@@ -91,15 +91,63 @@ function cleanLead(f) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(o.email)) o.email = '';
   return o;
 }
-// Attio: a workflow with a "Webhook received" trigger (Attio › Workflows "Contact form (website)").
-// Its address goes in the Cloudflare secret ATTIO_LEAD_WEBHOOK; until then leads reach Slack only.
-// Step 1 creates or updates the person and company (source Website, "step 1 only"); step 2 adds the deal.
+// Attio, through its REST API (token in the Cloudflare secret ATTIO_LEAD_TOKEN, scopes: record_permission
+// read-write, object_configuration read, note read-write, user_management read). Until it is set, leads reach Slack only.
+// Step 1: company (by domain) and person (by email), linked, with a note "Contact form, step 1 only".
+// Step 2: a deal "<website>: contact form", stage Lead, source Website, owner Adam, with the answers in the
+// booking fields. If they then book, the "Call booked (Cal.com)" workflow finds this open deal by email and moves it.
+const ATTIO = 'https://api.attio.com/v2';
+const domainOf = (w) => { try { return new URL(/^https?:\/\//i.test(w) ? w : 'https://' + w).hostname.replace(/^www\./, '').toLowerCase(); } catch { return ''; } };
+async function attio(env, method, path, body) {
+  const r = await fetch(ATTIO + path, {
+    method, headers: { Authorization: `Bearer ${env.ATTIO_LEAD_TOKEN}`, 'Content-Type': 'application/json' },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(`attio ${method} ${path.split('?')[0]} ${r.status} ${JSON.stringify(j).slice(0, 300)}`);
+  return j.data;
+}
 async function toAttio(f, kind, env, test) {
-  if (!env.ATTIO_LEAD_WEBHOOK) return;
-  await fetch(env.ATTIO_LEAD_WEBHOOK, {
-    method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ step: kind === 'lead1' ? 1 : 2, test: !!test, source: 'Website', ...f }),
-  }).then((r) => { if (!r.ok) console.log('lead: attio', r.status); }).catch((e) => console.log('lead: attio', String(e)));
+  if (!env.ATTIO_LEAD_TOKEN) return;
+  try {
+    const domain = domainOf(f.website);
+    const company = domain ? await attio(env, 'PUT', '/objects/companies/records?matching_attribute=domains', {
+      data: { values: { domains: [{ domain }], ...(f.company ? { name: f.company } : {}) } },
+    }) : null;
+    const companyId = company?.id?.record_id;
+    const parts = f.name.split(/\s+/);
+    const person = await attio(env, 'PUT', '/objects/people/records?matching_attribute=email_addresses', {
+      data: { values: {
+        email_addresses: [f.email],
+        ...(f.name ? { name: [{ first_name: parts[0] || '', last_name: parts.slice(1).join(' '), full_name: f.name }] } : {}),
+        ...(companyId ? { company: [{ target_object: 'companies', target_record_id: companyId }] } : {}),
+      } },
+    });
+    const personId = person?.id?.record_id;
+    const day = new Date().toISOString().slice(0, 10);
+    if (kind === 'lead1') {
+      await attio(env, 'POST', '/notes', { data: {
+        parent_object: 'people', parent_record_id: personId, format: 'plaintext',
+        title: `Contact form, step 1 only (${day})${test ? ' TEST' : ''}`,
+        content: `Filled step 1 of unroot.design/contact: ${f.name}, ${f.email}, ${f.company}, ${f.website}. Step 2 adds a deal if they send it.`,
+      } });
+      return;
+    }
+    await attio(env, 'POST', '/objects/deals/records', { data: { values: {
+      name: `${test ? 'TEST ' : ''}${domain || f.company || f.email}: contact form`,
+      stage: 'Lead',
+      owner: env.ATTIO_OWNER || 'adam@unroot.design',
+      source: 'Website',
+      associated_people: [{ target_object: 'people', target_record_id: personId }],
+      ...(companyId ? { associated_company: [{ target_object: 'companies', target_record_id: companyId }] } : {}),
+      booking_website: f.website,
+      booking_services: f.need,
+      booking_budget: f.budget,
+      booking_timeline: f.start,
+      booking_heard_from: f.heard,
+      ...(f.building ? { booking_brief: f.building } : {}),
+    } } });
+  } catch (e) { console.log('lead:', String(e)); }
 }
 
 /* ---------- the card ---------- */
