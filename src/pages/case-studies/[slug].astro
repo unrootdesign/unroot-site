@@ -15,7 +15,7 @@ const d = item.data;
 // секция «The project» показывается, только если в кейсе есть текст
 const hasBody = !!(item.body && item.body.replace(/<!--[\s\S]*?-->/g, '').trim());
 const others = (await getCollection('case-studies'))
-  .filter(i => i.data.slug !== d.slug)
+  .filter(i => i.data.slug !== d.slug && !i.data.noindex)
   .sort((a, b) => a.data.order - b.data.order);
 const host = d.liveUrl ? d.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '') : '';
 const label = (t: string) => t.replace(/-/g, ' ');
