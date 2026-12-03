@@ -97,4 +97,20 @@ From Oct 7, 2025 ([the Kickstarter page](https://www.kickstarter.com/projects/am
 
 Since then: a product page for the launch weekend, its redesign, a podcast landing page and Amazon A+ Content. We still work together.
 
+## Since then: Amazon A+ Content
+
+Two years after we started, Adrian came back for Dreamie's Amazon page. We designed 7 A+ modules, desktop and phone, on Amazon's fixed image sizes, from his product photos. Live on the listing since November 2026.
+
+<img src="/cms/dreamie-aplus-01-all-in-one.webp" alt="Amazon A+ module: an all-in-one bedside companion" width="1464" height="600" loading="lazy" />
+
+<img src="/cms/dreamie-aplus-02-podcasts.webp" alt="Amazon A+ module: podcasts and sleep sounds" width="1464" height="600" loading="lazy" />
+
+<img src="/cms/dreamie-aplus-03-sleep-routine.webp" alt="Amazon A+ module: a complete sleep routine" width="1464" height="600" loading="lazy" />
+
+<img src="/cms/dreamie-aplus-04-sounds.webp" alt="Amazon A+ module: sleep sounds" width="1464" height="600" loading="lazy" />
+
+<img src="/cms/dreamie-aplus-05-bedside-light.webp" alt="Amazon A+ module: the bedside light" width="1464" height="600" loading="lazy" />
+
+*5 of the 7 modules. Product photos: Ambient*
+
 Launching a product people haven't seen yet? [Book a call](/call). Next case study: [Trustyfy](/case-studies/trustyfy).
