@@ -98,7 +98,7 @@ const cols = (n: number) => `--n:${n >= 4 ? (n % 3 === 0 ? 3 : n === 4 ? 4 : 3) 
         </div>
       </div>
       {p.media && <div class="pg-media"><video src={`${M}v-${p.media}.mp4`} poster={`${M}v-${p.media}.jpg`} autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video></div>}
-      {!p.media && p.image && <div class="pg-media"><img src={p.image.src} alt={p.image.alt} loading="eager" decoding="async" /></div>}
+      {!p.media && p.image && <div class="pg-media pg-media--img"><img src={p.image.src} alt={p.image.alt} loading="eager" decoding="async" /></div>}
     </div>
   </section>
 

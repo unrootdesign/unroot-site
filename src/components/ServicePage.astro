@@ -85,7 +85,7 @@ const itemD = (i: Item) => typeof i === 'string' ? '' : (i.d ?? '');
           </div>
         </div>
         {s.video ? <div class="pg-media"><video src={`/home/v-${s.video}.mp4`} poster={`/home/v-${s.video}.jpg`} autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
-          : s.image && <div class="pg-media"><img src={s.image.src} alt={s.image.alt ?? ''} loading="lazy" decoding="async" /></div>}
+          : s.image && <div class="pg-media pg-media--img"><img src={s.image.src} alt={s.image.alt ?? ''} loading="lazy" decoding="async" /></div>}
       </div>
     </section>
   ))}

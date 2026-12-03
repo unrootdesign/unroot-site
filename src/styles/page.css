@@ -137,3 +137,7 @@
 /* ── логотипы клиентов с цифрой, как на главной ── */
 .pg-logos { margin: 0 0 clamp(32px, 4vw, 48px) !important; }
 .pg-nums { margin: 0 !important; }
+
+/* картинки показываем целиком, в их собственных пропорциях; обрезаем только видео (Adam, 2026-12-03) */
+.pg-media--img { aspect-ratio: auto; background: none; }
+.pg-media--img img { height: auto; object-fit: contain; }
