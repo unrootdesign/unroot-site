@@ -1,40 +1,85 @@
 ---
 import Base from '../layouts/Base.astro';
+import MiniBar from '../components/MiniBar.astro';
+import Quotes from '../components/Quotes.astro';
 import Tri from '../components/Tri.astro';
+import { home } from '../data/home';
+import { quote } from '../data/quotes';
 import { BUY_CONCEPT } from '../data/links';
+import '../styles/x.css';
+import '../styles/page.css';
 
-// title дословно из Webflow, description в Webflow не было
-const title = "Book a Call | Unroot Design";
-const description = "Book a 30 minute call with Unroot Design to talk about your website, brand or product design project.";
+// Intro page (cohort W5 L5, Adam 2026-12-03: keep /call, no menu). The link for bios, posts and emails.
+// Calendar on our own site, so every booking goes to /thank-you and is counted. Texts: brain/marketing/website/pages/call.md
+const title = "Book a 30-minute intro call | Unroot Design";
+const description = "Book a 30-minute intro call with Adam, the founder of Unroot Design. Tell us what you're launching and leave with a clear next step.";
+const M = '/home/';
+const cards = [
+  { t: 'How long', d: '30 minutes on a video call. You talk, we ask.' },
+  { t: 'Who', d: 'Adam, the founder. He is on every call and reviews all the work.' },
+  { t: 'What you leave with', d: 'A next step with 2 dates: when you get the written plan, with 2 price options, and when we go through it. If it helps, a short free Loom on your homepage after the call.' },
+];
 ---
-<Base title={title} description={description} ogImage="/images/og-call.jpg">
-  <header class="phead call">
-    <div class="wrap">
-      <p class="tag"><i></i>Book a call</p>
-      <h1 class="h1">Let&rsquo;s talk about <span class="acc">your project</span></h1>
-      <p class="lede">Pick a time for a 30 minute call. Tell us what you are building and where the website should go next.</p>
-      <div class="call__cal" id="my-cal-inline" aria-label="Booking calendar"></div>
-      <div class="call__cta">
-        <h2 class="call__q">Not ready for a call? <span class="acc">Get a concept first.</span></h2>
-        <a class="btn btn--main" href={BUY_CONCEPT}><span>Get a concept, $1,499</span><Tri /></a>
+<Base title={title} description={description} ogImage="/images/og-call.jpg" bodyClass="x pg" bare>
+  <MiniBar />
+  <section class="pg-hero">
+    <div class="pg-hero__in pg-hero__in--solo">
+      <div>
+        <p class="tag"><i></i>Intro call</p>
+        <h1 class="pg-h1">Book a 30&#8209;minute <span>intro call</span></h1>
+        <p class="pg-lede">Tell us what you're launching. You'll leave with a clear next step.</p>
       </div>
     </div>
-  </header>
+  </section>
+
+  <section class="pg-sec ic">
+    <div class="pg-w">
+      <div class="ic__cal" id="my-cal-inline" aria-label="Booking calendar"></div>
+      <ul class="pg-cards ic__cards" style="--n:3">
+        {cards.map((c) => <li class="pg-card"><h2 class="pg-card__t">{c.t}</h2><p class="pg-card__d">{c.d}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="pg-sec">
+    <div class="pg-w">
+      <p class="tag"><i></i>Clients</p>
+      <ul class="xproof__l pg-logos">{home.proof.map((c) => <li><img src={`${M}logos/${c.logo}.png`} alt={c.name} style={`height:${c.h}px`} loading="lazy" /><span><b>{c.name}</b>{c.fact}</span></li>)}</ul>
+      <Quotes items={quote('rokas')} />
+    </div>
+  </section>
+
+  <section class="pg-sec ic__end">
+    <div class="pg-w">
+      <ul class="pg-links">
+        <li><a href="/contact" data-track="call_to_contact">Prefer to write? Use the contact form <Tri /></a></li>
+        <li><a href={BUY_CONCEPT} data-track="call_to_concept">Not ready for a call? Get a concept, $1,499 <Tri /></a></li>
+      </ul>
+    </div>
+  </section>
 </Base>
 
 <style>
-  /* календарь сразу под заголовком, под ним простой белый блок про концепт на всю ширину */
-  .call__cal { margin-top: 36px; min-height: 640px; border: 1px solid var(--line); background: var(--white); overflow: auto; }
-  .call__cta { margin-top: 16px; padding: clamp(22px, 3vw, 32px); border: 1px solid var(--line); background: var(--white);
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 24px; }
-  .call__q { font-size: clamp(1.3rem, 2vw, 1.6rem); font-weight: 500; letter-spacing: -.035em; line-height: 1.15; }
+  .pg-h1 span { color: var(--ink-4); }
+  .ic { padding-top: clamp(32px, 4vw, 48px); }
+  .ic__cal { min-height: 640px; border: 1px solid var(--line); background: var(--white); overflow: auto; }
+  .ic__cards { margin-top: var(--pg-gap); }
+  .ic__end { padding-bottom: var(--pg-sec); }
+  @media (max-width: 900px) { .ic__cards { --n: 1 !important; } }
 </style>
 
 <script is:inline>
-  /* Cal.com, как на текущем сайте: unrootdesign/30min */
+  /* Cal.com: unrootdesign/30min */
   (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
   Cal("init", "30min", { origin: "https://cal.com" });
-  Cal.ns["30min"]("inline", { elementOrSelector: "#my-cal-inline", config: { layout: "month_view", theme: "light" }, calLink: "unrootdesign/30min" });
+  /* name, email and website from the contact form fill the booking form (kept in this tab only, never in the address) */
+  var pre = {};
+  try { pre = JSON.parse(sessionStorage.getItem('ur_lead') || '{}') || {}; } catch (e) {}
+  var cfg = { layout: "month_view", theme: "light" };
+  if (pre.name) cfg.name = pre.name;
+  if (pre.email) cfg.email = pre.email;
+  if (pre.website) cfg.Website = pre.website;
+  Cal.ns["30min"]("inline", { elementOrSelector: "#my-cal-inline", config: cfg, calLink: "unrootdesign/30min" });
   /* after a booking: go to our own thank-you page, which counts it once (booking_success) */
   (function () {
     var done = false;
@@ -42,7 +87,6 @@ const description = "Book a 30 minute call with Unroot Design to talk about your
       if (done) return; done = true;
       var d = (e && e.detail && e.detail.data) || {};
       var uid = d.uid || (d.booking && d.booking.uid) || '';
-      /* the visit goes to our Slack with the booking id; the server reads name and email from Cal.com */
       if (window.urSendJourney) window.urSendJourney('booking', { uid: uid });
       location.href = '/thank-you' + (uid ? '?uid=' + encodeURIComponent(uid) : '');
     }

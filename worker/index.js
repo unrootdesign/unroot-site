@@ -1,8 +1,9 @@
 /* Cloudflare Worker in front of the static site.
-   /api/journey: one Slack card per booking or careers application, with the visit on it.
+   /api/journey: one Slack card per booking, contact form step or careers application, with the visit on it.
    Everything else: the static files from dist/ (env.ASSETS).
    Secrets (Cloudflare › Workers › unroot-site › Settings › Variables and Secrets, type Secret, never in the repo):
-   SLACK_VISITORS_WEBHOOK (Slack incoming webhook for #website-visitors), CAL_API_KEY (Cal.com API key, read bookings), RESEND_API_KEY (Resend, sends the emails before the call). */
+   SLACK_VISITORS_WEBHOOK (Slack incoming webhook for #website-visitors), CAL_API_KEY (Cal.com API key, read bookings), RESEND_API_KEY (Resend, sends the emails before the call),
+   ATTIO_LEAD_WEBHOOK (optional: Attio workflow webhook for contact form leads). */
 
 import { bookingEmails } from './booking-emails.js';
 
@@ -82,6 +83,25 @@ async function booking(uid, env) {
   return null;
 }
 
+/* ---------- contact form leads ---------- */
+function cleanLead(f) {
+  f = f && typeof f === 'object' ? f : {};
+  const o = {};
+  for (const k of ['id', 'name', 'email', 'company', 'website', 'need', 'budget', 'start', 'building', 'heard']) o[k] = s(f[k], k === 'building' ? 200 : 160);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(o.email)) o.email = '';
+  return o;
+}
+// Attio: a workflow with a "Webhook received" trigger (Attio › Workflows "Contact form (website)").
+// Its address goes in the Cloudflare secret ATTIO_LEAD_WEBHOOK; until then leads reach Slack only.
+// Step 1 creates or updates the person and company (source Website, "step 1 only"); step 2 adds the deal.
+async function toAttio(f, kind, env, test) {
+  if (!env.ATTIO_LEAD_WEBHOOK) return;
+  await fetch(env.ATTIO_LEAD_WEBHOOK, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ step: kind === 'lead1' ? 1 : 2, test: !!test, source: 'Website', ...f }),
+  }).then((r) => { if (!r.ok) console.log('lead: attio', r.status); }).catch((e) => console.log('lead: attio', String(e)));
+}
+
 /* ---------- the card ---------- */
 const pageName = (p) => {
   if (p === '/' || p.startsWith('/#') || p.startsWith('/?')) return 'Home';
@@ -109,6 +129,22 @@ async function post(data, env, place, preview) {
     const ans = [services && `Services: ${esc(services)}`, f.project_timeline && `Timeline: ${esc(f.project_timeline)}`, f['target-revenue'] && `Budget: ${esc(f['target-revenue'])}`, f['hear-about-unroot'] && `Heard via: ${esc(f['hear-about-unroot'])}`].filter(Boolean);
     if (ans.length) lines.push(ans.join(' · '));
     if (f.Brief_info) lines.push(`Brief: ${esc(f.Brief_info).slice(0, 200)}`);
+  } else if (kind === 'lead1' || kind === 'lead2') {
+    // contact form (/contact): step 1 the moment they press Next, step 2 when they send
+    const f = cleanLead(data.form);
+    if (!f.email) return;
+    await toAttio(f, kind, env, preview || data.internal);
+    if (kind === 'lead1') {
+      lines.push(`*Contact form, step 1 only: ${esc(f.name || 'no name')}*${tag ? ` _(${tag})_` : ''}`);
+      lines.push([esc(f.email), f.company && `Company: ${esc(f.company)}`, f.website && `Website: ${esc(f.website)}`].filter(Boolean).join(' · '));
+      lines.push('_Step 2 not sent yet. If it comes, a second card follows._');
+      return send(env, lines); // the visit comes with step 2
+    }
+    lines.push(`*New lead from the contact form: ${esc(f.name || 'no name')}*${tag ? ` _(${tag})_` : ''}`);
+    lines.push([esc(f.email), f.company && `Company: ${esc(f.company)}`, f.website && `Website: ${esc(f.website)}`].filter(Boolean).join(' · '));
+    lines.push([f.need && `Needs: ${esc(f.need)}`, f.budget && `Budget: ${esc(f.budget)}`, f.start && `Start: ${esc(f.start)}`, f.heard && `Heard via: ${esc(f.heard)}`].filter(Boolean).join(' · '));
+    if (f.building) lines.push(`Building: ${esc(f.building)}`);
+    lines.push(f.budget === 'Under $6,000' ? '_Under the floor: the page offered the $1,499 concept instead of a call._' : '_Sent on to the calendar on /call._');
   } else if (kind === 'careers') {
     const f = data.form || {};
     lines.push(`*Careers application: ${esc(f.name || 'no name')}*${tag ? ` _(${tag})_` : ''}`);

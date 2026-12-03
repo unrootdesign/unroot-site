@@ -1,24 +1,72 @@
 ---
 import Base from '../layouts/Base.astro';
+import MiniBar from '../components/MiniBar.astro';
 import Tri from '../components/Tri.astro';
-/* Booking thank-you page. Cal.com sends people here after every booking (embed on /call, and the redirect
-   set on the event type). Noindex, not in the menu or the sitemap. Counts booking_success once per booking.
-   "Intake funnels" (cohort W5 Thursday) fills it with what to read before the call. */
+import { home } from '../data/home';
+import '../styles/x.css';
+import '../styles/page.css';
+/* Booking thank-you page. The /call embed sends people here after every booking. Noindex, not in the menu
+   or the sitemap, no menu. Counts booking_success once per booking.
+   Cohort W5 L5 (2026-12-03): answer their questions before the call. Texts: brain/marketing/website/pages/thank-you.md */
 const title = 'Your call is booked | Unroot Design';
 const description = 'Your call with Unroot Design is booked.';
+// The deck block stays hidden until the deck is designed (Adam, 2026-12-03; reminder 2026-12-17). Put the PDF link here.
+const DECK_URL = '';
+const M = '/home/';
+const W = Object.fromEntries(home.work.map((w) => [w.slug, w]));
+const work = [
+  { slug: 'trustyfy', html: '<b>Trustyfy</b>: website for a payments startup, crypto and fiat in one app.' },
+  { slug: 'dreamie', html: '<b>Ambient Dreamie</b>: brand, 3D and website for a sleep tech device.' },
+  { slug: 'epsilon', html: '<b>Epsilon Health</b>: website for a health startup, from concept to Webflow.' },
+];
 ---
-<Base title={title} description={description} noindex>
-  <header class="phead">
-    <div class="wrap">
-      <p class="tag"><i></i>Booked</p>
-      <h1 class="h1">Your call <span class="acc">is booked</span></h1>
-      <p class="lede">The calendar invite is in your email. Before the call, have a look at what we built for founders like you.</p>
-      <div class="ctas" style="margin-top: 32px;">
-        <a class="btn btn--main" href="/#work" data-track="thanks_work"><span>See our work</span><Tri /></a>
+<Base title={title} description={description} noindex bodyClass="x pg" bare>
+  <MiniBar />
+  <section class="pg-hero">
+    <div class="pg-hero__in pg-hero__in--solo">
+      <div>
+        <p class="tag"><i></i>Booked</p>
+        <h1 class="pg-h1">You're booked. <span>See you on the call.</span></h1>
+        <p class="pg-lede">The invite with the link is in your email. Need another time? Use the reschedule link in the invite.</p>
+        {DECK_URL && <div class="ctas" style="margin-top: 32px;"><a class="btn btn--main" href={DECK_URL} data-track="thanks_deck"><span>Download our deck (PDF)</span><Tri /></a></div>}
       </div>
     </div>
-  </header>
+  </section>
+
+  <section class="pg-sec">
+    <div class="pg-w">
+      <p class="tag"><i></i>Work</p>
+      <h2 class="pg-h2">Work like <span>yours</span></h2>
+      <div class="pg-body">
+        <div class="pg-work" style="--n:3">{work.map((it) => { const w = W[it.slug]; return (
+          <a class="xcard" href={`/case-studies/${w.cs}`} data-track={`thanks_case_${w.cs}`}>
+            <span class="xcard__img"><img src={`${M}w-${w.slug}-1.jpg`} alt={w.name} width="1600" height="900" loading="lazy" decoding="async" /></span>
+            <span class="xcard__d" set:html={it.html} />
+          </a>
+        ); })}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pg-sec ty__end">
+    <div class="pg-w">
+      <p class="tag"><i></i>While you wait</p>
+      <h2 class="pg-h2">Before <span>we talk</span></h2>
+      <div class="pg-body">
+        <ul class="pg-links">
+          <li><a href="/process" data-track="thanks_process">How a project goes <Tri /></a></li>
+          <li><a href="/pricing" data-track="thanks_pricing">Pricing <Tri /></a></li>
+          <li><a href="/about" data-track="thanks_about">Who we are <Tri /></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
 </Base>
+
+<style>
+  .pg-h1 span { color: var(--ink-4); }
+  .ty__end { padding-bottom: var(--pg-sec); }
+</style>
 
 <script>
   /* Count the booking once. A reload or a second visit with the same booking never counts again. */

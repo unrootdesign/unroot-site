@@ -1,0 +1,202 @@
+---
+import Base from '../layouts/Base.astro';
+import Tri from '../components/Tri.astro';
+import { quotes } from '../data/quotes';
+import { BUY_CONCEPT } from '../data/links';
+import '../styles/x.css';
+import '../styles/page.css';
+
+// Contact page, 2 steps (cohort W5 L5, approved by Adam 2026-12-03). Texts: brain/marketing/website/pages/contact.md
+// Step 1 is sent the moment they press Next ("step 1 only" lead). Step 2 fires generate_lead.
+// Budget floor: under $6,000 is offered the $1,499 concept instead of a call (Adam, 2026-12-03).
+// Both steps go to /api/journey: a Slack card, and Attio once its webhook is set (worker/index.js).
+const title = "Contact Unroot Design: tell us about your project";
+const description = "Tell us about your website project in 2 short steps. We reply within 1 working day.";
+const q = quotes('adrian', 'rokas', 'tasnia').filter((x) => ['adrian', 'rokas', 'tasnia'].includes(x.avatar || ''));
+const short: Record<string, string> = {
+  adrian: 'Adam and the Unroot team delivered a standout launch site for us.',
+  rokas: 'Super organized, clear timelines, and they just get it.',
+  tasnia: 'He is creative and very timely with responses.',
+};
+const needs = ['Homepage concept', 'Landing page', 'Full website', 'Monthly design or dev team', 'Not sure yet'];
+const budgets = ['Under $6,000', '$6,000–15,000', '$15,000–50,000', '$50,000+'];
+const starts = ['As soon as possible', 'This month', 'In 1–3 months', 'Just looking'];
+const heard = ['X', 'LinkedIn', 'Threads', 'Google', 'ChatGPT or another AI', 'A friend or client', 'Webflow Marketplace', 'An email from us', 'Other'];
+---
+<Base title={title} description={description} bodyClass="x pg">
+  <section class="pg-hero">
+    <div class="pg-hero__in pg-hero__in--solo">
+      <div>
+        <p class="tag"><i></i>Contact</p>
+        <h1 class="pg-h1">Tell us about <span>your project</span></h1>
+        <p class="pg-lede">2 short steps. We reply within 1 working day.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pg-sec ct">
+    <div class="pg-w ct__grid">
+      <div class="ct__box">
+        <form id="ct-form" novalidate>
+          <input type="text" name="company_url" class="ct__hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <fieldset class="ct__step" data-step="1">
+            <legend class="ct__n mono">Step 1 of 2 · About you</legend>
+            <label class="ct__f"><span>Name</span><input name="name" autocomplete="name" required maxlength="120" /></label>
+            <label class="ct__f"><span>Work email</span><input name="email" type="email" autocomplete="email" required maxlength="160" /></label>
+            <p class="ct__warn" id="ct-warn" hidden>A work email helps us look at your company before we reply.</p>
+            <label class="ct__f"><span>Company</span><input name="company" autocomplete="organization" required maxlength="120" /></label>
+            <label class="ct__f"><span>Website</span><input name="website" inputmode="url" placeholder="yourcompany.com" required maxlength="200" /></label>
+            <p class="ct__err" id="ct-err1" role="alert"></p>
+            <button type="button" class="btn btn--main" id="ct-next" data-track="contact_next"><span>Next</span><Tri /></button>
+          </fieldset>
+
+          <fieldset class="ct__step" data-step="2" hidden>
+            <legend class="ct__n mono">Step 2 of 2 · About the project</legend>
+            <div class="ct__g" role="radiogroup" aria-label="What do you need?"><p class="ct__l">What do you need?</p>
+              {needs.map((v) => <label class="ct__pill"><input type="radio" name="need" value={v} required /><span>{v}</span></label>)}</div>
+            <div class="ct__g" role="radiogroup" aria-label="Budget"><p class="ct__l">Budget</p>
+              {budgets.map((v) => <label class="ct__pill"><input type="radio" name="budget" value={v} required /><span>{v}</span></label>)}</div>
+            <div class="ct__g" role="radiogroup" aria-label="When do you want to start?"><p class="ct__l">When do you want to start?</p>
+              {starts.map((v) => <label class="ct__pill"><input type="radio" name="start" value={v} required /><span>{v}</span></label>)}</div>
+            <label class="ct__f"><span>What are you building? <em>(optional)</em></span><input name="building" maxlength="200" /></label>
+            <label class="ct__f"><span>How did you hear about us?</span>
+              <select name="heard" required><option value="">Choose one</option>{heard.map((v) => <option>{v}</option>)}</select></label>
+            <p class="ct__err" id="ct-err2" role="alert"></p>
+            <div class="ct__row">
+              <button type="submit" class="btn btn--main" data-track="contact_send"><span>Send</span><Tri /></button>
+              <button type="button" class="ct__back" id="ct-back">Back</button>
+            </div>
+          </fieldset>
+        </form>
+
+        <div class="ct__done" id="ct-floor" hidden>
+          <h2 class="pg-h2">Thanks, <span id="ct-first">there</span>.</h2>
+          <p class="pg-text-p">For projects under $6,000 we start with a homepage concept: the hero and 3–4 sections you can click through, in 7 days, for $1,499. It credits toward the full website if you go on within 60 days.</p>
+          <div class="ct__row"><a class="btn btn--main" href={BUY_CONCEPT} data-track="contact_floor_concept"><span>Get a concept, $1,499</span><Tri /></a></div>
+          <p class="ct__small">We have your message and reply within 1 working day.</p>
+        </div>
+      </div>
+
+      <aside class="ct__side">
+        <div>
+          <p class="tag"><i></i>Why teams pick us</p>
+          <ul class="ct__why">
+            <li>A homepage concept in 7 days.</li>
+            <li>Adam, the founder, is on every call and reviews every piece of work.</li>
+            <li>9 years, 100+ projects.</li>
+          </ul>
+        </div>
+        <ul class="ct__q">{q.map((x) => (
+          <li><p>&ldquo;{short[x.avatar || ''] || x.text}&rdquo;</p>
+            <footer>{x.avatar && <img src={`/home/av-${x.avatar}.jpg`} alt="" width="36" height="36" loading="lazy" />}<span><b>{x.name}</b>{x.role}</span></footer></li>
+        ))}</ul>
+        <p class="ct__reply">We reply within 1 working day. Prefer to talk? <a href="/call" data-track="contact_to_call">Book a 30-minute call</a>.</p>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .pg-h1 span { color: var(--ink-4); }
+  .ct { padding-top: clamp(32px, 4vw, 48px); padding-bottom: var(--pg-sec); }
+  .ct__grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+  @media (max-width: 900px) { .ct__grid { grid-template-columns: 1fr; } }
+  .ct__box { background: var(--bg); padding: clamp(24px, 3vw, 40px); }
+  .ct__step { border: 0; padding: 0; margin: 0; display: grid; gap: 18px; min-width: 0; }
+  .ct__step[hidden], #ct-form[hidden] { display: none; }
+  .ct__step > .btn { justify-self: start; }
+  .ct__n { font-size: .85rem; color: var(--violet-d); margin-bottom: 6px; padding: 0; }
+  .ct__f { display: grid; gap: 8px; }
+  .ct__f > span, .ct__l { font-size: .95rem; font-weight: 500; }
+  .ct__f em { font-style: normal; font-weight: 400; color: var(--ink-3, var(--ink-2)); }
+  .ct__f input, .ct__f select { font: inherit; font-size: 1rem; padding: 14px 16px; border: 1px solid var(--line); background: var(--white); color: var(--ink); border-radius: 0; width: 100%; }
+  .ct__f input:focus, .ct__f select:focus { outline: 2px solid var(--violet); outline-offset: -1px; }
+  .ct__g { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ct__l { width: 100%; margin-bottom: 2px; }
+  .ct__pill { position: relative; cursor: pointer; }
+  .ct__pill input { position: absolute; opacity: 0; inset: 0; }
+  .ct__pill span { display: inline-block; padding: 10px 14px; background: var(--white); border: 1px solid var(--line); font-size: .95rem; transition: background var(--t) var(--ease), color var(--t) var(--ease); }
+  .ct__pill input:checked + span { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .ct__pill input:focus-visible + span { outline: 2px solid var(--violet); outline-offset: 2px; }
+  .ct__hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
+  .ct__warn { font-size: .9rem; color: var(--ink-2); margin-top: -8px; }
+  .ct__err { font-size: .9rem; color: #b42318; min-height: 0; }
+  .ct__err:empty { display: none; }
+  .ct__row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 4px; }
+  .ct__back { font: inherit; background: none; border: 0; color: var(--ink-2); text-decoration: underline; cursor: pointer; padding: 8px 0; }
+  .ct__done { display: grid; gap: 18px; }
+  .ct__done[hidden] { display: none; }
+  .pg-text-p { font-size: var(--pg-lede); line-height: 1.5; }
+  .ct__small { font-size: .95rem; color: var(--ink-2); }
+  .ct__side { display: grid; gap: 32px; }
+  .ct__why { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .ct__why li { font-size: var(--pg-t); line-height: 1.4; padding-left: 22px; position: relative; }
+  .ct__why li::before { content: ""; position: absolute; left: 0; top: .62em; width: 8px; height: 8px; background: var(--violet); }
+  .ct__q { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--pg-gap); }
+  .ct__q li { background: var(--bg); padding: 22px 24px; display: grid; gap: 14px; }
+  .ct__q p { font-size: 1.05rem; line-height: 1.45; }
+  .ct__q footer { display: flex; align-items: center; gap: 12px; font-size: .9rem; }
+  .ct__q img { border-radius: 50%; }
+  .ct__q footer span { display: grid; color: var(--ink-2); }
+  .ct__q footer b { font-weight: 500; color: var(--ink); }
+  .ct__reply { font-size: 1rem; color: var(--ink-2); }
+  .ct__reply a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--violet); text-underline-offset: 4px; }
+</style>
+
+<script>
+  const form = document.getElementById('ct-form') as HTMLFormElement;
+  const s1 = form.querySelector('[data-step="1"]') as HTMLElement;
+  const s2 = form.querySelector('[data-step="2"]') as HTMLElement;
+  const err1 = document.getElementById('ct-err1')!;
+  const err2 = document.getElementById('ct-err2')!;
+  const warn = document.getElementById('ct-warn')!;
+  const W = window as any;
+  // one id per visit, so step 1 and step 2 land on the same lead
+  const id = (crypto as any).randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2);
+  const val = (n: string) => String((form.elements.namedItem(n) as any)?.value || '').trim();
+  const radio = (n: string) => (form.querySelector(`input[name="${n}"]:checked`) as HTMLInputElement | null)?.value || '';
+  const FREE = /@(gmail|googlemail|hotmail|outlook|live|yahoo|icloud|me|aol|proton|protonmail|gmx|mail|yandex)\./i;
+  const bot = () => val('company_url') !== '';
+
+  (form.elements.namedItem('email') as HTMLInputElement).addEventListener('blur', () => { warn.hidden = !FREE.test(val('email')); });
+
+  function step1() {
+    return { id, name: val('name'), email: val('email'), company: val('company'), website: val('website') };
+  }
+  document.getElementById('ct-next')!.addEventListener('click', () => {
+    const d = step1();
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email);
+    if (!d.name || !emailOk || !d.company || !d.website) {
+      err1.textContent = !emailOk && d.email ? 'Please check the email.' : 'Please fill in all 4 fields.';
+      return;
+    }
+    err1.textContent = '';
+    if (!bot()) {
+      W.urSendJourney?.('lead1', { form: d });
+      W.urTrack?.('contact_step1', { form: 'contact' });
+    }
+    try { sessionStorage.setItem('ur_lead', JSON.stringify({ name: d.name, email: d.email, website: d.website })); } catch {}
+    s1.hidden = true; s2.hidden = false;
+    (s2.querySelector('input') as HTMLInputElement)?.focus();
+  });
+  document.getElementById('ct-back')!.addEventListener('click', () => { s2.hidden = true; s1.hidden = false; });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = { ...step1(), need: radio('need'), budget: radio('budget'), start: radio('start'), building: val('building'), heard: val('heard') };
+    if (!d.need || !d.budget || !d.start || !d.heard) { err2.textContent = 'Please answer the 4 questions. Only "What are you building?" is optional.'; return; }
+    err2.textContent = '';
+    if (!bot()) {
+      W.urTrack?.('generate_lead', { form: 'contact', budget: d.budget, need: d.need });
+      W.urSendJourney?.('lead2', { form: d });
+    }
+    if (d.budget === 'Under $6,000') {
+      form.hidden = true;
+      document.getElementById('ct-first')!.textContent = d.name.split(/\s+/)[0] || 'there';
+      document.getElementById('ct-floor')!.hidden = false;
+      return;
+    }
+    // straight to the calendar, with name, email and website filled in
+    setTimeout(() => { location.href = '/call'; }, 150);
+  });
+</script>

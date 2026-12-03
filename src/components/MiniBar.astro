@@ -1,0 +1,11 @@
+---
+// Logo only, no menu: for /call and /thank-you (cohort W5 L5: nowhere to wander off to).
+import logo from './logo.svg?raw';
+const logoSvg = logo.replace('<svg ', '<svg class="logo" aria-hidden="true" ');
+---
+<header class="mbar"><a href="/" class="mbar__logo" aria-label="Unroot Design, home" set:html={logoSvg} /></header>
+<style>
+  .mbar { padding: 22px var(--gut); border-bottom: 1px solid var(--line); background: var(--white); }
+  .mbar__logo { display: inline-flex; color: var(--violet); }
+  .mbar__logo :global(.logo) { height: 17px; width: auto; display: block; }
+</style>
