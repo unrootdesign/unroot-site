@@ -1,0 +1,25 @@
+---
+/* Тихая карточка в боковой колонке статьи: логотипы клиентов и звонок. Не всплывает, просто едет рядом (cohort W5 L5). */
+import Tri from './Tri.astro';
+import { home } from '../data/home';
+import { CALL } from '../data/links';
+const logos = home.proof.slice(0, 3);
+---
+<div class="sc">
+  <p class="mono sc__k">Unroot Design</p>
+  <p class="sc__t">We design and build websites for AI and tech startups.</p>
+  <ul class="sc__logos">{logos.map((c) => <li><img src={`/home/logos/${c.logo}.png`} alt={c.name} style={`height:${Math.round(c.h * 0.7)}px`} loading="lazy" /></li>)}</ul>
+  <a class="btn btn--main sc__btn" href={CALL} data-track="article_side_call"><span>Book an intro call</span><Tri /></a>
+  <p class="sc__s">30 minutes with Adam, the founder.</p>
+</div>
+
+<style>
+  .sc { margin-top: 36px; padding: 20px; background: var(--bg); display: grid; gap: 14px; }
+  .sc__k { color: var(--ink-3); font-size: .8rem; }
+  .sc__t { font-size: .95rem; line-height: 1.4; }
+  .sc__logos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+  .sc__logos img { display: block; width: auto; max-width: 90px; opacity: .75; filter: grayscale(1); }
+  .sc__btn { justify-self: start; }
+  .sc__s { font-size: .85rem; color: var(--ink-2); }
+  @media (max-width: 960px) { .sc { display: none; } }
+</style>

@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Tri from '../../components/Tri.astro';
+import NextSteps from '../../components/NextSteps.astro';
 
 export async function getStaticPaths() {
   const items = await getCollection('case-studies');
@@ -81,6 +82,8 @@ const THUMB: Record<string, string> = { dreamie: '/home/w-dreamie-1.jpg', switch
       </div>
     </section>
   )}
+
+  <NextSteps where="case" title={'Building something <span class="acc">like this?</span>'} />
 
   <section class="sec">
     <div class="wrap">

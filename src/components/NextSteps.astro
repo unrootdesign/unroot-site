@@ -1,0 +1,40 @@
+---
+/* 3 следующих шага в конце статей и кейсов, от маленького к большому (cohort W5 L5, Adam 2026-12-03).
+   Тексты: brain/marketing/website/flow.md, «Article and case study CTAs» */
+import Tri from './Tri.astro';
+import { BUY_CONCEPT, CALL } from '../data/links';
+export interface Props { title?: string; where: 'article' | 'case' }
+const { title = 'Planning a new <span class="acc">website?</span>', where } = Astro.props;
+const steps = [
+  { k: '2 minutes', t: 'Tell us about your project', d: 'A short form. We reply within 1 working day.', href: '/contact', go: 'Contact form', track: 'contact' },
+  { k: '30 minutes', t: 'Book an intro call', d: 'Talk to Adam, the founder. You leave with a clear next step.', href: CALL, go: 'Book a call', track: 'call' },
+  { k: '7 days', t: 'Get a homepage concept', d: 'Your hero and 3–4 sections you can click through, for $1,499.', href: BUY_CONCEPT, go: 'Get a concept', track: 'concept' },
+];
+---
+<section class="sec ns">
+  <div class="wrap">
+    <p class="tag"><i></i>Next steps</p>
+    <h2 class="h2" set:html={title} />
+    <ul class="ns__l">
+      {steps.map((s) => (
+        <li><a href={s.href} data-track={`${where}_next_${s.track}`}>
+          <p class="mono ns__k">{s.k}</p>
+          <h3 class="ns__t">{s.t}</h3>
+          <p class="ns__d">{s.d}</p>
+          <span class="link ns__go">{s.go} <Tri /></span>
+        </a></li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .ns__l { list-style: none; margin: clamp(32px, 4vw, 48px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 900px) { .ns__l { grid-template-columns: 1fr; } }
+  .ns__l a { display: grid; gap: 10px; align-content: start; height: 100%; padding: clamp(22px, 2.4vw, 32px); background: var(--white, #fff); border: 1px solid var(--line); color: var(--ink); transition: border-color var(--t) var(--ease); }
+  .ns__l a:hover { border-color: var(--violet); }
+  .ns__k { color: var(--violet-d); font-size: .82rem; }
+  .ns__t { font-size: 1.3rem; font-weight: 500; line-height: 1.2; }
+  .ns__d { color: var(--ink-2); line-height: 1.45; }
+  .ns__go { margin-top: 6px; }
+</style>
