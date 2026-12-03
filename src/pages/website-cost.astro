@@ -1,0 +1,211 @@
+---
+import Base from '../layouts/Base.astro';
+import Tri from '../components/Tri.astro';
+import { BUY_CONCEPT, CALL } from '../data/links';
+import '../styles/x.css';
+import '../styles/page.css';
+// Website cost calculator (free tool, cohort W5 L5, Adam 2026-12-03). Only public prices and timings from /pricing
+// (brain/marketing/website/pages/pricing.md, "Public prices"). + Motion stays "priced on the call".
+// "Send me this estimate" goes to /api/journey as kind "calc": a Slack card and an Attio person, company and note, no deal.
+// Texts: brain/marketing/website/pages/website-cost.md
+const title = 'Website cost calculator for startups | Unroot Design';
+const description = 'How much does a startup website cost? Answer 3 questions and see the price and timeline: landing page from $6,000, full website from $10,000, homepage concept $1,499.';
+const faq = [
+  { q: 'How much does a startup website cost?', a: 'With us, a landing page starts at $6,000 and a full website of 5–10 pages at $10,000. The final price depends on your pages, motion and your date. We send it in writing after a 30-minute call.' },
+  { q: 'Why is it a range and not one number?', a: 'The same "5 pages" can be simple or full of product motion. We give you a fixed price once we have seen your product, before any work starts.' },
+  { q: 'What is included?', a: 'Copy, design and build, 2 rounds of changes and a handover call. A full website also gets a CMS and 14 days of bug fixes. You pay 50% to start, 40% when the design is approved and 10% at launch.' },
+  { q: 'Can I start smaller?', a: 'Yes. The homepage concept takes 7 days and costs $1,499. If you go on to the full website within 60 days, the $1,499 goes toward it.' },
+];
+const schema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
+const needs = [
+  ['lp', 'A landing page', '1 page'],
+  ['site', 'A full website', '5–10 pages'],
+  ['big', 'A bigger website', '10+ pages'],
+  ['team', 'Ongoing design or development', 'every month'],
+  ['unsure', 'Not sure yet', ''],
+];
+const teams = [['design', 'Design'], ['dev', 'Development'], ['both', 'Design + Development']];
+const whens = [['soon', 'In under a month'], ['mid', 'In 1–2 months'], ['later', 'Later, or no date yet']];
+---
+<Base title={title} description={description} bodyClass="x pg" schema={schema}>
+  <section class="pg-hero">
+    <div class="pg-hero__in pg-hero__in--solo">
+      <div>
+        <p class="tag"><i></i>Free tool</p>
+        <h1 class="pg-h1">Website cost <span>calculator</span></h1>
+        <p class="pg-lede">How much does a startup website cost? Answer 3 questions and see the price and the timeline. Real prices, the same as on our pricing page.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pg-sec wc">
+    <div class="pg-w wc__grid">
+      <form class="wc__box" id="wc-form" onsubmit="return false">
+        <div class="wc__g" role="radiogroup" aria-label="What do you need?">
+          <p class="wc__l"><b class="mono">1</b> What do you need?</p>
+          {needs.map(([v, t, d]) => <label class="wc__pill"><input type="radio" name="need" value={v} /><span>{t}{d && <em> · {d}</em>}</span></label>)}
+        </div>
+        <div class="wc__g" role="radiogroup" aria-label="Which team?" id="wc-team" hidden>
+          <p class="wc__l"><b class="mono">2</b> Which team?</p>
+          {teams.map(([v, t]) => <label class="wc__pill"><input type="radio" name="team" value={v} /><span>{t}</span></label>)}
+        </div>
+        <div class="wc__g" role="radiogroup" aria-label="Motion or 3D?" id="wc-motion">
+          <p class="wc__l"><b class="mono">2</b> Should the site show your product with motion or 3D?</p>
+          <label class="wc__pill"><input type="radio" name="motion" value="no" /><span>No, clean and simple</span></label>
+          <label class="wc__pill"><input type="radio" name="motion" value="yes" /><span>Yes, show it moving</span></label>
+        </div>
+        <div class="wc__g" role="radiogroup" aria-label="When do you need it live?">
+          <p class="wc__l"><b class="mono">3</b> When do you need it live?</p>
+          {whens.map(([v, t]) => <label class="wc__pill"><input type="radio" name="when" value={v} /><span>{t}</span></label>)}
+        </div>
+      </form>
+
+      <aside class="wc__res" id="wc-res" aria-live="polite">
+        <p class="mono wc__k">Your estimate</p>
+        <div id="wc-empty"><p class="wc__hint">Pick your answers on the left. The estimate shows up here.</p></div>
+        <div id="wc-out" hidden>
+          <p class="wc__name" id="wc-name"></p>
+          <p class="wc__price" id="wc-price"></p>
+          <p class="wc__time" id="wc-time"></p>
+          <ul class="wc__list" id="wc-list"></ul>
+          <p class="wc__note" id="wc-note"></p>
+          <div class="wc__ctas">
+            <a class="btn btn--main" href={CALL} data-track="calc_call"><span>Book a 30-minute call</span><Tri /></a>
+            <a class="link" href={BUY_CONCEPT} data-track="calc_concept">Or start with a concept, $1,499 <Tri /></a>
+          </div>
+          <div class="wc__send">
+            <p class="wc__st">Want it in writing for your team?</p>
+            <form id="wc-send" novalidate>
+              <input type="text" name="company_url" class="wc__hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              <label><span>Name</span><input name="name" autocomplete="name" required maxlength="120" /></label>
+              <label><span>Work email</span><input name="email" type="email" autocomplete="email" required maxlength="160" /></label>
+              <label><span>Website</span><input name="website" inputmode="url" placeholder="yourcompany.com" maxlength="200" /></label>
+              <p class="wc__err" id="wc-err" role="alert"></p>
+              <button type="submit" class="btn btn--line" data-track="calc_send"><span>Send me this estimate</span><Tri /></button>
+            </form>
+            <p class="wc__ok" id="wc-ok" hidden>Thanks. Adam will email you the estimate within 1 working day.</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="pg-sec">
+    <div class="pg-w">
+      <p class="tag"><i></i>FAQ</p>
+      <h2 class="pg-h2">Website cost <span>questions</span></h2>
+      <div class="wc__faq">{faq.map((f) => <details class="fq"><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+      <p class="wc__more">Every price and what's in it: <a class="link" href="/pricing">Pricing <Tri /></a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .pg-h1 span { color: var(--ink-4); }
+  .wc { padding-top: clamp(32px, 4vw, 48px); }
+  .wc__grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: start; }
+  @media (max-width: 900px) { .wc__grid { grid-template-columns: 1fr; } }
+  .wc__box { background: var(--bg); padding: clamp(24px, 3vw, 40px); display: grid; gap: 28px; }
+  .wc__g { display: flex; flex-wrap: wrap; gap: 8px; }
+  .wc__g[hidden], #wc-out[hidden], #wc-empty[hidden], .wc__ok[hidden], #wc-send[hidden] { display: none; }
+  .wc__l { width: 100%; font-weight: 500; margin-bottom: 4px; display: flex; gap: 10px; align-items: baseline; }
+  .wc__l b { color: var(--violet-d); font-weight: 400; font-size: .85rem; }
+  .wc__pill { position: relative; cursor: pointer; }
+  .wc__pill input { position: absolute; opacity: 0; inset: 0; }
+  .wc__pill span { display: inline-block; padding: 10px 14px; background: var(--white, #fff); border: 1px solid var(--line); font-size: .95rem; }
+  .wc__pill em { font-style: normal; color: var(--ink-3, var(--ink-2)); }
+  .wc__pill input:checked + span { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .wc__pill input:checked + span em { color: rgba(255,255,255,.7); }
+  .wc__pill input:focus-visible + span { outline: 2px solid var(--violet); outline-offset: 2px; }
+  .wc__res { position: sticky; top: calc(var(--bar, 64px) + 24px); border: 1px solid var(--line); padding: clamp(24px, 3vw, 36px); display: grid; gap: 14px; background: var(--white, #fff); }
+  @media (max-width: 900px) { .wc__res { position: static; } }
+  .wc__k { color: var(--ink-3, var(--ink-2)); font-size: .85rem; }
+  .wc__hint { color: var(--ink-2); }
+  #wc-out { display: grid; gap: 12px; }
+  .wc__name { font-size: 1.15rem; font-weight: 500; }
+  .wc__price { font-size: clamp(2rem, 3.4vw, 2.8rem); line-height: 1.05; letter-spacing: -.02em; }
+  .wc__time { color: var(--violet-d); }
+  .wc__list { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 6px; }
+  .wc__list li { padding-left: 18px; position: relative; color: var(--ink-2); line-height: 1.4; }
+  .wc__list li::before { content: ""; position: absolute; left: 0; top: .55em; width: 7px; height: 7px; background: var(--violet); }
+  .wc__note { font-size: .95rem; color: var(--ink-2); }
+  .wc__note:empty { display: none; }
+  .wc__ctas { display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: center; margin-top: 6px; }
+  .wc__send { border-top: 1px solid var(--line); padding-top: 18px; margin-top: 6px; display: grid; gap: 12px; }
+  .wc__st { font-weight: 500; }
+  #wc-send { display: grid; gap: 10px; }
+  #wc-send label { display: grid; gap: 6px; font-size: .9rem; }
+  #wc-send input { font: inherit; font-size: 1rem; padding: 12px 14px; border: 1px solid var(--line); background: var(--white, #fff); border-radius: 0; width: 100%; }
+  #wc-send .btn { justify-self: start; }
+  .wc__hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
+  .wc__err { font-size: .9rem; color: #b42318; }
+  .wc__err:empty { display: none; }
+  .wc__ok { color: var(--ink); }
+  .wc__faq { margin-top: clamp(24px, 3vw, 36px); max-width: 52rem; }
+  .wc__more { margin-top: 24px; }
+</style>
+
+<script>
+  const W = window as any;
+  const form = document.getElementById('wc-form') as HTMLFormElement;
+  const $ = (id: string) => document.getElementById(id)!;
+  const pick = (n: string) => (form.querySelector(`input[name="${n}"]:checked`) as HTMLInputElement | null)?.value || '';
+  // Public prices and timings only (/pricing). Nothing here is a discount or a promise beyond the pricing page.
+  const P: Record<string, { name: string; price: string; time: string; list: string[]; weeks?: number }> = {
+    lp: { name: 'Landing page', price: 'from $6,000', time: 'Live in 2–3 weeks', weeks: 3,
+      list: ['1 long page, about 10 sections', 'Copy, design and build', '2 rounds of changes, a handover call and all files'] },
+    site: { name: 'Full website', price: 'from $10,000', time: 'Live in 4–6 weeks', weeks: 6,
+      list: ['5–10 pages: copy, design and build for every page', 'CMS for blog, updates or case studies', '2 rounds of changes, a handover call, 14 days of bug fixes'] },
+    big: { name: 'Full website, 10+ pages', price: 'from $10,000', time: 'Timeline set on the call',
+      list: ['Starts from the full website', 'More pages add to the price', 'We send the fixed number after a 30-minute call'] },
+    unsure: { name: 'Homepage concept', price: '$1,499', time: 'Ready in 7 days',
+      list: ['Your hero and 3–4 sections, animated, as a live preview', 'The files are yours', 'Goes toward the website if you start within 60 days'] },
+    design: { name: 'Website Team: Design', price: '$6,000 a month', time: 'Billed monthly. Pause after any month',
+      list: ['For teams with a developer but no website designer', 'Requests in Slack, a status every Friday', 'Or try 1 week of work first, $2,500'] },
+    dev: { name: 'Website Team: Development', price: '$6,000 a month', time: 'Billed monthly. Pause after any month',
+      list: ['For teams with a designer. We build in Webflow, Framer or code', 'Requests in Slack, a status every Friday', 'Or try 1 week of work first, $2,500'] },
+    both: { name: 'Website Team: Design + Development', price: '$10,000 a month', time: 'Billed monthly. Pause after any month',
+      list: ['A senior designer and a senior developer, the same people every month', 'Requests in Slack, a status every Friday', 'Or try 1 week of work first, $2,500'] },
+  };
+  let last = '';
+  function update() {
+    const need = pick('need');
+    const isTeam = need === 'team';
+    $('wc-team').hidden = !isTeam;
+    $('wc-motion').hidden = isTeam || need === 'unsure';
+    const key = isTeam ? pick('team') : need;
+    const when = pick('when');
+    const p = P[key];
+    if (!p) { $('wc-out').hidden = true; $('wc-empty').hidden = false; return; }
+    $('wc-empty').hidden = true; $('wc-out').hidden = false;
+    const motion = !isTeam && need !== 'unsure' && pick('motion') === 'yes';
+    $('wc-name').textContent = p.name + (motion ? ' + Motion' : '');
+    $('wc-price').textContent = motion ? `${p.price}, plus motion` : p.price;
+    $('wc-time').textContent = p.time;
+    const list = [...p.list];
+    if (motion) list.push('Motion, 3D or product animation: priced on the call, once we have seen your product');
+    $('wc-list').innerHTML = '';
+    list.forEach((t) => { const li = document.createElement('li'); li.textContent = t; $('wc-list').appendChild(li); });
+    let note = '';
+    if (when === 'soon' && (need === 'site' || need === 'big')) note = 'Under a month is tight for a full website. Tell us your date on the call, or start with the concept: ready in 7 days.';
+    else if (!isTeam && need !== 'unsure') note = 'You pay 50% to start, 40% when the design is approved and 10% at launch. The exact price comes in writing after the call.';
+    $('wc-note').textContent = note;
+    const summary = `${$('wc-name').textContent}: ${$('wc-price').textContent}, ${p.time}${when ? ` (wants it: ${({ soon: 'under a month', mid: '1–2 months', later: 'later' } as any)[when]})` : ''}`;
+    if (summary !== last) { last = summary; W.urTrack?.('calc_result', { result: key + (motion ? '_motion' : '') }); }
+  }
+  form.addEventListener('change', update);
+
+  const send = document.getElementById('wc-send') as HTMLFormElement;
+  const v = (n: string) => String((send.elements.namedItem(n) as any)?.value || '').trim();
+  send.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = { name: v('name'), email: v('email'), website: v('website') };
+    if (!d.name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) { $('wc-err').textContent = 'Please add your name and a work email.'; return; }
+    $('wc-err').textContent = '';
+    if (v('company_url') === '') {
+      W.urTrack?.('calc_lead', { result: last });
+      W.urSendJourney?.('calc', { form: { ...d, estimate: last } });
+    }
+    send.hidden = true; $('wc-ok').hidden = false;
+  });
+</script>

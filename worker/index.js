@@ -87,7 +87,7 @@ async function booking(uid, env) {
 function cleanLead(f) {
   f = f && typeof f === 'object' ? f : {};
   const o = {};
-  for (const k of ['id', 'name', 'email', 'company', 'website', 'need', 'budget', 'start', 'building', 'heard']) o[k] = s(f[k], k === 'building' ? 200 : 160);
+  for (const k of ['id', 'name', 'email', 'company', 'website', 'need', 'budget', 'start', 'building', 'heard', 'estimate']) o[k] = s(f[k], k === 'building' || k === 'estimate' ? 200 : 160);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(o.email)) o.email = '';
   return o;
 }
@@ -125,6 +125,15 @@ async function toAttio(f, kind, env, test) {
     });
     const personId = person?.id?.record_id;
     const day = new Date().toISOString().slice(0, 10);
+    if (kind === 'calc') {
+      // website cost calculator (/website-cost): a person and a note, no deal (Adam replies with the estimate)
+      await attio(env, 'POST', '/notes', { data: {
+        parent_object: 'people', parent_record_id: personId, format: 'plaintext',
+        title: `Website cost calculator (${day})${test ? ' TEST' : ''}`,
+        content: `Asked for the estimate in writing on unroot.design/website-cost: ${f.name}, ${f.email}${f.website ? ', ' + f.website : ''}. Estimate shown: ${f.estimate || 'not recorded'}. Adam emails it within 1 working day.`,
+      } });
+      return;
+    }
     if (kind === 'lead1') {
       await attio(env, 'POST', '/notes', { data: {
         parent_object: 'people', parent_record_id: personId, format: 'plaintext',
@@ -193,6 +202,15 @@ async function post(data, env, place, preview) {
     lines.push([f.need && `Needs: ${esc(f.need)}`, f.budget && `Budget: ${esc(f.budget)}`, f.start && `Start: ${esc(f.start)}`, f.heard && `Heard via: ${esc(f.heard)}`].filter(Boolean).join(' · '));
     if (f.building) lines.push(`Building: ${esc(f.building)}`);
     lines.push(f.budget === 'Under $6,000' ? '_Under the floor: the page offered the $1,499 concept instead of a call._' : '_Sent on to the calendar on /call._');
+  } else if (kind === 'calc') {
+    // website cost calculator (/website-cost): "Send me this estimate"
+    const f = cleanLead(data.form);
+    if (!f.email) return;
+    await toAttio(f, kind, env, preview || data.internal);
+    lines.push(`*Website cost calculator: ${esc(f.name || 'no name')} wants the estimate in writing*${tag ? ` _(${tag})_` : ''}`);
+    lines.push([esc(f.email), f.website && `Website: ${esc(f.website)}`].filter(Boolean).join(' · '));
+    if (f.estimate) lines.push(`Estimate shown: ${esc(f.estimate)}`);
+    lines.push('_The page promised a reply within 1 working day. Adam emails it himself._');
   } else if (kind === 'careers') {
     const f = data.form || {};
     lines.push(`*Careers application: ${esc(f.name || 'no name')}*${tag ? ` _(${tag})_` : ''}`);
