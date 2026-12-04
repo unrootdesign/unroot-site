@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Tri from '../components/Tri.astro';
 import { quotes } from '../data/quotes';
 import { BUY_CONCEPT } from '../data/links';
+import { home } from '../data/home';
 import '../styles/x.css';
 import '../styles/page.css';
 
@@ -13,6 +14,10 @@ import '../styles/page.css';
 const title = "Contact Unroot Design: tell us about your project";
 const description = "Tell us about your website project in 2 short steps. We reply within 1 working day.";
 const q = quotes('adrian', 'rokas', 'tasnia').filter((x) => ['adrian', 'rokas', 'tasnia'].includes(x.avatar || ''));
+// concept clips under the $1,499 offer: the same recordings as the homepage hero (Adam, 2026-12-04)
+const SHOW = ['chatarmin', 'javelin', 'switch', 'dreamie'];
+const NAME: Record<string, string> = { 'Ambient Dreamie': 'Dreamie', 'Javelin VP': 'Javelin' };
+const concepts = SHOW.map((s) => home.pairs.find((p) => p.slug === s)).filter(Boolean).map((p) => ({ slug: p!.slug, name: NAME[p!.name] ?? p!.name }));
 const short: Record<string, string> = {
   adrian: 'Adam and the Unroot team delivered a standout launch site for us.',
   rokas: 'Super organized, clear timelines, and they just get it.',
@@ -74,6 +79,13 @@ const heard = ['X', 'LinkedIn', 'Threads', 'Google', 'ChatGPT or another AI', 'A
           <p class="pg-text-p">For projects under $6,000 we start with a homepage concept: the hero and 3–4 sections you can click through, in 7 days, for $1,499. It credits toward the full website if you go on within 60 days.</p>
           <div class="ct__row"><a class="btn btn--main" href={BUY_CONCEPT} data-track="contact_floor_concept"><span>Get a concept, $1,499</span><Tri /></a></div>
           <p class="ct__small">We have your message and reply within 1 working day.</p>
+          <div class="ct__ex">
+            <p class="ct__ex-h">Concepts we made in 7 days</p>
+            <ul class="ct__ex-g">{concepts.map((c) => (
+              <li><div class="ct__ex-v"><video data-src={`/home/v-${c.slug}.mp4`} poster={`/home/v-${c.slug}.jpg`} muted loop playsinline preload="none" aria-label={`${c.name} concept`}></video></div><span>{c.name}</span></li>
+            ))}</ul>
+            <a class="link" href="/concept" data-track="contact_floor_how">How the concept works <Tri /></a>
+          </div>
         </div>
       </div>
 
@@ -128,6 +140,14 @@ const heard = ['X', 'LinkedIn', 'Threads', 'Google', 'ChatGPT or another AI', 'A
   .ct__done[hidden] { display: none; }
   .pg-text-p { font-size: var(--pg-lede); line-height: 1.5; }
   .ct__small { font-size: .95rem; color: var(--ink-2); }
+  .ct__ex { display: grid; gap: 14px; margin-top: 12px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .ct__ex-h { font-size: .95rem; font-weight: 500; }
+  .ct__ex-g { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .ct__ex-g li { display: grid; gap: 8px; font-size: .9rem; color: var(--ink-2); }
+  .ct__ex-v { aspect-ratio: 16 / 9; overflow: hidden; background: var(--white); box-shadow: 0 0 0 1px var(--line); }
+  .ct__ex-v video { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.012); }
+  .ct__ex .link { justify-self: start; }
+  @media (max-width: 560px) { .ct__ex-g { grid-template-columns: 1fr; } }
   .ct__side { display: grid; gap: 32px; }
   .ct__why { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
   .ct__why li { font-size: var(--pg-t); line-height: 1.4; padding-left: 22px; position: relative; }
@@ -194,6 +214,11 @@ const heard = ['X', 'LinkedIn', 'Threads', 'Google', 'ChatGPT or another AI', 'A
       form.hidden = true;
       document.getElementById('ct-first')!.textContent = d.name.split(/\s+/)[0] || 'there';
       document.getElementById('ct-floor')!.hidden = false;
+      // the clips load only now, when someone sees them
+      document.querySelectorAll<HTMLVideoElement>('#ct-floor video[data-src]').forEach((v) => {
+        v.src = v.dataset.src!;
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) v.play().catch(() => {});
+      });
       return;
     }
     // straight to the calendar, with name, email and website filled in
