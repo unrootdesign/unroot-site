@@ -10,14 +10,13 @@ order: 99
 tags: ["product-design", "3d-design", "website"]
 cardDescription: "Our own product: one truck, 8 swappable modules, 256 trucks you print at home."
 fullPage: true
+video: "/cms/mg-2.mp4"
 ---
 <p style="display:inline-block;padding:6px 12px;background:#efeaff;color:#5b3fd6;font-size:.9rem;margin:0 0 8px">Our own product</p>
 
 <p style="border:1px dashed #b42318;color:#b42318;padding:10px 14px;font-size:.95rem">[After launch: &lt;number&gt; makers backed Molten Garage on MakerWorld]</p>
 
 **One truck, 8 swappable modules, 256 trucks you print at home.** Toy truck files that print on any 3D printer, with no supports, glue or screws, and a website that sells them before launch.
-
-<p style="border:1px dashed #8a8a8a;color:#555;padding:10px 14px;font-size:.95rem">[MEDIA: hero. The configurator swapping modules on the 3D truck (truck.glb), 1 module every second. First visual, must move]</p>
 
 - **256** different trucks from 8 modules today (65,536 planned with options C and D)
 - **24** parts, all printed flat: no supports
@@ -37,23 +36,43 @@ Most toy files you print at home need supports, glue, a multi-color printer or a
 
 Cab, bed, hood, front and rear bumpers, tires, rims and chassis. Each comes in options A and B, so one set of files makes 256 trucks. Swap one module, get a different truck. Options C and D are planned, and backing decides how soon they come.
 
-<p style="border:1px dashed #8a8a8a;color:#555;padding:10px 14px;font-size:.95rem">[MEDIA: 3 trucks side by side, the modules that differ highlighted]</p>
+<video src="/cms/mg-3.mp4" poster="/cms/mg-3.webp" muted loop playsinline autoplay preload="metadata"></video>
+
+<video src="/cms/mg-4.mp4" poster="/cms/mg-4.webp" muted loop playsinline autoplay preload="metadata"></video>
+
+*Step 1 on moltengarage.com: pick option A or B for each module, then the colors*
 
 ## Decision 2: every part prints flat
 
 All 24 parts lie flat on the printer bed. No supports to break off, and each part is one color, so no AMS. A beginner with an A1 mini gets the same truck as someone with a big multi-color setup.
 
-<p style="border:1px dashed #8a8a8a;color:#555;padding:10px 14px;font-size:.95rem">[MEDIA: the print bed with one color batch laid out]</p>
+<video src="/cms/mg-1.mp4" poster="/cms/mg-1.webp" muted loop playsinline autoplay preload="metadata"></video>
+
+<video src="/cms/mg-5.mp4" poster="/cms/mg-5.webp" muted loop playsinline autoplay preload="metadata"></video>
+
+*Step 2: the files hold all 24 parts, grouped by color and printed in one batch per color*
+
+<video src="/cms/mg-6.mp4" poster="/cms/mg-6.webp" muted loop playsinline autoplay preload="metadata"></video>
+
+<video src="/cms/mg-7.mp4" poster="/cms/mg-7.webp" muted loop playsinline autoplay preload="metadata"></video>
+
+*Step 3: the parts print flat on any 3D printer, even a small one like the A1 mini*
 
 ## Decision 3: drop it, snap it back
 
 Parts press in and hold on their own: a press fit, no glue or screws. When the truck falls, it comes apart at the joints instead of breaking. You snap it back. If a part breaks, you print it again.
 
-<video src="https://moltengarage.com/media/snap.mp4" poster="https://moltengarage.com/media/snap.webp" muted loop playsinline autoplay preload="metadata" style="width:100%;height:auto;display:block"></video>
+<video src="/cms/mg-8.mp4" poster="/cms/mg-8.webp" muted loop playsinline autoplay preload="metadata"></video>
 
-*A tire pressed onto a rim (video from moltengarage.com)*
+*Step 4: the parts press into each other and hold on their own*
 
-<p style="border:1px dashed #b42318;color:#b42318;padding:10px 14px;font-size:.95rem">[MEDIA: video, the truck dropped, coming apart and snapped back. ASK ADAM: do we have it]</p>
+<video src="/cms/mg-9.mp4" poster="/cms/mg-9.webp" muted loop playsinline autoplay preload="metadata"></video>
+
+*On impact the truck comes apart at the joints, by design*
+
+<video src="/cms/mg-10.mp4" poster="/cms/mg-10.webp" muted loop playsinline autoplay preload="metadata"></video>
+
+*A tire pressed onto a rim: no glue, no screws*
 
 ## Decision 4: from low-poly Gen 1 to Gen 2
 
