@@ -20,7 +20,7 @@ video: "/cms/mg-2.mp4"
 - **24** parts, all printed flat: no supports
 - **Under 9 h** print time, about 208 g PLA, 3 batches (one per color)
 
-Role: product design, 3D, configurator, website design and development · Timeline: 3–4 weeks · A side project
+Role: product design, 3D, configurator, website design and development · Timeline: about 3 months · A side project
 
 ## The challenge
 
@@ -78,9 +78,9 @@ The website answers what a beginner asks before buying: will it fit my printer, 
 
 ## Scope, timeline, before and after
 
-- **Scope:** product design of the trucks and modules, 3D models and print files, configurator (Gen 1 and Gen 2), brand <span style="color:#b42318">[CHECK: who made the logo and brand]</span>, website design and development, email signup.
-- **Timeline:** 3–4 weeks. The website was designed and built in 2 days. <span style="color:#b42318">[CHECK: OK to say publicly?]</span>
+- **Scope:** product design of the trucks and modules, 3D models and print files, configurator (Gen 1 and Gen 2), logo and brand, website design and development, email signup.
+- **Timeline:** about 3 months, from the first 3D models to the website. The website was designed and built in 4 days.
 - **Before and after:** Gen 1 low-poly truck → Gen 2 truck.
-- **Built with:** <span style="color:#b42318">[ASK ADAM: 3D tool, configurator tech, website stack]</span>
+- **Built with:** Plasticity for the 3D models. <span style="color:#b42318">[ASK ADAM: configurator tech, website stack]</span>
 
 Next case study: <span style="color:#b42318">[ASK ADAM: which client case study follows]</span>.
