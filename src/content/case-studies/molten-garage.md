@@ -4,17 +4,22 @@ seoTitle: "Molten Garage | Unroot Design"
 seoDescription: "Molten Garage · Our own product · Modular 3D printable toy trucks"
 noindex: true
 slug: molten-garage
+next: "dreamie"
 client: "Our own product"
 year: "2026"
 order: 99
 tags: ["product-design", "3d-design", "website-design", "website-development"]
 cardDescription: "Our own product: one truck, 8 swappable modules, 256 trucks you print at home."
 fullPage: true
-video: "/cms/mg-2.mp4"
+video: "/cms/mg-gen2-360.mp4"
 ---
 <p style="display:inline-block;padding:6px 12px;background:#efeaff;color:#5b3fd6;font-size:.9rem;margin:0 0 8px">Our own product</p>
 
 **One truck, 8 swappable modules, 256 trucks you print at home.** Toy truck files that print on any 3D printer, with no supports, glue or screws, and a website that explains them to beginners.
+
+<video src="/cms/mg-2.mp4" poster="/cms/mg-2.webp" muted loop playsinline autoplay preload="metadata"></video>
+
+*The first screen of moltengarage.com*
 
 - **256** different trucks from 8 modules today (65,536 planned with options C and D)
 - **24** parts, all printed flat: no supports
@@ -62,7 +67,12 @@ Parts press in and hold on their own: a press fit, no glue or screws. When the t
 
 Gen 1 was a free configurator with low-poly trucks. Gen 2 keeps the same modular system and makes the trucks rounder and more detailed. Every part was printed and tested again and again on the desk.
 
-<p style="border:1px dashed #8a8a8a;color:#555;padding:10px 14px;font-size:.95rem">[MEDIA: Gen 1 next to Gen 2, same angle]</p>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+<video src="/cms/mg-gen1.mp4" poster="/cms/mg-gen1.webp" muted loop playsinline autoplay preload="metadata" style="margin:0"></video>
+<video src="/cms/mg-gen2-360.mp4" poster="/cms/mg-gen2-360.webp" muted loop playsinline autoplay preload="metadata" style="margin:0"></video>
+</div>
+
+*Gen 1 configurator, low-poly (left), and Gen 2 (right)*
 
 <img src="https://moltengarage.com/media/prototypes.webp" alt="The desk with printed truck prototypes" loading="lazy" />
 
@@ -81,6 +91,13 @@ The website answers what a beginner asks before buying: will it fit my printer, 
 - **Scope:** product design of the trucks and modules, 3D models and print files, configurator (Gen 1 and Gen 2), logo and brand, website design and development, email signup.
 - **Timeline:** about 3 months, from the first 3D models to the website. The website was designed and built in 4 days.
 - **Before and after:** Gen 1 low-poly truck → Gen 2 truck.
-- **Built with:** Plasticity for the 3D models. <span style="color:#b42318">[ASK ADAM: configurator tech, website stack]</span>
 
-Next case study: <span style="color:#b42318">[ASK ADAM: which client case study follows]</span>.
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+<video src="/cms/mg-gen1.mp4" poster="/cms/mg-gen1.webp" muted loop playsinline autoplay preload="metadata" style="margin:0"></video>
+<video src="/cms/mg-gen2-360.mp4" poster="/cms/mg-gen2-360.webp" muted loop playsinline autoplay preload="metadata" style="margin:0"></video>
+</div>
+
+*Gen 1 configurator, low-poly (left), and Gen 2 (right)*
+
+- **Built with:** Plasticity for the 3D models. The configurator was built with Claude (Vite + Three.js). Website: <span style="color:#b42318">[CHECK: website stack]</span>
+
