@@ -89,6 +89,9 @@ const THUMB: Record<string, string> = { dreamie: '/home/w-dreamie-1.jpg', switch
       <div class="wrap cs__grid">
         <div><p class="tag"><i></i>Next case study</p></div>
         <a class="cs__r cs__nx" href={`/case-studies/${next.data.slug}`} data-track="case_next">
+          {next.data.video
+            ? <video class="cs__img cs__nxm" src={next.data.video} muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
+            : next.data.gallery[0] && <img class="cs__img cs__nxm" src={next.data.gallery[0].src} alt={next.data.gallery[0].alt} loading="lazy" decoding="async" />}
           <span class="h2 cs__nxt">{next.data.title}</span>
           {next.data.cardDescription && <span class="cs__nxd">{next.data.cardDescription}</span>}
           <span class="link cs__nxg">View case <Tri /></span>
@@ -138,6 +141,8 @@ const THUMB: Record<string, string> = { dreamie: '/home/w-dreamie-1.jpg', switch
   @media (max-width: 960px) { .cs__grid { grid-template-columns: 1fr; } }
   .cs__nx { display: grid; gap: 10px; color: inherit; text-decoration: none; }
   .cs__nxt { margin: 0; }
+  .cs__nxm { margin-bottom: 18px; transition: opacity .2s; }
+  .cs__nx:hover .cs__nxm { opacity: .9; }
   .cs__nxg { justify-self: start; margin-top: 6px; }
   .cs__nx:hover .cs__nxt { color: var(--violet-d); }
   .cs__nxd { color: var(--ink-2); max-width: 36rem; }
