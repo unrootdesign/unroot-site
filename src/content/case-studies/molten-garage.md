@@ -4,6 +4,7 @@ seoTitle: "Molten Garage | Unroot Design"
 seoDescription: "Molten Garage · Our own product · Modular 3D printable toy trucks"
 noindex: true
 slug: molten-garage
+liveUrl: "https://moltengarage.com/"
 next: "dreamie"
 client: "Our own product"
 year: "2026"
@@ -82,9 +83,9 @@ Gen 1 was a free configurator with low-poly trucks. Gen 2 keeps the same modular
 
 The website answers what a beginner asks before buying: will it fit my printer, do I need supports, how much filament, how long, will it survive my kid. Every term is explained the first time (supports, AMS, press fit, PLA). The 3D truck turns in the browser. Until the files are out, the website collects emails.
 
-<p style="border:1px dashed #8a8a8a;color:#555;padding:10px 14px;font-size:.95rem">[MEDIA: full page scroll of moltengarage.com, desktop]</p>
+<video src="/cms/mg-site-scroll.mp4" poster="/cms/mg-site-scroll.webp" muted loop playsinline autoplay preload="metadata"></video>
 
-<p style="border:1px dashed #8a8a8a;color:#555;padding:10px 14px;font-size:.95rem">[MEDIA: mobile scroll]</p>
+*The full page on desktop. See it live: [moltengarage.com](https://moltengarage.com/)*
 
 ## Scope, timeline, before and after
 
@@ -99,5 +100,5 @@ The website answers what a beginner asks before buying: will it fit my printer, 
 
 *Gen 1 configurator, low-poly (left), and Gen 2 (right)*
 
-- **Built with:** Plasticity for the 3D models. The configurator was built with Claude (Vite + Three.js). Website: <span style="color:#b42318">[CHECK: website stack]</span>
+- **Built with:** Plasticity for the 3D models. The configurator was built with Claude (Vite + Three.js). The website: Vite, vanilla JavaScript, Three.js (the 3D truck turns in the browser), Lenis smooth scroll, on Cloudflare.
 
