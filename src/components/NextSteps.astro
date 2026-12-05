@@ -8,7 +8,7 @@ const { title = 'Planning a new <span class="acc">website?</span>', where } = As
 const steps = [
   { k: '2 minutes', t: 'Tell us about your project', d: 'A short form. We reply within 1 working day.', href: '/contact', go: 'Contact form', track: 'contact' },
   { k: '30 minutes', t: 'Book an intro call', d: 'Talk to Adam, the founder. You leave with a clear next step.', href: CALL, go: 'Book a call', track: 'call' },
-  { k: '7 days', t: 'Get a homepage concept', d: 'Your hero and 3–4 sections you can click through, for $1,499.', href: BUY_CONCEPT, go: 'Get a concept', track: 'concept' },
+  { k: '7 days', t: 'Get a homepage concept', d: 'Your hero and 3–4 sections you can click through, for $1,499.', href: BUY_CONCEPT, go: 'Get a concept', track: 'concept', hi: true },
 ];
 ---
 <section class="sec ns">
@@ -17,11 +17,13 @@ const steps = [
     <h2 class="h2" set:html={title} />
     <ul class="ns__l">
       {steps.map((s) => (
-        <li><a href={s.href} data-track={`${where}_next_${s.track}`}>
+        <li><a class:list={[{ 'ns__hi': s.hi }]} href={s.href} data-track={`${where}_next_${s.track}`}>
           <p class="mono ns__k">{s.k}</p>
           <h3 class="ns__t">{s.t}</h3>
           <p class="ns__d">{s.d}</p>
-          <span class="link ns__go">{s.go} <Tri /></span>
+          {s.hi
+            ? <span class="btn btn--main ns__go ns__btn"><span>{s.go}</span><Tri /></span>
+            : <span class="link ns__go">{s.go} <Tri /></span>}
         </a></li>
       ))}
     </ul>
@@ -37,4 +39,12 @@ const steps = [
   .ns__t { font-size: 1.3rem; font-weight: 500; line-height: 1.2; }
   .ns__d { color: var(--ink-2); line-height: 1.45; }
   .ns__go { margin-top: 6px; }
+  /* концепт выделен цветами футера: тёмный фон и фиолетовое свечение */
+  .ns__l a.ns__hi { position: relative; overflow: hidden; isolation: isolate; background: var(--night); border-color: var(--night); color: #fff; }
+  .ns__l a.ns__hi::before { content: ""; position: absolute; z-index: -1; pointer-events: none; width: 140%; aspect-ratio: 1; top: -95%; right: -60%; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(137,97,231,.55), rgba(137,97,231,.18) 55%, rgba(137,97,231,0)); }
+  .ns__l a.ns__hi:hover { border-color: var(--violet); }
+  .ns__hi .ns__k { color: var(--violet-lt); }
+  .ns__hi .ns__d { color: rgba(255,255,255,.66); }
+  .ns__btn { justify-self: start; }
 </style>
