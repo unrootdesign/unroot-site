@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Tri from '../components/Tri.astro';
 import { quotes } from '../data/quotes';
 import { BUY_CONCEPT } from '../data/links';
+import { home } from '../data/home';
 import '../styles/x.css';
 import '../styles/page.css';
 
@@ -13,6 +14,10 @@ import '../styles/page.css';
 const title = "Contact Unroot Design: tell us about your project";
 const description = "Tell us about your website project in 2 short steps. We reply within 1 working day.";
 const q = quotes('adrian', 'rokas', 'tasnia').filter((x) => ['adrian', 'rokas', 'tasnia'].includes(x.avatar || ''));
+// concept clips under the $1,499 offer: the same recordings as the homepage hero (Adam, 2026-12-04)
+const SHOW = ['chatarmin', 'switch', 'dreamie']; // no Javelin here (Adam, 2026-12-04)
+const NAME: Record<string, string> = { 'Ambient Dreamie': 'Dreamie' };
+const concepts = SHOW.map((s) => home.pairs.find((p) => p.slug === s)).filter(Boolean).map((p) => ({ slug: p!.slug, name: NAME[p!.name] ?? p!.name }));
 const short: Record<string, string> = {
   adrian: 'Adam and the Unroot team delivered a standout launch site for us.',
   rokas: 'Super organized, clear timelines, and they just get it.',
@@ -74,6 +79,14 @@ const heard = ['X', 'LinkedIn', 'Threads', 'Google', 'ChatGPT or another AI', 'A
           <p class="pg-text-p">For projects under $6,000 we start with a homepage concept: the hero and 3–4 sections you can click through, in 7 days, for $1,499. It credits toward the full website if you go on within 60 days.</p>
           <div class="ct__row"><a class="btn btn--main" href={BUY_CONCEPT} data-track="contact_floor_concept"><span>Get a concept, $1,499</span><Tri /></a></div>
           <p class="ct__small">We have your message and reply within 1 working day.</p>
+          <div class="ct__ex">
+            <p class="ct__ex-h">Concepts we made in 7 days</p>
+            <div class="ct__ex-s">{concepts.map((c, i) => (
+              <div class={`ct__ex-v${i === 0 ? ' on' : ''}`}><video data-src={`/home/v-${c.slug}.mp4`} poster={`/home/v-${c.slug}.jpg`} muted playsinline preload="none" aria-label={`${c.name} concept`}></video></div>
+            ))}</div>
+            <ol class="xc__names ct__ex-n">{concepts.map((c, i) => <li><button type="button" class={i === 0 ? 'on' : ''}>{c.name}</button></li>)}</ol>
+            <a class="link" href="/concept" data-track="contact_floor_how">How the concept works <Tri /></a>
+          </div>
         </div>
       </div>
 
@@ -128,6 +141,13 @@ const heard = ['X', 'LinkedIn', 'Threads', 'Google', 'ChatGPT or another AI', 'A
   .ct__done[hidden] { display: none; }
   .pg-text-p { font-size: var(--pg-lede); line-height: 1.5; }
   .ct__small { font-size: .95rem; color: var(--ink-2); }
+  .ct__ex { display: grid; gap: 14px; margin-top: 12px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .ct__ex-h { font-size: .95rem; font-weight: 500; }
+  .ct__ex-s { position: relative; aspect-ratio: 16 / 9; }
+  .ct__ex-v { position: absolute; inset: 0; overflow: hidden; background: var(--white); box-shadow: 0 0 0 1px var(--line); opacity: 0; visibility: hidden; transition: opacity .4s var(--ease), visibility 0s .4s; }
+  .ct__ex-v.on { opacity: 1; visibility: visible; transition: opacity .4s var(--ease); }
+  .ct__ex-v video { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.012); }
+  .ct__ex .link { justify-self: start; }
   .ct__side { display: grid; gap: 32px; }
   .ct__why { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
   .ct__why li { font-size: var(--pg-t); line-height: 1.4; padding-left: 22px; position: relative; }
@@ -181,6 +201,31 @@ const heard = ['X', 'LinkedIn', 'Threads', 'Google', 'ChatGPT or another AI', 'A
   });
   document.getElementById('ct-back')!.addEventListener('click', () => { s2.hidden = true; s1.hidden = false; });
 
+  // concept slider, like the homepage hero: one clip plays, the next starts when it ends; the names switch it.
+  // The clips load only when someone reaches this step.
+  function startConcepts() {
+    const slides = [...document.querySelectorAll<HTMLElement>('#ct-floor .ct__ex-v')];
+    const names = [...document.querySelectorAll<HTMLButtonElement>('#ct-floor .ct__ex-n button')];
+    const vids = slides.map((x) => x.querySelector('video') as HTMLVideoElement);
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let cur = 0;
+    const load = (v?: HTMLVideoElement) => { if (v && !v.src) { v.src = v.dataset.src!; v.preload = 'auto'; } };
+    function show(i: number) {
+      cur = (i + slides.length) % slides.length;
+      slides.forEach((x, k) => x.classList.toggle('on', k === cur));
+      names.forEach((b, k) => b.classList.toggle('on', k === cur));
+      vids.forEach((v, k) => {
+        if (k !== cur) { v.pause(); return; }
+        load(v); v.currentTime = 0; v.playbackRate = 1.5;
+        if (!still) v.play().catch(() => {});
+      });
+      load(vids[(cur + 1) % vids.length]);
+    }
+    vids.forEach((v, k) => v.addEventListener('ended', () => { if (k === cur) show(cur + 1); }));
+    names.forEach((b, k) => b.addEventListener('click', () => show(k)));
+    show(0);
+  }
+
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const d = { ...step1(), need: radio('need'), budget: radio('budget'), start: radio('start'), building: val('building'), heard: val('heard') };
@@ -194,6 +239,7 @@ const heard = ['X', 'LinkedIn', 'Threads', 'Google', 'ChatGPT or another AI', 'A
       form.hidden = true;
       document.getElementById('ct-first')!.textContent = d.name.split(/\s+/)[0] || 'there';
       document.getElementById('ct-floor')!.hidden = false;
+      startConcepts();
       return;
     }
     // straight to the calendar, with name, email and website filled in

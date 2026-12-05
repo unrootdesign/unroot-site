@@ -3,6 +3,7 @@ title: "Epsilon Health"
 seoTitle: "Epsilon Health | Unroot Design"
 seoDescription: "Concept-led redesign with light motion and fast Webflow build for clarity and trust."
 slug: epsilon-health
+next: "javelinvp"
 client: "Epsilon Health"
 year: "2025"
 order: 4

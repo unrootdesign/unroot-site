@@ -46,6 +46,7 @@ const caseStudies = defineCollection({
     fullPage: z.boolean().default(true),   // Disable CMS Page в Webflow наоборот
     liveUrl: z.string().optional(),
     video: z.string().optional(),
+    next: z.string().optional(),          // slug следующего кейса (ссылка «Next case study»)
     cover: z.string().optional(),
     coverAlt: z.string().default(''),
     gallery: z.array(z.object({ src: z.string(), alt: z.string().default('') })).default([]),
