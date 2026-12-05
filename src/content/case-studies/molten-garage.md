@@ -2,7 +2,6 @@
 title: "Molten Garage"
 seoTitle: "Molten Garage | Unroot Design"
 seoDescription: "Molten Garage · Our own product · Modular 3D printable toy trucks"
-noindex: true
 slug: molten-garage
 liveUrl: "https://moltengarage.com/"
 next: "dreamie"
@@ -13,6 +12,8 @@ tags: ["product-design", "3d-design", "website-design", "website-development"]
 cardDescription: "Our own product: one truck, 8 swappable modules, 256 trucks you print at home."
 fullPage: true
 video: "/cms/mg-gen2-360.mp4"
+cover: "/cms/mg-2.webp"
+coverAlt: "Molten Garage website: build your truck, print it at home"
 ---
 <p style="display:inline-block;padding:6px 12px;background:#efeaff;color:#5b3fd6;font-size:.9rem;margin:0 0 8px">Our own product</p>
 
