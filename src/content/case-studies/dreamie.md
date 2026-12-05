@@ -3,6 +3,7 @@ title: "Dreamie"
 seoTitle: "Dreamie | Unroot Design"
 seoDescription: "Dreamie · Brand · Website · AI Hardware · $44K Kickstarter"
 slug: dreamie
+next: "trustyfy"
 client: "Ambient"
 year: "2024 – Present"
 order: 1
@@ -120,4 +121,4 @@ On the phone, the same sleep routine from night to morning:
 
 *Product photos: Ambient*
 
-Launching a product people haven't seen yet? [Book a call](/call). Next case study: [Trustyfy](/case-studies/trustyfy).
+Launching a product people haven't seen yet? [Book a call](/call).

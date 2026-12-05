@@ -18,6 +18,7 @@ const others = (await getCollection('case-studies'))
   .filter(i => i.data.slug !== d.slug)
   .sort((a, b) => a.data.order - b.data.order);
 const host = d.liveUrl ? d.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '') : '';
+const next = d.next ? (await getCollection('case-studies')).find(i => i.data.slug === d.next) : undefined;
 const label = (t: string) => t.replace(/-/g, ' ');
 // превью в «Other projects»: те же кадры 16:9, что на главной, чтобы ничего не обрезалось
 const THUMB: Record<string, string> = { dreamie: '/home/w-dreamie-1.jpg', switch: '/home/w-switch-1.jpg', javelinvp: '/home/w-javelin-1.jpg', trustyfy: '/home/w-trustyfy-1.jpg', 'epsilon-health': '/home/w-epsilon-1.jpg' };
@@ -83,6 +84,19 @@ const THUMB: Record<string, string> = { dreamie: '/home/w-dreamie-1.jpg', switch
     </section>
   )}
 
+  {next && (
+    <section class="sec cs__next">
+      <div class="wrap cs__grid">
+        <div><p class="tag"><i></i>Next case study</p></div>
+        <a class="cs__r cs__nx" href={`/case-studies/${next.data.slug}`} data-track="case_next">
+          <span class="h2 cs__nxt">{next.data.title}</span>
+          {next.data.cardDescription && <span class="cs__nxd">{next.data.cardDescription}</span>}
+          <span class="link cs__nxg">View case <Tri /></span>
+        </a>
+      </div>
+    </section>
+  )}
+
   <NextSteps where="case" title={'Building something <span class="acc">like this?</span>'} />
 
   <section class="sec">
@@ -122,6 +136,11 @@ const THUMB: Record<string, string> = { dreamie: '/home/w-dreamie-1.jpg', switch
   .cs__img { width: 100%; height: auto; display: block; border: 1px solid var(--line); background: #fff; }
   .cs__grid { display: grid; grid-template-columns: minmax(180px, 260px) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
   @media (max-width: 960px) { .cs__grid { grid-template-columns: 1fr; } }
+  .cs__nx { display: grid; gap: 10px; color: inherit; text-decoration: none; }
+  .cs__nxt { margin: 0; }
+  .cs__nxg { justify-self: start; margin-top: 6px; }
+  .cs__nx:hover .cs__nxt { color: var(--violet-d); }
+  .cs__nxd { color: var(--ink-2); max-width: 36rem; }
   .cs__more { margin-top: clamp(32px, 4vw, 48px); }
   .cs__thumb { aspect-ratio: 16/9; }
   /* показываем 3 других проекта; какие именно, выбирается случайно при загрузке */

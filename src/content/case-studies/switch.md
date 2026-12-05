@@ -3,6 +3,7 @@ title: "Switch"
 seoTitle: "Switch | Unroot Design"
 seoDescription: "Switch, a fintech product. Website design and Webflow build by Unroot Design, from concept through launch."
 slug: switch
+next: "epsilon-health"
 client: "Switch"
 year: "2025"
 order: 2

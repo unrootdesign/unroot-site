@@ -3,6 +3,7 @@ title: "Trustyfy"
 seoTitle: "Trustyfy | Unroot Design"
 seoDescription: "Online bank — manage traditional cards and crypto in one secure app."
 slug: trustyfy
+next: "switch"
 client: "Trustyfy"
 year: "2025"
 order: 3
