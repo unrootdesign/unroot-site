@@ -3,7 +3,7 @@ title: "JavelinVP"
 seoTitle: "JavelinVP | Unroot Design"
 seoDescription: "Javelin VP · Brand · Website · Venture Capital · WordPress → Webflow migration"
 slug: javelinvp
-next: "dreamie"
+next: "molten-garage"
 client: "JavelinVP"
 year: "2024"
 order: 5
