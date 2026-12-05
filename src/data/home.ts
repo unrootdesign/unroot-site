@@ -112,6 +112,19 @@ export const home = {
    "scope": "Web design / dev",
    "url": "https://epsilonhealth.webflow.io/",
    "desc": "Website for a medtech company that rebuilds radiology workflows."
+  },
+  {
+   "slug": "mg",
+   "stat": "4 days",
+   "statLabel": "website design and build",
+   "shots": 1,
+   "cs": "molten-garage",
+   "name": "Molten Garage",
+   "year": "2026",
+   "kind": "Our own product",
+   "scope": "Product, 3D, web",
+   "url": "https://moltengarage.com/",
+   "desc": "Our own product: a toy truck kids pick online, print at home and snap together. Product, 3D, brand and website."
   }
  ],
  /* логотипы клиентов слева от отзывов, h: высота в px, чтобы они выглядели одного веса */
