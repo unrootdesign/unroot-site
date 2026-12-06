@@ -84,9 +84,12 @@ Gen 1 was a free configurator with low-poly trucks. Gen 2 keeps the same modular
 
 The website answers what a beginner asks before buying: will it fit my printer, do I need supports, how much filament, how long, will it survive my kid. Every term is explained the first time (supports, AMS, press fit, PLA). The 3D truck turns in the browser. Until the files are out, the website collects emails.
 
-<video src="/cms/mg-site-scroll.mp4" poster="/cms/mg-site-scroll.webp" muted loop playsinline autoplay preload="metadata"></video>
+<div style="display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:16px;align-items:center">
+<video style="margin:0" src="/cms/mg-site-scroll.mp4" poster="/cms/mg-site-scroll.webp" muted loop playsinline autoplay preload="metadata"></video>
+<video style="margin:0;border:5px solid #111;border-radius:22px;background:#111" src="/cms/mg-site-scroll-mobile.mp4" poster="/cms/mg-site-scroll-mobile.webp" muted loop playsinline autoplay preload="metadata"></video>
+</div>
 
-*The full page on desktop. See it live: [moltengarage.com](https://moltengarage.com/)*
+*The full page on desktop and on a phone. See it live: [moltengarage.com](https://moltengarage.com/)*
 
 ## Scope, timeline, before and after
 
