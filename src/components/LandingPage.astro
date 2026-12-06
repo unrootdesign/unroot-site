@@ -242,21 +242,21 @@ const cols = (n: number) => `--n:${n >= 4 ? (n % 3 === 0 ? 3 : n === 4 ? 4 : 3) 
 <style>
   /* до и после: одна пара за раз, названия сверху */
   .lpb__names { justify-content: flex-start; flex-wrap: wrap; row-gap: 8px; margin-bottom: 28px; }
-  .lpb__names button { font-size: 1.05rem; }
+  .lpb__names button { font-size: var(--t-l); }
   .lpb__stage { display: grid; }
   .lpb__pair { grid-area: 1 / 1; display: flex; justify-content: center; align-items: flex-start; gap: 22px; opacity: 0; visibility: hidden;
     transition: opacity .4s var(--ease), visibility 0s linear .4s; }
   .lpb__pair.on { opacity: 1; visibility: visible; transition: opacity .4s var(--ease); }
   .lpb__pair figure { margin: 0; width: min(360px, 42%); }
-  .lpb__pair figcaption { height: 30px; font-size: .88rem; color: var(--ink-3); }
+  .lpb__pair figcaption { height: 30px; font-size: var(--t-label); color: var(--ink-3); }
   .lpb__pair figcaption.after { color: var(--violet-d); font-weight: 500; }
   .lpb__pair img { display: block; width: 100%; height: auto; background: var(--white); box-shadow: var(--xsh); }
   .lpb__pair figure:last-child img { box-shadow: 0 0 0 2px var(--violet), 0 30px 60px -30px color-mix(in srgb, var(--violet) 55%, transparent); }
-  .lpb__arrow { flex: none; margin-top: 26px; font-size: 1.4rem; line-height: 1; color: var(--violet); }
+  .lpb__arrow { flex: none; margin-top: 26px; font-size: var(--t-lead); line-height: 1; color: var(--violet); }
 
   @media (max-width: 760px) {
     .lpb__pair { gap: 8px; }
     .lpb__pair figure { width: calc(50% - 14px); }
-    .lpb__arrow { font-size: 1rem; }
+    .lpb__arrow { font-size: var(--t-m); }
   }
 </style>

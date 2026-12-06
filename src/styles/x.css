@@ -17,7 +17,7 @@ html:has(body.x) { scroll-behavior: smooth; }
 /* сетка главной: 3 равные колонки с одним зазором, все секции встают на эти линии */
 .x3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--xgap); }
 .x3 > .s2 { grid-column: span 2; }
-.xh2 { font-size: clamp(2rem, 3.4vw, 3rem); font-weight: 500; letter-spacing: -.045em; line-height: 1.02; max-width: 18ch; }
+.xh2 { font-size: var(--t-number); font-weight: 500; letter-spacing: -.045em; line-height: 1.02; max-width: 18ch; }
 .xh2 span { color: var(--ink-3); }
 .xh2--wide { max-width: none; }
 /* технические метки над секциями: общий стиль .tag из base.css, своя высота, чтобы по ней выравнивать кадры */
@@ -26,9 +26,9 @@ html:has(body.x) { scroll-behavior: smooth; }
 /* ── 1. герой: текст слева, справа табы, концепты и названия проектов ── */
 .xhero { padding-top: 72px; padding-bottom: 24px; }
 .xhero__in { width: 100%; align-items: start; }
-.xhero__h { margin-top: 0; font-size: clamp(2.6rem, 4.4vw, 4.2rem); font-weight: 500; letter-spacing: -.055em; line-height: .96; }
+.xhero__h { margin-top: 0; font-size: var(--t-section); font-weight: 500; letter-spacing: -.055em; line-height: .96; }
 .xhero__h span { color: var(--violet); }
-.xhero__s { margin-top: 20px; font-size: 1.06rem; line-height: 1.5; color: var(--ink-2); max-width: 34ch; }
+.xhero__s { margin-top: 20px; font-size: var(--t-l); line-height: 1.5; color: var(--ink-2); max-width: 34ch; }
 .xhero__ctas { margin-top: 30px; display: flex; flex-wrap: wrap; }
 .xhero__ctas .btn { padding-inline: 15px; gap: 10px; }
 .xhero__vis { position: relative; min-width: 0; padding-left: clamp(24px, 4vw, 64px); }
@@ -42,12 +42,12 @@ html:has(body.x) { scroll-behavior: smooth; }
 .xc__pair.on, .xc__vid.on { opacity: 1; visibility: visible; transition: opacity .4s var(--ease); }
 .xc__pair { gap: 18px; }
 .xc__pair figure { margin: 0; flex: none; }
-.xc__pair figcaption { height: 30px; font-size: .88rem; color: var(--ink-3); }
+.xc__pair figcaption { height: 30px; font-size: var(--t-label); color: var(--ink-3); }
 .xc__pair figcaption.after { color: var(--violet-d); font-weight: 500; }
 .xc__pair img { display: block; height: auto; aspect-ratio: 620 / 1033; background: var(--white);
   width: min(calc((100cqw - 70px) / 2), calc((100cqh - 30px - var(--nm)) * 620 / 1033)); box-shadow: var(--xsh); }
 .xc__pair figure:last-child img { box-shadow: 0 0 0 2px var(--violet), 0 30px 60px -30px color-mix(in srgb, var(--violet) 55%, transparent); }
-.xc__arrow { flex: none; width: 20px; text-align: center; margin-top: 26px; font-size: 1.4rem; line-height: 1; color: var(--violet); }
+.xc__arrow { flex: none; width: 20px; text-align: center; margin-top: 26px; font-size: var(--t-lead); line-height: 1; color: var(--violet); }
 .xc__frame { width: min(100cqw, calc((100cqh - var(--nm)) * 16 / 9)); aspect-ratio: 16 / 9; overflow: hidden; background: var(--white);
   box-shadow: 0 1px 0 var(--line), 0 40px 80px -46px color-mix(in srgb, var(--night) 55%, transparent); }
 /* у записей тёмная кромка по краю: видео чуть больше рамки, кромка уходит за край */
@@ -56,7 +56,7 @@ html:has(body.x) { scroll-behavior: smooth; }
 /* табы над концептом справа, прижаты к нему: текст и полоска у активного */
 .xc__mode { position: absolute; right: 0; bottom: calc(100% + 10px); display: flex; gap: 22px; }
 .xc__mode button { position: relative; padding: 0 0 6px; border: 0; background: none; cursor: var(--cur-ptr); white-space: nowrap;
-  font-size: .95rem; font-weight: 500; letter-spacing: -.01em; color: var(--ink-3); transition: color .2s var(--ease); }
+  font-size: var(--t-m); font-weight: 500; letter-spacing: -.01em; color: var(--ink-3); transition: color .2s var(--ease); }
 .xc__mode button::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--violet); transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease); }
 .xc__mode button:hover, .xc__mode button[aria-selected="true"] { color: var(--ink); }
 .xc__mode button[aria-selected="true"]::after { transform: none; }
@@ -68,7 +68,7 @@ html:has(body.x) { scroll-behavior: smooth; }
 .xc__names { list-style: none; margin: 0; padding: 0; display: flex; gap: 22px; overflow-x: auto; scrollbar-width: none; }
 .xc__names::-webkit-scrollbar { display: none; }
 .xc__names button { padding: 0; border: 0; background: none; cursor: var(--cur-ptr); white-space: nowrap;
-  font-size: 1rem; letter-spacing: -.015em; color: color-mix(in srgb, var(--ink-3) 75%, var(--xbg)); transition: color .2s var(--ease); }
+  font-size: var(--t-m); letter-spacing: -.015em; color: color-mix(in srgb, var(--ink-3) 75%, var(--xbg)); transition: color .2s var(--ease); }
 .xc__names button:hover, .xc__names button.on { color: var(--ink-2); }
 
 /* ── 2. работы: бегущая лента, едет слева направо, при наведении стоит ── */
@@ -81,7 +81,7 @@ html:has(body.x) { scroll-behavior: smooth; }
 .xmq { z-index: 1; }
 .xmq { position: relative; }
 .xwork__hint { position: absolute; right: var(--xedge); top: clamp(4px, 1.5vw, 24px); z-index: 2; width: 150px; color: var(--violet); pointer-events: none; transform: rotate(-4deg); }
-.xwork__hint span { position: absolute; left: 30px; top: 12px; font: 500 1.75rem/1 "Caveat", var(--f); letter-spacing: 0; white-space: nowrap; }
+.xwork__hint span { position: absolute; left: 30px; top: 12px; font: 500 var(--t-xl)/1 "Caveat", var(--f); letter-spacing: 0; white-space: nowrap; }
 /* рукописные подсказки: текст Caveat, линии стрелок рисует x.js звёздочками поверх (svg задаёт только форму) */
 .xhint span { text-shadow: 0 0 12px color-mix(in srgb, var(--violet) 30%, transparent); }
 .xhint__cv { position: absolute; left: 0; top: 0; pointer-events: none; }
@@ -95,7 +95,7 @@ html:has(body.x) { scroll-behavior: smooth; }
   border: 1px solid transparent; cursor: var(--cur-ptr); transition: border-color var(--t) var(--ease), background var(--t) var(--ease); }
 /* белый фон и рамка появляются только при наведении */
 .xg:hover { background: var(--white); border-color: var(--violet); }
-.xg__head { display: block; margin-bottom: 12px; font-size: .95rem; color: var(--ink-3); }
+.xg__head { display: block; margin-bottom: 12px; font-size: var(--t-m); color: var(--ink-3); }
 .xg__head b { font-weight: 500; color: var(--ink); margin-right: 4px; }
 .xg__main { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--white); box-shadow: inset 0 0 0 1px var(--line); }
 .xg__main img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; pointer-events: none; }
@@ -105,8 +105,8 @@ html:has(body.x) { scroll-behavior: smooth; }
 .xg__thumbs button:hover, .xg__thumbs button.on { box-shadow: 0 0 0 2px var(--violet); }
 .xg__thumbs img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; pointer-events: none; }
 .xg__foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 16px; }
-.xg__stat { font-size: .92rem; color: var(--ink-3); white-space: nowrap; }
-.xg__stat b { font-size: 1.45rem; font-weight: 500; letter-spacing: -.04em; color: var(--ink); margin-right: 4px; }
+.xg__stat { font-size: var(--t-m); color: var(--ink-3); white-space: nowrap; }
+.xg__stat b { font-size: var(--t-lead); font-weight: 500; letter-spacing: -.04em; color: var(--ink); margin-right: 4px; }
 .xg__go { flex: none; display: inline-flex; align-items: center; gap: 10px; padding: 13px 14px; margin: -6px 0; color: var(--ink); box-shadow: inset 0 0 0 1px var(--violet);
   font: 500 var(--caps-fs)/1 var(--f); letter-spacing: var(--caps-ls); text-transform: var(--caps-tt); transition: background var(--t) var(--ease), color var(--t) var(--ease); }
 .xg__go .tri { width: 7px; height: 7px; color: var(--violet); }
@@ -125,8 +125,8 @@ html:has(body.x) { scroll-behavior: smooth; }
 /* все отзывы в одной ячейке: блок по самому длинному, автор всегда внизу на одном месте */
 .xq blockquote { grid-area: 1 / 1; margin: 0; display: flex; flex-direction: column; opacity: 0; visibility: hidden; transition: opacity .3s var(--ease), visibility 0s linear .3s; }
 .xq blockquote.on { opacity: 1; visibility: visible; transition: opacity .3s var(--ease); }
-.xq p { font-size: clamp(1.3rem, 2vw, 1.75rem); line-height: 1.38; letter-spacing: -.025em; font-weight: 500; }
-.xq footer { margin-top: auto; padding-top: 36px; padding-right: 100px; display: flex; align-items: center; gap: 12px; font-size: .9rem; color: var(--ink-3); line-height: 1.35; }
+.xq p { font-size: var(--t-xl); line-height: 1.38; letter-spacing: -.025em; font-weight: 500; }
+.xq footer { margin-top: auto; padding-top: 36px; padding-right: 100px; display: flex; align-items: center; gap: 12px; font-size: var(--t-label); color: var(--ink-3); line-height: 1.35; }
 .xq footer img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
 .xq footer b { display: block; color: var(--ink); font-weight: 500; }
 /* ссылка на Trustpilot живёт в правом верхнем углу карточки, отдельно от отступов */
@@ -134,7 +134,7 @@ html:has(body.x) { scroll-behavior: smooth; }
   font: 500 var(--caps-fs)/1 var(--f); letter-spacing: var(--caps-ls); text-transform: var(--caps-tt); transition: background var(--t) var(--ease), color var(--t) var(--ease); }
 .xq__tp:hover { background: var(--violet); color: #fff; }
 .xq__nav { position: absolute; right: clamp(28px, 3.4vw, 48px); bottom: clamp(28px, 3.4vw, 48px); display: flex; gap: 6px; }
-.xq__arr { width: 40px; height: 40px; display: grid; place-items: center; border: 0; background: var(--xbg); font-size: 1.05rem; color: var(--ink); cursor: var(--cur-ptr);
+.xq__arr { width: 40px; height: 40px; display: grid; place-items: center; border: 0; background: var(--xbg); font-size: var(--t-l); color: var(--ink); cursor: var(--cur-ptr);
   transition: background .2s var(--ease), color .2s var(--ease); }
 .xq__arr:hover { background: var(--violet); color: #fff; }
 
@@ -143,17 +143,17 @@ html:has(body.x) { scroll-behavior: smooth; }
 .xp__c { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; min-height: clamp(460px, 40vw, 560px);
   padding: clamp(24px, 2.6vw, 34px); background: var(--white); box-shadow: var(--xsh); }
 .xp__c > *:not(.stars) { position: relative; z-index: 1; }
-.xp__n { font-size: .95rem; color: var(--ink-3); }
-.xp__p { margin-top: 10px; font-size: 2.6rem; font-weight: 500; letter-spacing: -.05em; line-height: 1; }
-.xp__p small { display: block; margin-top: 10px; font-size: .88rem; font-weight: 400; letter-spacing: 0; color: var(--ink-3); }
-.xp__d { margin: 22px 0 26px; font-size: .95rem; line-height: 1.55; color: var(--ink-2); }
+.xp__n { font-size: var(--t-m); color: var(--ink-3); }
+.xp__p { margin-top: 10px; font-size: var(--t-number); font-weight: 500; letter-spacing: -.05em; line-height: 1; }
+.xp__p small { display: block; margin-top: 10px; font-size: var(--t-label); font-weight: 400; letter-spacing: 0; color: var(--ink-3); }
+.xp__d { margin: 22px 0 26px; font-size: var(--t-m); line-height: 1.55; color: var(--ink-2); }
 .xp__btn { margin-top: auto; width: 100%; }
 .xp__c--concept { background: var(--night); color: #fff; box-shadow: 0 20px 44px -30px color-mix(in srgb, var(--night) 45%, transparent); }
 .xp__c--concept .xp__n { color: var(--violet-lt); font-weight: 500; }
 .xp__c--concept .xp__p small { color: color-mix(in srgb, #fff 60%, transparent); }
 .xp__c--concept .btn--main .tri { color: #fff; }
 .xp__list { list-style: none; margin: 22px 0 26px; padding: 0; }
-.xp__list li { position: relative; padding: 9px 0 9px 22px; border-top: 1px solid color-mix(in srgb, #fff 14%, transparent); font-size: .9rem; line-height: 1.45;
+.xp__list li { position: relative; padding: 9px 0 9px 22px; border-top: 1px solid color-mix(in srgb, #fff 14%, transparent); font-size: var(--t-label); line-height: 1.45;
   color: color-mix(in srgb, #fff 78%, transparent); }
 .xp__list li::before { content: ""; position: absolute; left: 2px; top: 16px; width: 8px; height: 5px; border-left: 1.5px solid var(--violet-lt); border-bottom: 1.5px solid var(--violet-lt); transform: rotate(-45deg); }
 
@@ -165,8 +165,8 @@ html:has(body.x) { scroll-behavior: smooth; }
 .xsv__list { flex: 1; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; }
 .xsv__list li { flex: 1; display: flex; border-bottom: 1px solid var(--line); }
 .xsv__list button { display: flex; align-items: center; gap: 14px; width: 100%; padding: 15px 0; border: 0; background: none; cursor: var(--cur-ptr); text-align: left;
-  font-size: clamp(1.15rem, 1.6vw, 1.4rem); font-weight: 500; letter-spacing: -.03em; color: color-mix(in srgb, var(--ink-3) 70%, var(--xbg)); transition: color .2s var(--ease); }
-.xsv__list button span { width: 22px; font-size: .78rem; font-weight: 400; letter-spacing: 0; color: var(--ink-3); }
+  font-size: var(--t-lead); font-weight: 500; letter-spacing: -.03em; color: color-mix(in srgb, var(--ink-3) 70%, var(--xbg)); transition: color .2s var(--ease); }
+.xsv__list button span { width: 22px; font-size: var(--t-label); font-weight: 400; letter-spacing: 0; color: var(--ink-3); }
 .xsv__list button:hover { color: var(--ink-2); }
 .xsv__list button.on { color: var(--ink); }
 .xsv__list button.on span { color: var(--violet); }
@@ -180,10 +180,10 @@ html:has(body.x) { scroll-behavior: smooth; }
 .xsv__v img { opacity: 0; transition: opacity .5s var(--ease); }
 .xsv__v img.on { opacity: 1; }
 .xsv__m { position: relative; }
-.xsv__m figcaption { position: absolute; top: 100%; margin-top: 10px; font-size: .88rem; color: var(--ink-3); }
+.xsv__m figcaption { position: absolute; top: 100%; margin-top: 10px; font-size: var(--t-label); color: var(--ink-3); }
 
 /* ── 6. процесс: 3 шага на сетке, над ними луна в 3 фазах (рисует x.js), под ней текст и инструменты ── */
-.xho__lede { margin-top: 18px; max-width: 64ch; font-size: 1.06rem; line-height: 1.55; color: var(--ink-2); }
+.xho__lede { margin-top: 18px; max-width: 64ch; font-size: var(--t-l); line-height: 1.55; color: var(--ink-2); }
 /* полоса выходит за контейнер к краям экрана и там плавно тает, чтобы линия не обрывалась по контейнеру */
 #handover { overflow-x: clip; }
 .xpr__flow { --bleed: clamp(0px, calc((100vw - 100%) / 2 - 10px), 260px); display: block; max-width: none; width: calc(100% + 2 * var(--bleed)); margin-left: calc(-1 * var(--bleed));
@@ -193,13 +193,13 @@ html:has(body.x) { scroll-behavior: smooth; }
 #handover .xw { position: relative; }
 .xpr__hint { position: absolute; z-index: 2; width: 200px; color: var(--violet); pointer-events: none; opacity: 0; transition: opacity .5s var(--ease); }
 .xpr__hint.on { opacity: 1; }
-.xpr__hint span { position: absolute; left: 40px; top: 6px; font: 500 1.75rem/1 "Caveat", var(--f); letter-spacing: 0; white-space: nowrap; }
+.xpr__hint span { position: absolute; left: 40px; top: 6px; font: 500 var(--t-xl)/1 "Caveat", var(--f); letter-spacing: 0; white-space: nowrap; }
 .xpr__hint svg { display: block; width: 100%; height: auto; }
 .xpr { list-style: none; margin: 12px 0 0; padding: 0; row-gap: 48px; }
 .xpr > li { display: flex; flex-direction: column; }
-.xpr__n { display: block; margin-top: 0; font-size: .85rem; color: var(--violet-d); font-variant-numeric: tabular-nums; }
-.xpr b { display: block; margin-top: 8px; font-size: clamp(1.3rem, 1.9vw, 1.6rem); font-weight: 500; letter-spacing: -.035em; line-height: 1.15; }
-.xpr p { margin-top: 10px; font-size: .95rem; line-height: 1.55; color: var(--ink-2); }
+.xpr__n { display: block; margin-top: 0; font-size: var(--t-label); color: var(--violet-d); font-variant-numeric: tabular-nums; }
+.xpr b { display: block; margin-top: 8px; font-size: var(--t-lead); font-weight: 500; letter-spacing: -.035em; line-height: 1.15; }
+.xpr p { margin-top: 10px; font-size: var(--t-m); line-height: 1.55; color: var(--ink-2); }
 .xpr__tools { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .xpr__tools li { display: inline-flex; align-items: center; gap: 7px; padding: 6px 9px; font: 500 var(--caps-fs)/1 var(--f); letter-spacing: var(--caps-ls); text-transform: var(--caps-tt);
   color: var(--ink); background: var(--white); box-shadow: inset 0 0 0 1px var(--line); }
@@ -207,12 +207,12 @@ html:has(body.x) { scroll-behavior: smooth; }
 
 /* ── 7. созвон: текст на 2 колонки, цифры прижаты вправо, календарь на всю ширину ── */
 .xt { align-items: end; }
-.xt__p { margin-top: 18px; font-size: 1rem; line-height: 1.55; color: var(--ink-2); max-width: 56ch; }
+.xt__p { margin-top: 18px; font-size: var(--t-m); line-height: 1.55; color: var(--ink-2); max-width: 56ch; }
 .xt__nums { justify-self: end; display: flex; gap: clamp(28px, 3vw, 44px); padding-top: 18px; border-top: 1px solid var(--line); }
-.xt__nums b { display: block; font-size: 2rem; font-weight: 500; letter-spacing: -.05em; line-height: 1; white-space: nowrap; }
-.xt__nums span { display: block; margin-top: 8px; font-size: .82rem; color: var(--ink-3); white-space: nowrap; }
+.xt__nums b { display: block; font-size: var(--t-h2); font-weight: 500; letter-spacing: -.05em; line-height: 1; white-space: nowrap; }
+.xt__nums span { display: block; margin-top: 8px; font-size: var(--t-label); color: var(--ink-3); white-space: nowrap; }
 .xt__cal { margin-top: clamp(28px, 3vw, 40px); min-height: 600px; background: var(--white); box-shadow: 0 1px 0 var(--line); display: grid; }
-.xt__cal > p { margin: auto; color: var(--ink-3); font-size: .9rem; }
+.xt__cal > p { margin: auto; color: var(--ink-3); font-size: var(--t-label); }
 
 /* ── 8. FAQ ── */
 .xfaq { align-items: start;
@@ -233,20 +233,20 @@ html:has(body.x) { scroll-behavior: smooth; }
 /* ── телефон ── */
 @media (max-width: 760px) {
   .xwork__hint { width: 110px; }
-  .xwork__hint span { left: 22px; top: 8px; font-size: 1.45rem; }
+  .xwork__hint span { left: 22px; top: 8px; font-size: var(--t-lead); }
   .xhero { min-height: 0; }
   .xhero__bar { flex-direction: column; align-items: flex-start; gap: 14px; }
   .xhero__names { width: 100%; }
   .xhero__stage { height: min(560px, 66svh); }
   .xc__pair { gap: 6px; }
-  .xc__arrow { width: 12px; font-size: 1rem; }
+  .xc__arrow { width: 12px; font-size: var(--t-m); }
   .xp { grid-template-columns: 1fr; }
   .xr__logos ul { grid-template-columns: 1fr 1fr 1fr 1fr; }
   .xr__logos li { height: 64px; }
   .xq footer { padding-right: 0; padding-bottom: 56px; }
   .xq { min-height: 0; }
   .xho li { min-height: 0; }
-  .xt__nums b { font-size: 1.6rem; }
+  .xt__nums b { font-size: var(--t-lead); }
 }
 @media (prefers-reduced-motion: reduce) {
   html:has(body.x) { scroll-behavior: auto; }
@@ -288,7 +288,7 @@ html:has(body.x) { scroll-behavior: smooth; }
   .xq blockquote.xq--v { grid-template-columns: 1fr; row-gap: 24px; }
   .xq__vid { width: min(100%, 300px); }
 }
-.xq--v .xq__vt p { font-size: clamp(1.15rem, 1.5vw, 1.4rem); }
+.xq--v .xq__vt p { font-size: var(--t-lead); font-weight: 400; line-height: 1.4; }
 .xq--v .xq__vt footer { padding-top: 28px; }
 
 /* ── урок W5 (2026-12-01): новый порядок главной ── */
@@ -297,20 +297,20 @@ html:has(body.x) { scroll-behavior: smooth; }
 .xproof__l { list-style: none; margin: 0 auto; padding: 22px 0 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--xgap); }
 .xproof__l li { display: grid; grid-template-rows: 40px auto; row-gap: 14px; }
 .xproof__l img { width: auto; max-width: 70%; align-self: center; justify-self: start; opacity: .7; filter: grayscale(1); }
-.xproof__l span { font-size: .92rem; line-height: 1.35; color: var(--ink-3); }
+.xproof__l span { font-size: var(--t-m); line-height: 1.35; color: var(--ink-3); }
 .xproof__l b { display: block; font-weight: 500; color: var(--ink); }
 /* 3. четыре предложения */
 .xo { list-style: none; margin: clamp(32px, 4vw, 48px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--xgap); }
 .xo li { padding-top: 18px; border-top: 1px solid var(--line); }
-.xo__n { display: block; font-size: .78rem; color: var(--violet); }
-.xo b { display: block; margin-top: 14px; font-size: 1.25rem; font-weight: 500; letter-spacing: -.02em; }
-.xo p { margin: 10px 0 0; font-size: .95rem; line-height: 1.5; color: var(--ink-2); }
-.xo__note { margin-top: clamp(28px, 3vw, 40px); display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; font-size: 1rem; color: var(--ink-2); }
+.xo__n { display: block; font-size: var(--t-label); color: var(--violet); }
+.xo b { display: block; margin-top: 14px; font-size: var(--t-lead); font-weight: 500; letter-spacing: -.02em; }
+.xo p { margin: 10px 0 0; font-size: var(--t-m); line-height: 1.5; color: var(--ink-2); }
+.xo__note { margin-top: clamp(28px, 3vw, 40px); display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; font-size: var(--t-m); color: var(--ink-2); }
 /* 6. один способ начать */
 .xstart { padding-bottom: clamp(100px, 10vw, 140px); }
 .xstart__c { min-height: 0; padding: clamp(32px, 5vw, 72px); }
 .xstart__c .xh2 { color: #fff; }
-.xstart__p { margin: 20px 0 0; max-width: 60ch; font-size: 1.05rem; line-height: 1.55; color: color-mix(in srgb, #fff 78%, transparent); }
+.xstart__p { margin: 20px 0 0; max-width: 60ch; font-size: var(--t-l); line-height: 1.55; color: color-mix(in srgb, #fff 78%, transparent); }
 .xstart__ctas { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: center; }
 .xstart__call { color: color-mix(in srgb, #fff 78%, transparent); }
 .xstart__call:hover { color: #fff; }
@@ -327,7 +327,7 @@ html:has(body.x) { scroll-behavior: smooth; }
 .xhero { padding-top: clamp(48px, 6vw, 80px); }
 .xhero__in { display: block; }
 .xhero__txt { max-width: 46rem; }
-.xhero__h { font-size: clamp(2.2rem, 4vw, 3.4rem); line-height: 1.04; letter-spacing: -.045em; }
+.xhero__h { font-size: var(--t-page); line-height: 1.04; letter-spacing: -.045em; }
 .xhero__h span { color: var(--ink-3); }
 .xhero__s { max-width: 44ch; }
 .xhero__vis { padding-left: 0; margin-top: clamp(56px, 6vw, 72px); }
@@ -338,12 +338,12 @@ html:has(body.x) { scroll-behavior: smooth; }
 .xcard__img { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--white); box-shadow: inset 0 0 0 1px var(--line); }
 .xcard__img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s var(--ease); }
 .xcard:hover .xcard__img img { transform: scale(1.02); }
-.xcard__name { margin-top: 16px; display: flex; gap: 8px; align-items: baseline; font-size: .9rem; color: var(--ink-3); }
-.xcard__name b { font-size: 1.05rem; font-weight: 500; color: var(--ink); }
+.xcard__name { margin-top: 16px; display: flex; gap: 8px; align-items: baseline; font-size: var(--t-label); color: var(--ink-3); }
+.xcard__name b { font-size: var(--t-l); font-weight: 500; color: var(--ink); }
 .xcard:hover .xcard__name b { color: var(--violet-d); }
-.xcard__stat { margin-top: 10px; font-size: .9rem; color: var(--ink-3); }
-.xcard__stat b { font-size: 1.45rem; font-weight: 500; letter-spacing: -.04em; color: var(--ink); margin-right: 2px; }
-.xcard__d { margin-top: 8px; font-size: .95rem; line-height: 1.5; color: var(--ink-2); }
+.xcard__stat { margin-top: 10px; font-size: var(--t-label); color: var(--ink-3); }
+.xcard__stat b { font-size: var(--t-lead); font-weight: 500; letter-spacing: -.04em; color: var(--ink); margin-right: 2px; }
+.xcard__d { margin-top: 8px; font-size: var(--t-m); line-height: 1.5; color: var(--ink-2); }
 .xr { max-width: 56rem; }
 @media (max-width: 1000px) { .xcards { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 760px) { .xcards { grid-template-columns: 1fr; } .xhero__stage { height: min(420px, 60svh); } }
@@ -359,43 +359,43 @@ html:has(body.x) { scroll-behavior: smooth; }
 .xhero__txt { max-width: none; }
 .xhero__h { font-size: var(--h1); font-weight: 400; letter-spacing: -.03em; line-height: 1; max-width: 20ch; }
 .xhero__h span { color: var(--ink-4); }
-.xhero__s { margin-top: clamp(24px, 3vw, 40px); font-size: clamp(1.15rem, 1.6vw, 1.5rem); line-height: 1.33; color: var(--ink); max-width: 36ch; }
+.xhero__s { margin-top: clamp(24px, 3vw, 40px); font-size: var(--t-lead); line-height: 1.33; color: var(--ink); max-width: 36ch; }
 .xhero__ctas { margin-top: 32px; }
 .xhero__more { margin-top: 20px; }
 .xbadge { margin-bottom: 32px; }
 /* большая цифра и клиенты */
 .xproof { padding-top: clamp(96px, 11vw, 176px); }
 .xbig__n { font-size: clamp(5rem, 17vw, 17rem); font-weight: 400; letter-spacing: -.04em; line-height: .85; }
-.xbig__s { margin-top: 20px; font-size: clamp(1.15rem, 1.6vw, 1.5rem); color: var(--ink); }
+.xbig__s { margin-top: 20px; font-size: var(--t-lead); color: var(--ink); }
 .xproof__l { margin-top: clamp(48px, 6vw, 80px); border-top-color: var(--line); }
 .xproof__l img { opacity: 1; }
-.xproof__l span { font-size: 1rem; color: var(--ink-2); }
+.xproof__l span { font-size: var(--t-m); color: var(--ink-2); }
 /* работы: 2 колонки, первая карточка во всю ширину */
 .xcards { grid-template-columns: 1fr 1fr; gap: clamp(56px, 6vw, 96px) var(--gut); margin-top: clamp(48px, 6vw, 80px); }
 .xcard__img { box-shadow: none; background: var(--bg); }
-.xcard__d { margin-top: 24px; font-size: clamp(1.3rem, 2vw, 2rem); line-height: 1.2; letter-spacing: -.015em; color: var(--ink); max-width: 28ch; }
+.xcard__d { margin-top: 24px; font-size: var(--t-xl); font-weight: 500; line-height: 1.2; letter-spacing: -.015em; color: var(--ink); max-width: 28ch; }
 .xcard:hover .xcard__d { color: var(--ink-2); }
-.xcard__stat { margin-top: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 1rem; color: var(--ink-2); }
-.xcard__stat b { font-size: clamp(2rem, 3vw, 3rem); font-weight: 400; letter-spacing: -.03em; line-height: 1; color: var(--ink); margin: 0; }
+.xcard__stat { margin-top: 20px; display: flex; flex-direction: column; gap: 6px; font-size: var(--t-m); color: var(--ink-2); }
+.xcard__stat b { font-size: var(--t-number); font-weight: 400; letter-spacing: -.03em; line-height: 1; color: var(--ink); margin: 0; }
 /* что мы делаем: тёмная секция */
 #services { background: var(--night); color: #fff; padding-bottom: clamp(96px, 11vw, 176px); margin-top: clamp(96px, 11vw, 176px); }
 #services .xh2 span { color: rgba(255,255,255,.5); }
 .xo { gap: var(--gut); margin-top: clamp(48px, 6vw, 80px); }
 .xo li { border-top-color: rgba(255,255,255,.2); padding-top: 24px; }
-.xo__n { color: rgba(255,255,255,.55); font-size: 1rem; }
-.xo b { font-size: clamp(1.4rem, 2vw, 2rem); font-weight: 400; letter-spacing: -.015em; }
-.xo p { color: rgba(255,255,255,.7); font-size: 1rem; }
+.xo__n { color: rgba(255,255,255,.55); font-size: var(--t-m); }
+.xo b { font-size: var(--t-xl); font-weight: 500; letter-spacing: -.015em; }
+.xo p { color: rgba(255,255,255,.7); font-size: var(--t-m); }
 .xo__note { color: rgba(255,255,255,.7); }
 #services .link { color: #fff; }
 /* команда */
-.xt__p { font-size: clamp(1.1rem, 1.5vw, 1.35rem); line-height: 1.4; color: var(--ink); }
-.xt__nums b { font-size: clamp(2.5rem, 4vw, 4rem); font-weight: 400; letter-spacing: -.03em; }
-.xt__nums span { font-size: 1rem; color: var(--ink-2); }
+.xt__p { font-size: var(--t-lead); line-height: 1.4; color: var(--ink); }
+.xt__nums b { font-size: var(--t-page); font-weight: 400; letter-spacing: -.03em; }
+.xt__nums span { font-size: var(--t-m); color: var(--ink-2); }
 /* отзывы: серая секция, белая карточка без тени */
 #reviews { background: var(--bg); margin-top: clamp(96px, 11vw, 176px); padding-bottom: clamp(96px, 11vw, 176px); }
 .xr { max-width: none; }
 .xq { box-shadow: none; min-height: 0; }
-.xq p { font-weight: 400; font-size: clamp(1.3rem, 2.2vw, 2rem); line-height: 1.3; letter-spacing: -.015em; }
+.xq p { font-weight: 500; font-size: var(--t-xl); line-height: 1.3; letter-spacing: -.015em; }
 .xq__tp { background: none; color: var(--ink-2); text-decoration: underline; text-underline-offset: 4px; font-weight: 400; }
 .xq__tp:hover { background: none; color: var(--ink); }
 .xq__arr { background: var(--bg); }
@@ -403,7 +403,7 @@ html:has(body.x) { scroll-behavior: smooth; }
 /* один способ начать: без тёмной карточки и звёзд */
 .xstart__c { background: none; color: var(--ink); box-shadow: none; padding: 0; }
 .xstart__c .xh2 { color: var(--ink); }
-.xstart__p { color: var(--ink); font-size: clamp(1.15rem, 1.6vw, 1.5rem); line-height: 1.33; max-width: 40ch; }
+.xstart__p { color: var(--ink); font-size: var(--t-lead); line-height: 1.33; max-width: 40ch; }
 .xstart__call { color: var(--ink); }
 .xstart__call:hover { color: var(--ink-2); }
 /* вкладки и названия концептов в герое */
@@ -420,10 +420,10 @@ body.x { --xbg: var(--white); --xpad: var(--gut); }
 /* цифры стоят в тех же колонках, что и логотипы под ними: рядом и по одной линии (Adam, 2026-12-02) */
 .xnums { list-style: none; margin: 0 auto; padding: 0; display: flex; flex-wrap: wrap; gap: 32px clamp(40px, 6vw, 96px); }
 /* цифры рядом друг с другом, не по колонкам логотипов (Adam, 2026-12-03) */
-.xnums b { display: block; font-size: clamp(2.75rem, 5vw, 4.5rem); font-weight: 400; letter-spacing: -.03em; line-height: 1; }
-.xnums span { display: block; margin-top: 10px; font-size: 1rem; color: var(--ink-2); }
+.xnums b { display: block; font-size: var(--t-section); font-weight: 400; letter-spacing: -.03em; line-height: 1; }
+.xnums span { display: block; margin-top: 10px; font-size: var(--t-m); color: var(--ink-2); }
 .xcard--you .xcard__img--you { position: relative; display: grid; place-items: center; background: var(--night); overflow: hidden; }
-.xcard__img--you span { position: relative; z-index: 1; color: rgba(255,255,255,.7); font-size: clamp(1.2rem, 2vw, 1.75rem); letter-spacing: -.015em; }
+.xcard__img--you span { position: relative; z-index: 1; color: rgba(255,255,255,.7); font-size: var(--t-xl); letter-spacing: -.015em; }
 .xcard__ctas { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
 #services { background: var(--night); isolation: isolate; overflow: hidden; }
 #services::before { content: ""; position: absolute; z-index: 0; pointer-events: none; width: 900px; aspect-ratio: 1; right: -320px; top: -420px; border-radius: 50%;

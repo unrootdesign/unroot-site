@@ -109,36 +109,36 @@ const whens = [['soon', 'In under a month'], ['mid', 'In 1–2 months'], ['later
   .wc__g { display: flex; flex-wrap: wrap; gap: 8px; }
   .wc__g[hidden], #wc-out[hidden], #wc-empty[hidden], .wc__ok[hidden], #wc-send[hidden] { display: none; }
   .wc__l { width: 100%; font-weight: 500; margin-bottom: 4px; display: flex; gap: 10px; align-items: baseline; }
-  .wc__l b { color: var(--violet-d); font-weight: 400; font-size: .85rem; }
+  .wc__l b { color: var(--violet-d); font-weight: 400; font-size: var(--t-label); }
   .wc__pill { position: relative; cursor: pointer; }
   .wc__pill input { position: absolute; opacity: 0; inset: 0; }
-  .wc__pill span { display: inline-block; padding: 10px 14px; background: var(--white, #fff); border: 1px solid var(--line); font-size: .95rem; }
+  .wc__pill span { display: inline-block; padding: 10px 14px; background: var(--white, #fff); border: 1px solid var(--line); font-size: var(--t-m); }
   .wc__pill em { font-style: normal; color: var(--ink-3, var(--ink-2)); }
   .wc__pill input:checked + span { background: var(--ink); color: #fff; border-color: var(--ink); }
   .wc__pill input:checked + span em { color: rgba(255,255,255,.7); }
   .wc__pill input:focus-visible + span { outline: 2px solid var(--violet); outline-offset: 2px; }
   .wc__res { position: sticky; top: calc(var(--bar, 64px) + 24px); border: 1px solid var(--line); padding: clamp(24px, 3vw, 36px); display: grid; gap: 14px; background: var(--white, #fff); }
   @media (max-width: 900px) { .wc__res { position: static; } }
-  .wc__k { color: var(--ink-3, var(--ink-2)); font-size: .85rem; }
+  .wc__k { color: var(--ink-3, var(--ink-2)); font-size: var(--t-label); }
   .wc__hint { color: var(--ink-2); }
   #wc-out { display: grid; gap: 12px; }
-  .wc__name { font-size: 1.15rem; font-weight: 500; }
-  .wc__price { font-size: clamp(2rem, 3.4vw, 2.8rem); line-height: 1.05; letter-spacing: -.02em; }
+  .wc__name { font-size: var(--t-l); font-weight: 500; }
+  .wc__price { font-size: var(--t-number); line-height: 1.05; letter-spacing: -.02em; }
   .wc__time { color: var(--violet-d); }
   .wc__list { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 6px; }
   .wc__list li { padding-left: 18px; position: relative; color: var(--ink-2); line-height: 1.4; }
   .wc__list li::before { content: ""; position: absolute; left: 0; top: .55em; width: 7px; height: 7px; background: var(--violet); }
-  .wc__note { font-size: .95rem; color: var(--ink-2); }
+  .wc__note { font-size: var(--t-m); color: var(--ink-2); }
   .wc__note:empty { display: none; }
   .wc__ctas { display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: center; margin-top: 6px; }
   .wc__send { border-top: 1px solid var(--line); padding-top: 18px; margin-top: 6px; display: grid; gap: 12px; }
   .wc__st { font-weight: 500; }
   #wc-send { display: grid; gap: 10px; }
-  #wc-send label { display: grid; gap: 6px; font-size: .9rem; }
-  #wc-send input { font: inherit; font-size: 1rem; padding: 12px 14px; border: 1px solid var(--line); background: var(--white, #fff); border-radius: 0; width: 100%; }
+  #wc-send label { display: grid; gap: 6px; font-size: var(--t-label); }
+  #wc-send input { font: inherit; font-size: var(--t-m); padding: 12px 14px; border: 1px solid var(--line); background: var(--white, #fff); border-radius: 0; width: 100%; }
   #wc-send .btn { justify-self: start; }
   .wc__hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
-  .wc__err { font-size: .9rem; color: #b42318; }
+  .wc__err { font-size: var(--t-label); color: #b42318; }
   .wc__err:empty { display: none; }
   .wc__ok { color: var(--ink); }
   .wc__faq { margin-top: clamp(24px, 3vw, 36px); max-width: 52rem; }

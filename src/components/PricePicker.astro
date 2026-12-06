@@ -119,37 +119,37 @@ const tabs: { id: string; label: string; flag?: string; groups: { label: string;
   .pk__top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 40px; }
   
   .pk__tabs { display: inline-flex; border: 1px solid var(--line-b); padding: 4px; gap: 4px; }
-  .pk__tab { appearance: none; border: 0; background: none; padding: 10px 18px; font: inherit; font-size: .95rem; color: var(--ink-2); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
-  .pk__tab em { font-style: normal; font-size: .75rem; padding: 2px 8px; background: var(--pale); color: var(--violet-d); }
+  .pk__tab { appearance: none; border: 0; background: none; padding: 10px 18px; font: inherit; font-size: var(--t-m); color: var(--ink-2); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+  .pk__tab em { font-style: normal; font-size: var(--t-label); padding: 2px 8px; background: var(--pale); color: var(--violet-d); }
   .pk__tab.on { background: var(--ink); color: var(--white); }
   .pk__tab.on em { background: var(--violet); color: #fff; }
   .pk__body { margin-top: var(--pg-head); display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(20px, 3vw, 40px); align-items: start; }
   .pk__body[hidden] { display: none; }
   @media (max-width: 900px) { .pk__body { grid-template-columns: 1fr; } }
   .pk__g + .pk__g { margin-top: 28px; }
-  .pk__gl { font-size: .85rem; color: var(--ink-3); margin-bottom: 10px; }
+  .pk__gl { font-size: var(--t-label); color: var(--ink-3); margin-bottom: 10px; }
   .pk__row { appearance: none; width: 100%; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 18px 20px; margin-top: -1px;
     border: 1px solid var(--line); background: var(--white); font: inherit; text-align: left; cursor: pointer; color: var(--ink); transition: border-color var(--t) var(--ease), background var(--t) var(--ease); }
   .pk__row:hover { border-color: var(--ink-3); position: relative; }
   .pk__row.on { border-color: var(--violet); background: var(--pale); position: relative; z-index: 1; }
-  .pk__rn { font-size: 1.1rem; font-weight: 500; }
-  .pk__rp { font-size: 1.05rem; color: var(--ink-2); white-space: nowrap; }
-  .pk__rp small { font-size: .85em; }
+  .pk__rn { font-size: var(--t-l); font-weight: 500; }
+  .pk__rp { font-size: var(--t-l); color: var(--ink-2); white-space: nowrap; }
+  .pk__rp small { font-size: var(--t-label); }
   .pk__p { background: var(--bg); padding: clamp(24px, 3vw, 40px); }
   .pk__p[hidden] { display: none; }
   .pk__pn { font-size: var(--pg-t); font-weight: 500; letter-spacing: -.015em; }
   .pk__pl { margin-top: 10px; color: var(--ink-2); line-height: 1.55; max-width: 52ch; }
-  .pk__pp { margin-top: 20px; font-size: clamp(2rem, 3.2vw, 2.75rem); letter-spacing: -.03em; line-height: 1; }
-  .pk__pp small { font-size: 1rem; letter-spacing: 0; color: var(--ink-3); margin-left: 10px; }
-  .pk__note { margin-top: 12px; font-size: .92rem; color: var(--ink-3); }
+  .pk__pp { margin-top: 20px; font-size: var(--t-number); letter-spacing: -.03em; line-height: 1; }
+  .pk__pp small { font-size: var(--t-m); letter-spacing: 0; color: var(--ink-3); margin-left: 10px; }
+  .pk__note { margin-top: 12px; font-size: var(--t-m); color: var(--ink-3); }
   .pk__btn { margin-top: 24px; }
   .pk__cols { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
   @media (max-width: 600px) { .pk__cols { grid-template-columns: 1fr; } }
-  .pk__h { font-size: .85rem; color: var(--ink-3); margin-bottom: 10px; }
+  .pk__h { font-size: var(--t-label); color: var(--ink-3); margin-bottom: 10px; }
   .pk__cols ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
   .pk__cols li { padding-left: 18px; position: relative; line-height: 1.45; }
   .pk__cols li::before { content: ""; position: absolute; left: 0; top: .6em; width: 8px; height: 1px; background: var(--violet); }
-  .pk__proof { display: inline-block; margin-top: 24px; font-size: .95rem; color: var(--ink-2); }
+  .pk__proof { display: inline-block; margin-top: 24px; font-size: var(--t-m); color: var(--ink-2); }
 </style>
 
 <script>
