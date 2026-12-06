@@ -12,3 +12,6 @@
 
 # /redesign (бесплатный hero за 48 часов) снят, Adam 2026-12-01: ведём на концепт
 /redesign  /concept  301
+
+# /intro: an easy address for the intro page; the real page stays /call (Adam, 2026-12-06)
+/intro  /call  301
