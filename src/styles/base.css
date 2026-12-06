@@ -219,3 +219,8 @@ h1, h2, h3, h4 { font-weight: 400; letter-spacing: -.02em; line-height: 1.02; }
 .card__t { font-weight: 400; font-size: 1.35rem; }
 .spark::before, .spark::after { display: none; }
 .btn, a.btn { font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; }   /* кнопки как раньше: капс (Adam, 2026-12-02) */
+
+/* ховер ссылок по всему сайту: фиолетовый текст и подчёркивание (Adam, 2026-12-06) */
+.link, .prose a { transition: color var(--t) var(--ease), text-decoration-color var(--t) var(--ease); }
+.link:hover, a:hover .link, .prose a:hover { color: var(--violet-d); text-decoration-color: var(--violet); }
+.ft .link:hover, .ft a:hover .link, .ns__hi:hover .link, .pg-sec--dark .link:hover, .pg-sec--dark .pg-text a:hover, .ob a:hover .link, .ob .link:hover { color: var(--violet-lt); text-decoration-color: var(--violet-lt); }
