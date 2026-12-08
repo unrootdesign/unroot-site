@@ -102,6 +102,10 @@ Since then: a product page for the launch weekend, its redesign, a podcast landi
 
 Two years after we started, Adrian came back for Dreamie's Amazon page. We designed 7 A+ modules, desktop and phone, on Amazon's fixed image sizes, from his product photos. Live on the listing since November 2026.
 
+> "Unroot makes time for us when we have tight deadlines, and communication is excellent throughout."
+>
+> Adrian Canoso, after the A+ Content, December 2026
+
 <img src="/cms/dreamie-aplus-desktop-1-podcasts.webp" alt="Amazon A+ module, desktop: podcasts and sleep sounds" width="1600" height="656" loading="lazy" />
 
 <img src="/cms/dreamie-aplus-desktop-2-sleep-routine.webp" alt="Amazon A+ module, desktop: a complete sleep routine" width="1600" height="656" loading="lazy" />

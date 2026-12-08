@@ -45,7 +45,7 @@ const cards = [
     <div class="pg-w">
       <p class="tag"><i></i>Clients</p>
       <ul class="xproof__l pg-logos">{home.proof.map((c) => <li><img src={`${M}logos/${c.logo}.png`} alt={c.name} style={`height:${c.h}px`} loading="lazy" /><span><b>{c.name}</b>{c.fact}</span></li>)}</ul>
-      <Quotes items={quote('rokas')} />
+      <Quotes items={[...quote('rokas'), ...quote('adrian-form')]} />
     </div>
   </section>
 

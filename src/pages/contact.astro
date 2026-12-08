@@ -13,13 +13,14 @@ import '../styles/page.css';
 // Both steps go to /api/journey: a Slack card, and Attio once ATTIO_LEAD_TOKEN is set (worker/index.js).
 const title = "Contact Unroot Design: tell us about your project";
 const description = "Tell us about your website project in 2 short steps. We reply within 1 working day.";
-const q = quotes('adrian', 'rokas', 'tasnia').filter((x) => ['adrian', 'rokas', 'tasnia'].includes(x.avatar || ''));
+const q = quotes('adrian-form', 'rokas', 'tasnia').filter((x) => ['adrian-form', 'rokas', 'tasnia'].includes(x.id ?? x.avatar ?? ''));
 // concept clips under the $1,499 offer: the same recordings as the homepage hero (Adam, 2026-12-04)
 const SHOW = ['chatarmin', 'switch', 'dreamie']; // no Javelin here (Adam, 2026-12-04)
 const NAME: Record<string, string> = { 'Ambient Dreamie': 'Dreamie' };
 const concepts = SHOW.map((s) => home.pairs.find((p) => p.slug === s)).filter(Boolean).map((p) => ({ slug: p!.slug, name: NAME[p!.name] ?? p!.name }));
 const short: Record<string, string> = {
   adrian: 'Adam and the Unroot team delivered a standout launch site for us.',
+  'adrian-form': 'Unroot makes time for us when we have tight deadlines, and communication is excellent throughout.',
   rokas: 'Super organized, clear timelines, and they just get it.',
   tasnia: 'He is creative and very timely with responses.',
 };
@@ -100,7 +101,7 @@ const heard = ['X', 'LinkedIn', 'Threads', 'Google', 'ChatGPT or another AI', 'A
           </ul>
         </div>
         <ul class="ct__q">{q.map((x) => (
-          <li><p>&ldquo;{short[x.avatar || ''] || x.text}&rdquo;</p>
+          <li><p>&ldquo;{short[x.id ?? x.avatar ?? ''] || x.text}&rdquo;</p>
             <footer>{x.avatar && <img src={`/home/av-${x.avatar}.jpg`} alt="" width="36" height="36" loading="lazy" />}<span><b>{x.name}</b>{x.role}</span></footer></li>
         ))}</ul>
         <p class="ct__reply">We reply within 1 working day. Prefer to talk? <a href="/call" data-track="contact_to_call">Book a 30-minute call</a>.</p>
