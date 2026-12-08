@@ -21,7 +21,9 @@ const host = d.liveUrl ? d.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, ''
 const next = d.next ? (await getCollection('case-studies')).find(i => i.data.slug === d.next) : undefined;
 const label = (t: string) => t.replace(/-/g, ' ');
 // превью в «Other projects»: те же кадры 16:9, что на главной, чтобы ничего не обрезалось
-const THUMB: Record<string, string> = { dreamie: '/home/w-dreamie-1.jpg', switch: '/home/w-switch-1.jpg', javelinvp: '/home/w-javelin-1.jpg', trustyfy: '/home/w-trustyfy-1.jpg', 'epsilon-health': '/home/w-epsilon-1.jpg' };
+const THUMB: Record<string, string> = { dreamie: '/home/w-dreamie-1.jpg', switch: '/home/w-switch-1.jpg', javelinvp: '/home/w-javelin-1.jpg', trustyfy: '/home/w-trustyfy-1.jpg', 'epsilon-health': '/home/w-epsilon-1.jpg', 'molten-garage': '/home/w-mg-1.jpg' };
+/* the next-case card shows the still instead of the video for these (Molten Garage: its video starts before the truck loads) */
+const NEXT_STILL = new Set(['molten-garage']);
 ---
 <Base title={d.seoTitle} description={d.seoDescription} ogImage={d.ogImage} noindex={d.noindex}
   schema={[{
@@ -89,9 +91,9 @@ const THUMB: Record<string, string> = { dreamie: '/home/w-dreamie-1.jpg', switch
       <div class="wrap cs__grid">
         <div><p class="tag"><i></i>Next case study</p></div>
         <a class="cs__r cs__nx" href={`/case-studies/${next.data.slug}`} data-track="case_next">
-          {next.data.video
+          {next.data.video && !NEXT_STILL.has(next.data.slug)
             ? <video class="cs__img cs__nxm" src={next.data.video} muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
-            : next.data.gallery[0] && <img class="cs__img cs__nxm" src={next.data.gallery[0].src} alt={next.data.gallery[0].alt} loading="lazy" decoding="async" />}
+            : (THUMB[next.data.slug] || next.data.gallery[0]) && <img class="cs__img cs__nxm" src={THUMB[next.data.slug] ?? next.data.gallery[0].src} alt={next.data.coverAlt || next.data.gallery[0]?.alt || next.data.title} loading="lazy" decoding="async" />}
           <span class="h2 cs__nxt">{next.data.title}</span>
           {next.data.cardDescription && <span class="cs__nxd">{next.data.cardDescription}</span>}
           <span class="link cs__nxg">View case <Tri /></span>

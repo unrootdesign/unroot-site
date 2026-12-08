@@ -12,14 +12,15 @@ tags: ["product-design", "3d-design", "website-design", "website-development"]
 cardDescription: "Our own product: one truck, 8 swappable modules, 256 trucks you print at home."
 fullPage: true
 video: "/cms/mg-gen2-360.mp4"
-cover: "/cms/mg-2.webp"
+cover: "/cms/mg-site-poster.webp"
+ogImage: "/images/og-molten-garage.jpg"
 coverAlt: "Molten Garage website: build your truck, print it at home"
 ---
 <p style="display:inline-block;padding:6px 12px;background:#efeaff;color:#5b3fd6;font-size:.9rem;margin:0 0 8px">Our own product</p>
 
 **One truck, 8 swappable modules, 256 trucks you print at home.** Toy truck files that print on any 3D printer, with no supports, glue or screws, and a website that explains them to beginners.
 
-<video src="/cms/mg-2.mp4" poster="/cms/mg-2.webp" muted loop playsinline autoplay preload="metadata"></video>
+<video src="/cms/mg-2.mp4" poster="/cms/mg-2-poster.webp" muted loop playsinline autoplay preload="metadata"></video>
 
 *The first screen of moltengarage.com*
 
@@ -84,12 +85,12 @@ Gen 1 was a free configurator with low-poly trucks. Gen 2 keeps the same modular
 
 The website answers what a beginner asks before buying: will it fit my printer, do I need supports, how much filament, how long, will it survive my kid. Every term is explained the first time (supports, AMS, press fit, PLA). The 3D truck turns in the browser. Until the files are out, the website collects emails.
 
-<video src="/cms/mg-site-scroll.mp4" poster="/cms/mg-site-scroll.webp" muted loop playsinline autoplay preload="metadata"></video>
+<video src="/cms/mg-site-scroll.mp4" poster="/cms/mg-site-poster.webp" muted loop playsinline autoplay preload="metadata"></video>
 
 *The full page on desktop. See it live: [moltengarage.com](https://moltengarage.com/)*
 
 <div style="display:grid;place-items:center;padding:clamp(32px,6vw,64px) 16px;background:#f3f1ee">
-<video style="margin:0;width:min(300px,72%);border:6px solid #111;border-radius:30px;background:#111;box-shadow:0 24px 60px rgba(0,0,0,.18)" src="/cms/mg-site-scroll-mobile.mp4" poster="/cms/mg-site-scroll-mobile.webp" muted loop playsinline autoplay preload="metadata"></video>
+<video style="margin:0;width:min(300px,72%);border:6px solid #111;border-radius:30px;background:#111;box-shadow:0 24px 60px rgba(0,0,0,.18)" src="/cms/mg-site-scroll-mobile.mp4" poster="/cms/mg-site-poster-mobile.webp" muted loop playsinline autoplay preload="metadata"></video>
 </div>
 
 *The same page on a phone.*
