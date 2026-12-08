@@ -9,6 +9,15 @@ import { BUY_CONCEPT } from '../data/links';
 import '../styles/x.css';
 import '../styles/page.css';
 
+// Short quotes for /call: the key part of each approved testimonial, 1 to 2 sentences, words unchanged (Adam, 2026-12-08).
+const cut = (id: string, text: string) => quote(id).map((q) => ({ ...q, text, video: undefined }));
+const callQuotes = [
+  ...cut('adrian-form', 'Unroot makes time for us when we have tight deadlines, and communication is excellent throughout.'),
+  ...cut('rokas', 'Super organized, clear timelines, and they just get it.'),
+  ...cut('jonah', 'We want to work with partners who are thoughtful and kind and communicative. And you guys have demonstrated all of that!'),
+  ...cut('tasnia', 'We could not have been happier with his work and strongly recommend him to any future clients.'),
+];
+
 // Intro page (cohort W5 L5, Adam 2026-12-03: keep /call, no menu). The link for bios, posts and emails.
 // Calendar on our own site, so every booking goes to /thank-you and is counted. Texts: brain/marketing/website/pages/call.md
 const title = "Book a 30-minute intro call | Unroot Design";
@@ -45,7 +54,7 @@ const cards = [
     <div class="pg-w">
       <p class="tag"><i></i>Clients</p>
       <ul class="xproof__l pg-logos">{home.proof.map((c) => <li><img src={`${M}logos/${c.logo}.png`} alt={c.name} style={`height:${c.h}px`} loading="lazy" /><span><b>{c.name}</b>{c.fact}</span></li>)}</ul>
-      <Quotes items={[...quote('rokas'), ...quote('adrian-form')]} />
+      <Quotes items={callQuotes} />
     </div>
   </section>
 
