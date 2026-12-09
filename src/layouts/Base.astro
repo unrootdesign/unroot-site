@@ -26,7 +26,7 @@ export interface Props {
 const {
   title, description,
   canonical = Astro.url.pathname,
-  ogImage = '/images/og-default.jpg',
+  ogImage = '/images/og/home.jpg',
   ogType = 'website',
   noindex = false,
   publishedTime, modifiedTime,
@@ -44,7 +44,10 @@ const cleanPath = canonical
   .replace(/\.html$/, '')
   .replace(/\/+$/, '') || '/';
 const canonicalURL = new URL(cleanPath, site).href.replace(/\/$/, '') || site;
-const ogImageURL = new URL(ogImage, site).href;
+// OG-картинки страниц (звёзды из футера, макет OG 4 в Figma, 2026-12-09): /images/og/<путь>.jpg, иначе ogImage
+const OG_PAGES = new Set(["about", "blog", "blog/wordpress-vs-webflow-which-should-you-use-to-build-your-website", "call", "careers", "case-studies/dreamie", "case-studies/epsilon-health", "case-studies/javelinvp", "case-studies/molten-garage", "case-studies/switch", "case-studies/trustyfy", "concept", "contact", "home", "logo-design", "logo-design/ai-vs-human-study-2025", "logo-design/for-clothing-brand", "logo-design/professional-guide", "pricing", "privacy", "process", "services", "services/brand-identity", "services/full-website", "services/landing-page", "services/motion-3d", "services/website-team", "templates", "terms", "web-design", "web-design/ai-mvp-redesign", "web-design/ai-startups", "web-design/business-website", "web-design/fintech", "web-design/framer-templates-for-ai", "web-design/healthtech", "web-design/responsive-design", "web-design/seed-stage-startups", "web-development", "web-development/webflow-agency-for-startups", "web-development/webflow-agency-warsaw", "web-development/webflow-vs-framer", "website-cost"]);
+const ogKey = cleanPath === '/' ? 'home' : cleanPath.slice(1);
+const ogImageURL = new URL(OG_PAGES.has(ogKey) ? `/images/og/${ogKey}.jpg` : ogImage, site).href;
 // превью-сборки Cloudflare (любая ветка, кроме main) закрыты от поиска и не пишут аналитику
 const BRANCH = process.env.WORKERS_CI_BRANCH || '';
 const PREVIEW = BRANCH !== '' && BRANCH !== 'main';
